@@ -31,7 +31,7 @@ jobs:
           pid=$(jq -er '.id' <<<"$project")
           field=$(jq -ec '.fields.nodes[] | select(.name=="Status")' <<<"$project")
           fid=$(jq -er '.id' <<<"$field")
-          for status in "planned" "in progress" "waiting on sections" "blocked" "done"; do
+          for status in "backlog" "ready" "in progress" "waiting on sections" "blocked" "in review" "done"; do
             jq -e --arg status "$status" '.options[] | select((.name|ascii_downcase)==$status)' <<<"$field" >/dev/null || {
               echo "::error::Missing Status option: $status"
               exit 1
@@ -54,7 +54,8 @@ jobs:
                 echo "::warning::Issue #$number has conflicting status labels; skipping."
                 continue
               fi
-              status=$(jq -r '.[0] // "planned"' <<<"$statuses")
+              status=$(jq -r '.[0] // "backlog"' <<<"$statuses")
+              if [[ "$status" == "planned" ]]; then status=backlog; fi
             fi
             option=$(jq -er --arg status "$status" '.options[] | select((.name|ascii_downcase)==$status) | .id' <<<"$field")
             item=$(gh api graphql -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' -f p="$pid" -f c="$node" --jq '.data.addProjectV2ItemById.item.id')
