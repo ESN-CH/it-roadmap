@@ -1,0 +1,63 @@
+name: Sync IT roadmap to Project
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, reopened, closed, labeled, unlabeled]
+permissions: {}
+concurrency:
+  group: roadmap-sync-${{ github.event.issue.number || 'all' }}
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || vars.ROADMAP_PROJECT_NUMBER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.ROADMAP_PROJECT_TOKEN }}
+      PROJECT_NUMBER: ${{ vars.ROADMAP_PROJECT_NUMBER }}
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Import issues and synchronise status
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" || ! "$PROJECT_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::Configure ROADMAP_PROJECT_TOKEN secret and ROADMAP_PROJECT_NUMBER variable first."
+            exit 1
+          fi
+          owner="${REPO%%/*}"
+          project=$(gh api graphql -f query='query($org:String!,$number:Int!){organization(login:$org){projectV2(number:$number){id title fields(first:100){nodes{... on ProjectV2SingleSelectField{id name options{id name}}}}}}}' -f org="$owner" -F number="$PROJECT_NUMBER" --jq '.data.organization.projectV2')
+          pid=$(jq -er '.id' <<<"$project")
+          field=$(jq -ec '.fields.nodes[] | select(.name=="Status")' <<<"$project")
+          fid=$(jq -er '.id' <<<"$field")
+          for status in "planned" "in progress" "waiting on sections" "blocked" "done"; do
+            jq -e --arg status "$status" '.options[] | select((.name|ascii_downcase)==$status)' <<<"$field" >/dev/null || {
+              echo "::error::Missing Status option: $status"
+              exit 1
+            }
+          done
+          if [[ -n "$ISSUE_NUMBER" ]]; then
+            issues=$(gh issue view "$ISSUE_NUMBER" --repo "$REPO" --json id,number,state,labels | jq '[.]')
+          else
+            issues=$(gh issue list --repo "$REPO" --state all --limit 1000 --json id,number,state,labels)
+          fi
+          while IFS= read -r issue; do
+            number=$(jq -r '.number' <<<"$issue")
+            node=$(jq -er '.id' <<<"$issue")
+            state=$(jq -r '.state' <<<"$issue")
+            if [[ "$state" == "CLOSED" ]]; then
+              status=done
+            else
+              statuses=$(jq -c '[.labels[].name | select(startswith("status: ")) | ltrimstr("status: ") | select(. != "done")]' <<<"$issue")
+              if [[ $(jq 'length' <<<"$statuses") -gt 1 ]]; then
+                echo "::warning::Issue #$number has conflicting status labels; skipping."
+                continue
+              fi
+              status=$(jq -r '.[0] // "planned"' <<<"$statuses")
+            fi
+            option=$(jq -er --arg status "$status" '.options[] | select((.name|ascii_downcase)==$status) | .id' <<<"$field")
+            item=$(gh api graphql -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' -f p="$pid" -f c="$node" --jq '.data.addProjectV2ItemById.item.id')
+            gh api graphql -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' -f p="$pid" -f i="$item" -f f="$fid" -f o="$option" >/dev/null
+            echo "Synced #$number -> $status"
+          done < <(jq -c '.[]' <<<"$issues")
