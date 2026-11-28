@@ -1,0 +1,23 @@
+# ESN Switzerland — IT roadmap and handbook
+
+This repository is the public documentation and work-tracking home for ESN Switzerland (ESN CH) IT. It describes national infrastructure, the responsibilities of national IT and 13 local sections, and the transition to centrally managed Google Workspace.
+
+## Handbook
+
+| Document | Purpose |
+| --- | --- |
+| [Infrastructure and service inventory](docs/infrastructure.md) | Current and target architecture, providers and section mapping |
+| [Workspace structure and access](docs/workspace.md) | Accounts, OUs, groups, shared drives and delegated administration |
+| [Operating procedures](docs/procedures.md) | Provisioning, account changes, onboarding, permissions and handover |
+| [Email migration runbook](docs/email-migration.md) | Section-by-section migration, DNS cutover, validation and rollback |
+| [Roadmap and rollout baseline](docs/roadmap.md) | Workstreams, dependencies, section-level progress and next steps |
+
+## Work tracking
+
+Use [GitHub issues](https://github.com/ESN-CH/it-roadmap/issues) as the operational source of truth. National parent issues describe shared work; section child issues record applicability, evidence, blockers and acceptance. The existing roadmap-sync workflow links section issues to their parents and can synchronize the Project when configured.
+
+## Documentation policy
+
+This is a **public** repository. Never commit passwords, activation links, OAuth tokens, service account keys, live administrative exports, personal membership lists, private support messages, internal identifiers or migration credentials. Keep such material in an access-controlled national IT workspace. Use examples and role names rather than personal information. Report security incidents privately to national IT.
+
+The initial baseline reflects rollout evidence available on 28 November 2026. Planned steps are not claims of completion. Update documentation through pull requests when the operating model changes.
