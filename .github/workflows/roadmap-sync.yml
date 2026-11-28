@@ -8,6 +8,39 @@ concurrency:
   group: roadmap-sync-${{ github.event.issue.number || 'all' }}
   cancel-in-progress: false
 jobs:
+  link:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'scope: section')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Establish native sub-issue relationships
+        shell: bash
+        run: |
+          set -euo pipefail
+          for parent in 7 8 20 23 24; do
+            if [[ -n "$ISSUE_NUMBER" ]]; then
+              issues=$(gh api "repos/$REPO/issues/$ISSUE_NUMBER" | jq '[.]')
+            else
+              issues=$(gh api --paginate --slurp -X GET "repos/$REPO/issues" -f state=all -f per_page=100 -f labels="scope: section,parent: $parent" | jq 'add // []')
+            fi
+            children=$(gh api --paginate "repos/$REPO/issues/$parent/sub_issues?per_page=100" --jq '.[].id')
+            while IFS= read -r issue; do
+              id=$(jq -er '.id' <<<"$issue")
+              number=$(jq -er '.number' <<<"$issue")
+              if grep -Fxq "$id" <<<"$children"; then
+                echo "#$number already linked to #$parent"
+              else
+                gh api --method POST "repos/$REPO/issues/$parent/sub_issues" -F sub_issue_id="$id" >/dev/null
+                echo "Linked #$number to #$parent"
+              fi
+            done < <(jq -c --arg label "parent: $parent" '.[] | select(.pull_request == null) | select(([.labels[].name] | index("scope: section")) != null and ([.labels[].name] | index($label)) != null) | select(([.labels[].name | select(startswith("parent: "))] | length) == 1)' <<<"$issues")
+          done
   sync:
     if: github.event_name == 'workflow_dispatch' || vars.ROADMAP_PROJECT_NUMBER != ''
     runs-on: ubuntu-latest
@@ -27,7 +60,7 @@ jobs:
             exit 1
           fi
           owner="${REPO%%/*}"
-          project=$(gh api graphql -f query='query($org:String!,$number:Int!){organization(login:$org){projectV2(number:$number){id title fields(first:100){nodes{... on ProjectV2SingleSelectField{id name options{id name}}}}}}}' -f org="$owner" -F number="$PROJECT_NUMBER" --jq '.data.organization.projectV2')
+          project=$(gh api graphql -f query='query($org:String!,$number:Int!){organization(login:$org){projectV2(number:$number){id title fields(first:100){nodes{... on ProjectV2SingleSelectField{id name options{id name}} ... on ProjectV2Field{id name}}}}}}' -f org="$owner" -F number="$PROJECT_NUMBER" --jq '.data.organization.projectV2')
           pid=$(jq -er '.id' <<<"$project")
           field=$(jq -ec '.fields.nodes[] | select(.name=="Status")' <<<"$project")
           fid=$(jq -er '.id' <<<"$field")
@@ -37,6 +70,18 @@ jobs:
               exit 1
             }
           done
+          section_names='{"basel":"Basel","bern":"Bern","chur":"Chur","epfl":"EPF Lausanne","fhnw":"FHNW","fribourg":"Fribourg","geneva":"Genève","lugano":"Lugano","luzern":"Luzern","neuchatel":"Neuchâtel","unil":"Uni Lausanne","winterthur":"Winterthur","zurich":"Zürich"}'
+          section_field=$(jq -c '.fields.nodes[] | select(.name=="Section")' <<<"$project")
+          if [[ -z "$section_field" && -z "$ISSUE_NUMBER" ]]; then
+            options=$(jq -c '[.[]] + ["National"] | map({name:.,color:"GRAY",description:"Roadmap section"})' <<<"$section_names")
+            payload=$(jq -n --arg p "$pid" --argjson o "$options" '{query:"mutation($input:CreateProjectV2FieldInput!){createProjectV2Field(input:$input){projectV2Field{... on ProjectV2SingleSelectField{id name options{id name}}}}}",variables:{input:{projectId:$p,name:"Section",dataType:"SINGLE_SELECT",singleSelectOptions:$o}}}')
+            if section_field=$(gh api graphql --input - --jq '.data.createProjectV2Field.projectV2Field' <<<"$payload"); then
+              echo "Created Section project field"
+            else
+              echo "::warning::Could not create Section field; continuing with status sync."
+              section_field=''
+            fi
+          fi
           if [[ -n "$ISSUE_NUMBER" ]]; then
             issues=$(gh issue view "$ISSUE_NUMBER" --repo "$REPO" --json id,number,state,labels | jq '[.]')
           else
@@ -60,5 +105,26 @@ jobs:
             option=$(jq -er --arg status "$status" '.options[] | select((.name|ascii_downcase)==$status) | .id' <<<"$field")
             item=$(gh api graphql -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' -f p="$pid" -f c="$node" --jq '.data.addProjectV2ItemById.item.id')
             gh api graphql -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' -f p="$pid" -f i="$item" -f f="$fid" -f o="$option" >/dev/null
+            if [[ -n "$section_field" && "$section_field" != "null" ]] && jq -e '.options | type == "array"' <<<"$section_field" >/dev/null; then
+              slug=$(jq -r '[.labels[].name | select(startswith("section: ")) | ltrimstr("section: ")] | if length == 1 then .[0] else "" end' <<<"$issue")
+              if [[ -n "$slug" ]]; then
+                section_name=$(jq -r --arg s "$slug" '.[$s] // empty' <<<"$section_names")
+              elif jq -e '[.labels[].name] | index("scope: section") != null' <<<"$issue" >/dev/null; then
+                section_name=''
+              else
+                section_name=National
+              fi
+              if [[ -n "$section_name" ]]; then
+                section_option=$(jq -r --arg name "$section_name" '.options[] | select(.name==$name) | .id' <<<"$section_field")
+                if [[ -n "$section_option" ]]; then
+                  section_id=$(jq -er '.id' <<<"$section_field")
+                  if ! gh api graphql -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' -f p="$pid" -f i="$item" -f f="$section_id" -f o="$section_option" >/dev/null; then
+                    echo "::warning::Section field update failed for #$number"
+                  fi
+                else
+                  echo "::warning::No Section option for $section_name"
+                fi
+              fi
+            fi
             echo "Synced #$number -> $status"
           done < <(jq -c '.[]' <<<"$issues")
