@@ -5,10 +5,10 @@ nav_title: 8. Board handover
 order: 8
 permalink: /sections/handover/
 audience: Incoming and outgoing boards
-summary: A repeatable handover process for accounts, Drive access, websites and other section services.
+summary: Give the next board a great start by handing over the accounts, files and tools they'll need.
 ---
 
-<div class="notice"><strong>Do not simply forward the old password.</strong> A role account belongs to the section's position, not its outgoing holder. Coordinate password changes, authentication factors, recovery and active sessions so the incoming holder gains access and the departing holder loses access without losing section data.</div>
+<div class="notice"><strong>A handover is more than passing on a password.</strong> Your ESN account belongs to the position, not the person leaving it. Work with National IT to change the password, update sign-in and recovery methods and end old sessions. The new board should be able to get in, the previous holder should lose access they no longer need, and the section should keep its files and mail.</div>
 
 ## Who does what?
 
@@ -22,13 +22,13 @@ summary: A repeatable handover process for accounts, Drive access, websites and 
 
 ## Before the transition
 
-Ideally start one to two weeks before the agreed handover date. Adapt the timeline to your election and mandate calendar.
+If possible, start a week or two before the handover. Give yourselves time to check access and sort out questions before the new board takes over.
 
-1. Confirm incoming positions and their authorized holders. Identify added, renamed or retired roles, including new board support positions.
+1. Make a list of who is taking over each position. Note which roles are new, changing names or ending, including board support roles.
 2. Contact National IT about changes to managed accounts, aliases, Board group membership or administrator privileges. Allow time for coordination.
-3. Review the inventory: managed and legacy mailboxes, shared drives, Members and Board groups, calendars, website hosting, social accounts, event tools, external services and integrations. Include deadlines and renewals.
+3. Go through the tools your section actually uses: ESN and old kos.li mailboxes, Shared Drives, Members and Board groups, calendars, websites, social media, event tools and connected services. Note upcoming deadlines and renewals.
 4. Move section-owned documents out of personal storage where appropriate. Keep material with a valid retention purpose; do not copy unrelated personal files.
-5. Document current tasks, workflows, contacts and known issues in appropriately restricted section storage. Never write passwords, backup codes or tokens in these documents.
+5. Leave the next board a useful guide to ongoing tasks, how things work, contacts and anything that isn't working yet. Save it somewhere private within your section's storage. Never put passwords, backup codes or access tokens in it.
 6. Agree how each account will be recovered and protected after handover. Arrange a secure reset with National IT if needed, particularly for administrator accounts.
 
 ## On the handover date
@@ -37,10 +37,10 @@ Ideally start one to two weeks before the agreed handover date. Adapt the timeli
 
 1. Confirm the incoming holder's authorization and a reachable, verified contact address.
 2. Coordinate the password change or secure reset. If a setup email is used, verify the recipient can access it and use the link before expiry.
-3. Incoming holder: sign in with the role address and set a new unique password.
-4. Coordinate enrollment of the incoming holder's 2SV methods and removal of obsolete factors, passkeys, recovery email addresses, recovery phones and backup codes as applicable. Confirm working recovery before removing the last usable factor; administrator recovery must be coordinated with National IT.
-5. Revoke former sessions, obsolete app passwords, tokens and unneeded connected applications where applicable. Changing a password alone is not proof that every prior access route is revoked.
-6. Review delegated mailbox access, forwarding rules and filters if the role's mail is on Gmail. During the transition, review legacy kos.li access separately; Google credentials do not control kos.li.
+3. Taking over the role? Sign in with its ESN address and choose a new, unique password.
+4. Set up the new holder's two-step verification (2SV) and review the old holder's sign-in and recovery options with National IT: passkeys, recovery email addresses, phone numbers and backup codes. Make sure the new holder has a working recovery method before removing the last usable one. National IT must coordinate administrator recovery.
+5. Ask the responsible IT person to end old sign-in sessions and remove old app passwords, access tokens and unnecessary connected apps where applicable. Changing the password alone doesn't prove all old access is gone.
+6. If the account uses Gmail, check who else can open its inbox, and review forwarding and filters. If you're still using kos.li, check that access separately; the Google password doesn't control your kos.li mailbox.
 
 ### B. Groups, Drive and delegated administration
 
@@ -71,11 +71,11 @@ Ideally start one to two weeks before the agreed handover date. Adapt the timeli
 | Website or critical integration | Authorized successor can maintain it; service still works |
 | Departing holder | No unauthorized residual access through sessions, factors, delegates, groups or direct grants |
 
-If a test fails, record the blocker and contact National IT. Do not mark a handover complete until critical access and continuity are verified. A suspected compromise requires immediate escalation rather than a routine handover.
+Something not working? Write down what still needs fixing and ask National IT for help. Only tick off the handover when important services and access have been checked. If you suspect someone has unauthorized access, contact National IT immediately rather than waiting for the handover.
 
 ## Copyable handover record
 
-Keep this record in your restricted section workspace. One record per transition is sufficient; attach a private role-by-role inventory if needed.
+Keep a copy of this record somewhere private in your section's Shared Drive. One per board transition is enough, with a private list of each role's tools and access if needed.
 
 - Section:
 - Mandate / transition date:
