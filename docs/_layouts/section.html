@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | ESN Switzerland IT</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/section.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="brand" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">IT</span><span>ESN Switzerland<small>Section help centre</small></span></a><a class="support" href="mailto:webmaster@esn.ch">Contact IT</a></div></header>
+<div class="shell">
+  <nav aria-label="Onboarding guides">
+    <p class="nav-title">GET STARTED</p>
+    {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
+    {% for guide in guides %}
+      <a href="{{ guide.url | relative_url }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.nav_title | default: guide.title | escape }}</a>
+    {% endfor %}
+    <p class="nav-title">RESOURCES</p>
+    <a href="https://github.com/ESN-CH/it-roadmap">National IT handbook &amp; roadmap</a>
+    <a href="https://www.esn.ch/">ESN Switzerland</a>
+  </nav>
+  <main id="main">
+    <div class="eyebrow">{{ page.audience | default: 'All local sections' | escape }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+    {{ content }}
+    <footer><p>ESN Switzerland · National IT · <a href="mailto:webmaster@esn.ch">webmaster@esn.ch</a></p><p>First edition · November 2026 · <a href="https://github.com/ESN-CH/it-roadmap">Documentation repository</a></p></footer>
+  </main>
+</div>
+</body>
+</html>
