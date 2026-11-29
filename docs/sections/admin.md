@@ -14,7 +14,7 @@ Local presidents and webmasters are eligible for the Section Administrator role,
 
 <div class="notice"><strong>Two-step verification is a prerequisite.</strong> During initial onboarding, administrator assignments may be temporarily removed to allow account activation. Google requires two-step verification for administrator accounts. Activate your account, enroll in two-step verification, and contact National IT to have your scoped administrator role confirmed or restored. Do not disable security to regain access.</div>
 
-1. Complete [account activation and two-step verification]({{ '/sections/account/' | relative_url }}).
+1. Complete [account activation and two-step verification](../../sections/account/).
 2. Ask National IT to confirm your local administrator assignment.
 3. Visit [admin.google.com](https://admin.google.com/) and select your ESN role account.
 4. Open **Directory → Users**. Confirm that you are working within your own section.
@@ -54,4 +54,4 @@ For retirement or suspension, agree how to preserve historical mail and files be
 
 Official help: [Reset a user's password](https://support.google.com/a/answer/33319) and [Administrator 2SV enforcement](https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins).
 
-[Next: understand the email migration]({{ '/sections/email/' | relative_url }}).
+[Next: understand the email migration](../../sections/email/).

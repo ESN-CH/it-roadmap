@@ -58,4 +58,4 @@ Review the membership list at the start and end of each semester. Keep it limite
 
 Official help: [Add people to your group](https://support.google.com/groups/answer/2465464).
 
-[Next: local administration]({{ '/sections/admin/' | relative_url }}).
+[Next: local administration](../../sections/admin/).

@@ -33,10 +33,10 @@ Recommended for every managed account and required for administrators.
 3. Set up an approved second factor, such as a passkey, security key or authenticator when available.
 4. Keep recovery methods and backup codes secure. Arrange role-account recovery with National IT during handovers.
 
-If you cannot sign in because of a two-step verification policy, do not attempt to bypass it. See [Troubleshooting]({{ '/sections/help/' | relative_url }}) and contact IT.
+If you cannot sign in because of a two-step verification policy, do not attempt to bypass it. See [Troubleshooting](../../sections/help/) and contact IT.
 
 ## What happens next?
 
 You can use collaboration services as soon as your account and permissions are ready. Keep using kos.li for your email until your section's migration is announced.
 
-[Next: find your Shared Drive]({{ '/sections/drive/' | relative_url }}).
+[Next: find your Shared Drive](../../sections/drive/).

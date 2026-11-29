@@ -46,4 +46,4 @@ For either option, send National IT the desired mailbox, which positions need ac
 
 **I missed my setup link. Are my emails lost?** No. Link expiry does not delete mail. Contact National IT for a new invitation; delays can complicate migration readiness.
 
-[Need help?]({{ '/sections/help/' | relative_url }})
+[Need help?](../../sections/help/)
