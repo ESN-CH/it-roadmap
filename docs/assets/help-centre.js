@@ -77,7 +77,11 @@
     text($('#section-drive-note'), chosen ? (chosen.existing
       ? 'Your section retains its existing Shared Drive arrangement. Confirm group-to-drive permissions with your local team.'
       : 'A standardized Shared Drive was provisioned for your section. Ask your local manager to confirm your access; provisioning does not prove access is active.') : '');
-    text($('#section-selection-note'), storageAvailable ? 'Optional · remembered on this device' : 'Optional · this visit only');
+    text($('#section-selection-note'), storageAvailable ? 'Remembered on this device' : 'This visit only');
+    text($('#workspace-launcher-title'), chosen ? 'ESN ' + chosen.name : 'Your section toolkit');
+    text($('#workspace-domain'), chosen ? address('domain') : 'Google Workspace for ESN');
+    text($('#workspace-section-link'), chosen ? 'Change section' : 'Choose your section');
+    show($('#workspace-details-link'), Boolean(chosen));
     text($('#section-change-status'), chosen ? 'Examples updated for ESN ' + chosen.name + '.' : 'Showing general examples.');
     text($('#copy-address-status'), '');
   }
@@ -113,6 +117,11 @@
     text($('[data-progress-label]', list), done + ' of ' + items.length + ' completed' + (items.length && done === items.length ? ' · checklist complete' : ''));
     const reset = $('[data-reset-checklist]', list);
     if (reset) reset.disabled = !done;
+    if (list.dataset.checklist === 'onboarding') {
+      const complete = items.length > 0 && done === items.length;
+      text($('#onboarding-cta-label'), complete ? 'Review onboarding' : done ? 'Continue onboarding' : 'Start onboarding');
+      text($('#onboarding-resume-status'), complete ? 'Your checklist is complete on this device.' : done ? done + ' of ' + items.length + ' onboarding tasks completed on this device.' : 'One help centre for all 13 local sections.');
+    }
     const hint = $('.checklist-hint', list);
     if (!storageAvailable && hint) text(hint, 'Local storage is unavailable. Progress lasts only for this visit; copy the checklist to keep a record.');
   }
@@ -248,7 +257,7 @@
         }
         li.append(a); searchResults.append(li);
       });
-      const base = query ? (matches.length ? matches.length + (matches.length === 1 ? ' matching guide' : ' matching guides') : 'No matches. Try a shorter term, such as Drive, password or handover.') : 'Popular guides — type a topic to search.';
+      const base = query ? (matches.length ? matches.length + (matches.length === 1 ? ' matching guide' : ' matching guides') : 'No matches. Try a shorter term, such as Drive, password or handover.') : 'Browse guides or type a topic to search.';
       text(searchStatus, base + (phase === 'loading' ? ' Loading full-text index…' : phase === 'fallback' ? ' Full-text search is unavailable; titles and summaries still work.' : ''));
     }
     async function loadIndex() {
