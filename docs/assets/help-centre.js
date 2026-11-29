@@ -686,5 +686,5 @@
   // Reveal enhancements only after their initial state has been populated successfully.
   updateSection();
   refreshChecklists();
-  $('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
+  $$('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
 })();
