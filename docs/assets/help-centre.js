@@ -186,7 +186,48 @@
     if (role === 'hr') text($('#recommended-intro'), 'Manage member access and review permissions. Admin Console access is separate.');
     show($('#recommended-tasks'), container.childElementCount > 0);
   }
-  function refreshChecklists() { lists.forEach(restore); updateRecommendations(); }
+  const supportProblem = $('#support-problem');
+  let supportDraft = '';
+  function updateSupportDraft() {
+    if (!supportProblem) return;
+    const chosen = sections.get(section);
+    const label = supportProblem.selectedOptions[0]?.textContent.trim() || 'Other or not sure';
+    const sectionLabel = chosen ? 'ESN ' + chosen.name : '[Your section]';
+    const roleLabel = role === 'all' ? '[Your role]' : roleLabels[role];
+    const subject = 'ESN IT support: ' + label;
+    const body = [
+      'Hello National IT,', '', 'Section: ' + sectionLabel, 'Role: ' + roleLabel,
+      'Problem: ' + label, 'Affected ESN address: [fill in privately]',
+      'Account type: [managed ESN / personal Google account]',
+      'Task attempted and approximate time: [fill in]',
+      'Redacted error message: [fill in]',
+      'Checks already tried: [fill in]', '', 'Thank you!'
+    ].join('\n');
+    supportDraft = 'To: webmaster@esn.ch\nSubject: ' + subject + '\n\n' + body;
+    const email = $('#support-email');
+    if (email) email.href = 'mailto:webmaster@esn.ch?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    text($('#support-context'), 'Draft for ' + sectionLabel + ' · ' + roleLabel);
+    text($('#support-copy-status'), '');
+  }
+  if (supportProblem) {
+    supportProblem.addEventListener('change', updateSupportDraft);
+    $('#support-copy')?.addEventListener('click', () => copy(supportDraft, $('#support-copy-status')));
+    $('[data-problem-link]').forEach(link => link.addEventListener('click', () => {
+      const value = link.dataset.problemLink;
+      if (Array.from(supportProblem.options).some(option => option.value === value)) supportProblem.value = value;
+      updateSupportDraft();
+    }));
+    // Direct links to a troubleshooting item reveal that answer, even on compact screens.
+    function revealProblem() {
+      const id = location.hash.slice(1);
+      if (!/^problem-[a-z0-9-]+$/.test(id)) return;
+      const details = document.getElementById(id);
+      if (details && details.tagName === 'DETAILS') details.open = true;
+    }
+    window.addEventListener('hashchange', revealProblem);
+    revealProblem();
+  }
+  function refreshChecklists() { lists.forEach(restore); updateRecommendations(); updateSupportDraft(); }
   function save(list) {
     write(listKey(list), entries(list).filter(input => input.checked).map(input => input.dataset.task));
     updateProgress(list);
@@ -281,33 +322,72 @@
     const fallback = $$('[data-guide-url]').map(a => ({ title: a.dataset.guideTitle, summary: a.dataset.guideSummary, url: a.dataset.guideUrl, body: '' }));
     const allowed = new Set(fallback.map(item => item.url));
     let index = fallback, phase = 'idle', opener = null;
-    function normalize(value) { return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    function routeFor(url) { return new URL(url.replace(/^\//, ''), root).href; }
+    function normalize(value) {
+      return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\b(?:2fa|2sv|mfa|two[- ]step verification|two[- ]factor authentication|multi[- ]factor authentication)\b/g, '2sv')
+        .replace(/\b(?:sign[ -]?in|log[ -]?in|login)\b/g, 'signin')
+        .replace(/[^a-z0-9@.]+/g, ' ').trim();
+    }
+    function routeFor(url, anchor) {
+      const target = new URL(url.replace(/^\//, ''), root);
+      if (anchor) target.hash = anchor;
+      return target.href;
+    }
+    // Highlight literal query terms using text nodes, never untrusted HTML.
+    function highlighted(tag, value, terms) {
+      const node = make(tag, '', '');
+      const raw = String(value || '');
+      const matches = terms.filter(term => term.length >= 2).sort((a,b) => b.length-a.length);
+      if (!matches.length) { node.textContent = raw; return node; }
+      const escape = term => term.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(matches.map(escape).join('|'), 'gi');
+      let offset = 0;
+      for (const match of raw.matchAll(pattern)) {
+        node.append(document.createTextNode(raw.slice(offset, match.index)), make('mark', '', match[0]));
+        offset = match.index + match[0].length;
+      }
+      node.append(document.createTextNode(raw.slice(offset)));
+      return node;
+    }
+    let topics = [], headingPhase = 'idle';
     function renderSearch() {
-      const query = normalize(searchInput.value).trim();
+      const query = normalize(searchInput.value);
       const words = query.split(/\s+/).filter(Boolean);
-      const matches = index.map(item => {
-        const title = normalize(item.title), summary = normalize(item.summary), body = normalize(item.body);
-        if (!words.every(word => (title + ' ' + summary + ' ' + body + ' ' + normalize(item.audience)).includes(word))) return null;
-        const score = words.reduce((sum, word) => sum + (title.includes(word) ? 8 : 0) + (summary.includes(word) ? 4 : 0) + (body.includes(word) ? 1 : 0), 0);
+      const rawTerms = searchInput.value.trim().split(/\s+/).filter(Boolean);
+      const candidates = words.length ? [...topics, ...index] : index;
+      const matches = candidates.map(item => {
+        const title = normalize(item.title), summary = normalize(item.summary), body = normalize(item.body), guide = normalize(item.guideTitle);
+        if (!words.every(word => (title + ' ' + summary + ' ' + body + ' ' + guide + ' ' + normalize(item.audience)).includes(word))) return null;
+        const score = words.reduce((sum, word) => sum + (title.includes(word) ? 12 : 0) + (summary.includes(word) ? 4 : 0) + (body.includes(word) ? 2 : 0) + (guide.includes(word) ? 1 : 0), 0) + (item.anchor && words.some(word => title.includes(word)) ? 4 : 0);
         return { item, score };
       }).filter(Boolean).sort((a, b) => b.score - a.score);
+      const focused = searchResults.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
       searchResults.replaceChildren();
-      const shown = query ? matches.slice(0, 10) : matches.slice(1, 6);
+      const shown = query ? matches.slice(0, 12) : matches.filter(x => x.item.url !== '/').slice(0, 6);
       shown.forEach(({ item }) => {
         const li = make('li'), a = make('a', 'search-result');
-        a.href = routeFor(item.url);
-        a.append(make('strong', '', item.title));
-        if (item.summary) a.append(make('span', '', item.summary));
-        if (query && item.body && !normalize(item.title + ' ' + item.summary).includes(words[0])) {
-          const clean = String(item.body).replace(/\{%[\s\S]*?%\}/g, '').replace(/\s+/g, ' ');
-          const pos = normalize(clean).indexOf(words[0]);
-          if (pos >= 0) a.append(make('small', 'search-snippet', (pos > 50 ? '…' : '') + clean.slice(Math.max(0, pos - 50), pos + 95) + '…'));
+        a.href = routeFor(item.url, item.anchor);
+        a.append(highlighted('strong', item.title, rawTerms));
+        if (item.guideTitle) a.append(make('span', 'search-guide-label', item.guideTitle));
+        if (item.summary) a.append(highlighted('span', item.summary, rawTerms));
+        if (query && item.body) {
+          const clean = String(item.body).replace(/\{%[\s\S]*?%\}/g, '').replace(/\s+/g, ' ').trim();
+          const lower = clean.toLowerCase();
+          const positions = rawTerms.map(term => lower.indexOf(term.toLowerCase())).filter(pos => pos >= 0);
+          const pos = positions.length ? Math.min(...positions) : 0;
+          const from = Math.max(0, pos - 55), to = Math.min(clean.length, pos + 120);
+          const snippet = highlighted('small', (from ? '…' : '') + clean.slice(from,to) + (to < clean.length ? '…' : ''), rawTerms);
+          snippet.className = 'search-snippet';
+          if (clean) a.append(snippet);
         }
         li.append(a); searchResults.append(li);
       });
-      const base = query ? (matches.length ? matches.length + (matches.length === 1 ? ' matching guide' : ' matching guides') : 'No matches. Try a shorter term, such as Drive, password or handover.') : 'Browse guides or type a topic to search.';
-      text(searchStatus, base + (phase === 'loading' ? ' Loading full-text index…' : phase === 'fallback' ? ' Full-text search is unavailable; titles and summaries still work.' : ''));
+      if (focused && dialog.open) {
+        const same = $$('a', searchResults).find(a => a.getAttribute('href') === focused);
+        (same || searchInput).focus();
+      }
+      const base = query ? (matches.length ? matches.length + (matches.length === 1 ? ' matching result' : ' matching results') + (matches.length > 12 ? ' · showing 12' : '') : 'No matches. Try a shorter term, such as Drive, password or handover.') : 'Browse guides or type a topic to search.';
+      text(searchStatus, base + (phase === 'loading' || (query && headingPhase === 'loading') ? ' Loading search details…' : phase === 'fallback' || headingPhase === 'partial' ? ' Some search details are unavailable; guide links still work.' : ''));
     }
     async function loadIndex() {
       if (phase === 'ready' || phase === 'loading') return;
@@ -323,19 +403,59 @@
       } catch (_) { index = fallback; phase = 'fallback'; }
       renderSearch();
     }
+    // Load actual rendered guide headings on first typed search, not guessed Markdown slugs.
+    // Same-origin public pages only. Page-level search remains usable if a request fails.
+    async function loadTopics() {
+      if (headingPhase !== 'idle') return;
+      headingPhase = 'loading'; renderSearch();
+      const results = await Promise.allSettled(fallback.map(async guide => {
+        const response = await fetch(routeFor(guide.url), { credentials: 'same-origin' });
+        if (!response.ok) throw new Error('Guide unavailable');
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const article = doc.querySelector('.article-content');
+        if (!article) throw new Error('Guide content unavailable');
+        article.querySelectorAll('.section-context,.recommended-tasks,[data-search-ignore],script,style').forEach(el => el.remove());
+        const headings = Array.from(article.querySelectorAll('h2[id],h3[id],details.problem-item[id] > summary'));
+        return headings.map((heading, i) => {
+          const detail = heading.closest('details.problem-item');
+          const id = detail ? detail.id : heading.id;
+          const range = doc.createRange();
+          if (!detail) {
+            range.setStartAfter(heading);
+            if (headings[i+1]) range.setEndBefore(headings[i+1]); else range.setEnd(article, article.childNodes.length);
+          }
+          const body = detail ? detail.textContent : range.cloneContents().textContent;
+          return { title: heading.textContent.trim(), guideTitle: guide.title, url: guide.url, anchor: id, body: body.replace(/\s+/g,' ').trim() };
+        }).filter(topic => topic.title && topic.anchor);
+      }));
+      topics = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
+      headingPhase = results.every(result => result.status === 'fulfilled') ? 'ready' : 'partial';
+      renderSearch();
+    }
     function openSearch() {
       if (dialog.open) return;
       opener = document.activeElement;
       show(dialog, true); dialog.showModal();
       searchInput.focus(); searchInput.select();
-      renderSearch(); loadIndex();
+      renderSearch(); loadIndex(); if (searchInput.value.trim()) loadTopics();
     }
     trigger.addEventListener('click', openSearch);
     $('#close-search').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { show(dialog, false); if (opener instanceof HTMLElement && opener.isConnected) opener.focus(); });
     dialog.addEventListener('click', e => { if (e.target === dialog) { const rect = dialog.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close(); } });
-    searchInput.addEventListener('input', renderSearch);
-    searchInput.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { const first = $('a', searchResults); if (first) { e.preventDefault(); first.focus(); } } else if (e.key === 'Enter') { const first = $('a', searchResults); if (first && searchInput.value.trim()) { e.preventDefault(); first.click(); } } });
+    searchInput.addEventListener('input', () => { renderSearch(); if (searchInput.value.trim()) loadTopics(); });
+    dialog.addEventListener('keydown', e => {
+      const links = $('a', searchResults);
+      const current = links.indexOf(document.activeElement);
+      if (document.activeElement !== searchInput && current < 0) return;
+      if (e.key === 'ArrowDown' && links.length) {
+        e.preventDefault(); links[Math.min(current + 1, links.length - 1)].focus();
+      } else if (e.key === 'ArrowUp' && current >= 0) {
+        e.preventDefault(); (current === 0 ? searchInput : links[current-1]).focus();
+      } else if (e.key === 'Enter' && document.activeElement === searchInput && links.length && searchInput.value.trim()) {
+        e.preventDefault(); links[0].click();
+      }
+    });
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
   }
   // Reveal only enhancements that were initialized; no-JS users retain all guides.
