@@ -1,0 +1,15 @@
+# Public section domains and the documented Drive provisioning baseline.
+# Existing arrangements are not a claim that group-to-drive access is configured.
+- { name: Basel, slug: basel, existing_drive: true }
+- { name: Bern, slug: bern, existing_drive: false }
+- { name: Chur, slug: chur, existing_drive: false }
+- { name: EPFL, slug: epfl, existing_drive: true }
+- { name: FHNW, slug: fhnw, existing_drive: false }
+- { name: Fribourg, slug: fribourg, existing_drive: false }
+- { name: Geneva, slug: geneva, existing_drive: false }
+- { name: Lugano, slug: lugano, existing_drive: false }
+- { name: Luzern, slug: luzern, existing_drive: false }
+- { name: Neuchâtel, slug: neuchatel, existing_drive: false }
+- { name: UNIL, slug: unil, existing_drive: true }
+- { name: Winterthur, slug: winterthur, existing_drive: false }
+- { name: Zürich, slug: zurich, existing_drive: true }
