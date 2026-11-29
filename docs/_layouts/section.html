@@ -94,7 +94,7 @@
             <select id="section-select">
               <option value="">Choose your section</option>
               {% for section in site.data.sections %}
-              <option value="{{ section.slug | escape }}" data-existing-drive="{{ section.existing_drive }}">{{ section.name | escape }}</option>
+              <option value="{{ section.slug | escape }}" data-domain="{{ section.domain | escape }}" data-drive-status="{{ section.drive_status | escape }}">{{ section.name | escape }}</option>
               {% endfor %}
             </select>
           </div>

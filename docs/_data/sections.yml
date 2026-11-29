@@ -1,15 +1,23 @@
-# Public section domains and the documented Drive provisioning baseline.
-# Existing arrangements are not a claim that group-to-drive access is configured.
-- { name: Basel, slug: basel, existing_drive: true }
-- { name: Bern, slug: bern, existing_drive: false }
-- { name: Chur, slug: chur, existing_drive: false }
-- { name: EPFL, slug: epfl, existing_drive: true }
-- { name: FHNW, slug: fhnw, existing_drive: false }
-- { name: Fribourg, slug: fribourg, existing_drive: false }
-- { name: Geneva, slug: geneva, existing_drive: false }
-- { name: Lugano, slug: lugano, existing_drive: false }
-- { name: Luzern, slug: luzern, existing_drive: false }
-- { name: Neuchâtel, slug: neuchatel, existing_drive: false }
-- { name: UNIL, slug: unil, existing_drive: true }
-- { name: Winterthur, slug: winterthur, existing_drive: false }
-- { name: Zürich, slug: zurich, existing_drive: true }
+# Canonical public names and section domains for all 13 ESN CH sections.
+# Names and website domains checked against https://esn.ch/sections and
+# https://accounts.esn.org/country/ch. The Chur and FHNW domains are current
+# destinations; the legacy htwchur.esn.ch and olten.esn.ch names redirect.
+#
+# Drive status reflects the 28 November 2026 rollout baseline:
+# - configured: new Shared Drive provisioned; local acceptance still needs confirmation.
+# - preserved: pre-existing local arrangement retained.
+# - existing-unverified: Lausanne arrangement exists, but its coverage of the
+#   EPF Lausanne and Uni Lausanne sections is not conclusively mapped.
+- { name: Basel, slug: basel, domain: basel.esn.ch, drive_status: preserved }
+- { name: Bern, slug: bern, domain: bern.esn.ch, drive_status: configured }
+- { name: Chur, slug: chur, domain: chur.esn.ch, drive_status: configured }
+- { name: EPF Lausanne, slug: epfl, domain: epfl.esn.ch, drive_status: existing-unverified }
+- { name: FHNW, slug: fhnw, domain: fhnw.esn.ch, drive_status: configured }
+- { name: Fribourg, slug: fribourg, domain: fribourg.esn.ch, drive_status: configured }
+- { name: Geneva, slug: geneva, domain: geneva.esn.ch, drive_status: configured }
+- { name: Lugano, slug: lugano, domain: lugano.esn.ch, drive_status: configured }
+- { name: Luzern, slug: luzern, domain: luzern.esn.ch, drive_status: configured }
+- { name: Neuchâtel, slug: neuchatel, domain: neuchatel.esn.ch, drive_status: configured }
+- { name: Uni Lausanne, slug: unil, domain: unil.esn.ch, drive_status: existing-unverified }
+- { name: Winterthur, slug: winterthur, domain: winterthur.esn.ch, drive_status: configured }
+- { name: Zürich, slug: zurich, domain: zurich.esn.ch, drive_status: preserved }

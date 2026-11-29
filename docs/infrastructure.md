@@ -39,7 +39,7 @@ National Workspace includes Board, Board Support and Public collaboration areas.
 | EPF Lausanne | epfl.esn.ch | /sections/ESN EPFL |
 | FHNW | fhnw.esn.ch | /sections/ESN FHNW |
 | Fribourg | fribourg.esn.ch | /sections/ESN Fribourg |
-| Genève | geneva.esn.ch | /sections/ESN Geneva |
+| Geneva | geneva.esn.ch | /sections/ESN Geneva |
 | Lugano | lugano.esn.ch | /sections/ESN Lugano |
 | Luzern | luzern.esn.ch | /sections/ESN Luzern |
 | Neuchâtel | neuchatel.esn.ch | /sections/ESN Neuchatel |
@@ -47,7 +47,7 @@ National Workspace includes Board, Board Support and Public collaboration areas.
 | Winterthur | winterthur.esn.ch | /sections/ESN Winterthur |
 | Zürich | zurich.esn.ch | /sections/ESN Zürich |
 
-Use the exact OU spelling for administrative operations; domain slugs are ASCII. Preserve existing national OUs and services.
+Public section names may differ from existing Workspace OU labels (for example, EPF Lausanne / ESN EPFL and Uni Lausanne / ESN UNIL). Use the exact OU spelling for administrative operations; domain slugs are ASCII. Preserve existing national OUs and services.
 
 ## Hosting and DNS
 
