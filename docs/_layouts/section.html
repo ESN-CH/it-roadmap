@@ -15,7 +15,7 @@
   <style>{% include section.css %}</style>
   <script src="{{ root }}assets/help-centre.js" defer></script>
 </head>
-<body data-site-root="{{ root }}" class="{% if page.url == '/' %}home {% endif %}category-{{ category }}">
+<body data-site-root="{{ root }}" data-page-url="{{ page.url | escape }}" class="{% if page.url == '/' %}home {% endif %}category-{{ category }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top-inner">
@@ -31,30 +31,6 @@
 </header>
 <div class="shell">
   <aside class="sidebar">
-    <div class="section-setting" data-enhance hidden>
-      <label for="section-select">Your section</label>
-      <div class="section-select-wrap">
-        {% include guide-icon.html name="globe" %}
-        <select id="section-select">
-          <option value="">All sections</option>
-          {% for section in site.data.sections %}
-          <option value="{{ section.slug | escape }}" data-existing-drive="{{ section.existing_drive }}">{{ section.name | escape }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <p id="section-selection-note">Pick a section to see examples for your team.</p>
-      <label class="role-label" for="onboarding-role">Your role</label>
-      <select id="onboarding-role">
-        <option value="all">All roles</option>
-        <option value="president">President</option>
-        <option value="webmaster">Webmaster</option>
-        <option value="hr">HR manager</option>
-        <option value="board">Other board member</option>
-        <option value="member">Volunteer</option>
-      </select>
-      <p>This helps us suggest the right guides. It doesn't change your permissions.</p>
-      <span id="section-change-status" class="sr-only" role="status"></span>
-    </div>
     <details class="nav-menu" id="guide-menu" open>
       <summary>Browse guides {% include guide-icon.html name="chevron" %}</summary>
       <nav class="nav-content" aria-label="Section IT guides">
@@ -81,11 +57,57 @@
     </details>
   </aside>
   <main id="main" tabindex="-1">
+    <section class="profile-bar {% if page.url == '/' %}profile-bar-home{% else %}profile-bar-compact{% endif %}" id="profile-settings" data-enhance hidden aria-labelledby="profile-title">
+      <div class="profile-copy">
+        <span class="profile-mark" aria-hidden="true">{% include guide-icon.html name="globe" %}</span>
+        <div>
+          <h2 id="profile-title">Make this your ESN guide</h2>
+          <p id="profile-description">Choose your section and position. We'll bring the most useful steps to the front.</p>
+        </div>
+      </div>
+      <div class="profile-fields">
+        <div>
+          <label for="section-select">Your section</label>
+          <div class="section-select-wrap">
+            {% include guide-icon.html name="globe" %}
+            <select id="section-select">
+              <option value="">Choose your section</option>
+              {% for section in site.data.sections %}
+              <option value="{{ section.slug | escape }}" data-existing-drive="{{ section.existing_drive }}">{{ section.name | escape }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="onboarding-role">Your position</label>
+          <select id="onboarding-role">
+            <option value="">Choose your position</option>
+            <option value="president">President</option>
+            <option value="vice-president">Vice-President</option>
+            <option value="treasurer">Treasurer</option>
+            <option value="hr">HR Manager</option>
+            <option value="local-representative">Local Representative</option>
+            <option value="event-manager">Event Manager</option>
+            <option value="communications-manager">Communications Manager</option>
+            <option value="buddy-system">Buddy System Coordinator</option>
+            <option value="webmaster">Webmaster</option>
+            <option value="board">Other board / support role</option>
+            <option value="member">Volunteer / member</option>
+            <option value="all">Just browsing — show all guides</option>
+          </select>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button class="primary-button" type="button" id="profile-apply">Show my guides {% include guide-icon.html name="arrow" %}</button>
+        <p id="profile-save-note" role="status">Your choices stay in this browser only.</p>
+      </div>
+      <span id="section-change-status" class="sr-only" role="status"></span>
+    </section>
     {% if page.url == "/" %}
     <header class="page-head hero">
       <div class="hero-copy">
-        <h1>{{ page.title | escape }}</h1>
-        {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+        <h1 id="home-hero-title">{{ page.title | escape }}</h1>
+        {% if page.summary %}<p class="lead" id="home-hero-lead">{{ page.summary | escape }}</p>{% endif %}
         <div class="hero-actions">
           <a class="primary-button" href="#your-onboarding-checklist"><span id="onboarding-cta-label">Start onboarding</span> {% include guide-icon.html name="arrow" %}</a>
           <a class="secondary-button" href="#choose-a-task">Browse guides</a>
@@ -103,7 +125,7 @@
         <a class="workspace-link" href="{{ root }}sections/help/"><span class="workspace-icon category-orange">{% include guide-icon.html name="6" %}</span><span><strong>Get help</strong><small>Sign-in or access problems</small></span>{% include guide-icon.html name="arrow" %}</a>
         </div>
         <div class="workspace-footer" data-enhance hidden><a id="workspace-section-link" href="#section-select">Choose your section</a><a id="workspace-details-link" href="#section-details" hidden>Group addresses</a></div>
-        <p class="workspace-hint">Remember to check which Google account you're using.</p>
+        <p class="workspace-hint" id="workspace-role-hint">Remember to check which Google account you\'re using.</p>
       </div>
     </header>
     {% else %}
@@ -114,6 +136,22 @@
       <p class="audience-label"><span class="audience-dot" aria-hidden="true"></span> {{ page.audience | default: 'All local sections' | escape }}</p>
     </header>
     {% endif %}
+    {% if page.url == "/" %}
+    {% include section-context.html %}
+    <section class="personalized-summary" id="personalized-summary" data-enhance hidden aria-labelledby="personalized-title" tabindex="-1">
+      <div class="personalized-summary-head">
+        <div><h2 id="personalized-title">Your ESN workspace</h2><p id="personalized-summary-copy">A quick overview of the accounts and access that apply to your role.</p></div>
+        <a class="text-action" href="#profile-settings">Change setup</a>
+      </div>
+      <dl class="personalized-facts">
+        <div><dt>Sign in with</dt><dd id="personalized-account">Your ESN account</dd></div>
+        <div><dt>Drive access</dt><dd id="personalized-drive">Check your section's arrangement</dd></div>
+        <div><dt>Volunteer access</dt><dd id="personalized-access">Managed through your section's Members group</dd></div>
+        <div><dt>Email for now</dt><dd id="personalized-email">Keep using kos.li until your section is told to switch.</dd></div>
+      </dl>
+      <p class="personalized-caveat" id="personalized-caveat">These are tailored instructions, not a live check of your account or permissions.</p>
+    </section>
+    {% endif %}
     <div class="article-grid">
       {% unless page.url == "/" %}
       <aside class="toc" hidden data-toc>
@@ -121,6 +159,13 @@
       </aside>
       {% endunless %}
       <article class="article-content">
+        {% unless page.url == "/" %}
+        <aside class="role-guidance" id="role-guidance" data-enhance hidden aria-labelledby="role-guidance-title" tabindex="-1">
+          <div class="role-guidance-heading"><span class="role-guidance-mark" aria-hidden="true">{% include guide-icon.html name="globe" %}</span><div><h2 id="role-guidance-title">For your position</h2><p id="role-guidance-copy"></p></div></div>
+          <ul id="role-guidance-points"></ul>
+          <p class="role-guidance-note" id="role-guidance-note"></p>
+        </aside>
+        {% endunless %}
         {% if page_meta.section_context %}{% include section-context.html %}{% endif %}
         {{ content }}
       </article>
