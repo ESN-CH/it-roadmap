@@ -1,17 +1,19 @@
 <!doctype html>
 {% assign root = "../../" %}{% if page.url == "/" %}{% assign root = "./" %}{% endif %}
 {% assign category = "blue" %}{% case page.order %}{% when 7 %}{% assign category = "green" %}{% when 8 %}{% assign category = "orange" %}{% when 9 %}{% assign category = "pink" %}{% endcase %}
+{% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FCFBF8">
   <title>{{ page.title | escape }} | ESN Switzerland IT</title>
-  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ root }}assets/esn_ch-light.svg">
   <style>{% include section.css %}</style>
+  <script src="{{ root }}assets/help-centre.js" defer></script>
 </head>
-<body class="{% if page.url == '/' %}home {% endif %}category-{{ category }}">
+<body data-site-root="{{ root }}" class="{% if page.url == '/' %}home {% endif %}category-{{ category }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top-inner">
@@ -20,24 +22,36 @@
       <span class="brand-text"><strong>IT Help Centre</strong><small>For local sections</small></span>
     </a>
     <div class="top-actions">
-      <a class="top-link" href="https://github.com/ESN-CH/it-roadmap">IT roadmap {% include guide-icon.html name="external" %}</a>
-      <a class="support" href="mailto:webmaster@esn.ch">{% include guide-icon.html name="5" %} Contact IT</a>
+      <button class="search-trigger" type="button" data-enhance hidden id="open-search" aria-haspopup="dialog">{% include guide-icon.html name="search" %}<span>Search guides</span><kbd>Ctrl K</kbd></button>
+      <a class="support" href="mailto:webmaster@esn.ch">{% include guide-icon.html name="5" %} <span>Contact IT</span></a>
     </div>
   </div>
 </header>
 <div class="shell">
   <aside class="sidebar">
+    <div class="section-setting" data-enhance hidden>
+      <label for="section-select">Your section</label>
+      <div class="section-select-wrap">
+        {% include guide-icon.html name="globe" %}
+        <select id="section-select">
+          <option value="">All sections</option>
+          {% for section in site.data.sections %}
+          <option value="{{ section.slug | escape }}" data-existing-drive="{{ section.existing_drive }}">{{ section.name | escape }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <p id="section-selection-note">Optional · customize examples</p>
+      <span id="section-change-status" class="sr-only" role="status"></span>
+    </div>
     <details class="nav-menu" id="guide-menu" open>
       <summary>Browse guides {% include guide-icon.html name="chevron" %}</summary>
       <nav class="nav-content" aria-label="Section IT guides">
-        <p class="nav-title">Get started</p>
-        {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
         {% for guide in guides %}
-          {% if guide.order == 7 %}<p class="nav-title">Long-term IT management</p>{% endif %}
+          {% case guide.order %}{% when 0 %}<p class="nav-title">Get connected</p>{% when 3 %}<p class="nav-title">Manage access &amp; mail</p>{% when 6 %}<p class="nav-title">Get help</p>{% when 7 %}<p class="nav-title">Long-term IT</p>{% endcase %}
           {% assign guide_category = "blue" %}{% case guide.order %}{% when 7 %}{% assign guide_category = "green" %}{% when 8 %}{% assign guide_category = "orange" %}{% when 9 %}{% assign guide_category = "pink" %}{% endcase %}
           {% assign icon_name = guide.order | append: '' %}
           {% assign guide_label = guide.nav_title | default: guide.title | split: '. ' | last %}
-          <a class="category-{{ guide_category }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name=icon_name %}<span>{{ guide_label | escape }}</span></a>
+          <a data-guide-url="{{ guide.url | escape }}" data-guide-title="{{ guide.title | escape }}" data-guide-summary="{{ guide.summary | escape }}" class="category-{{ guide_category }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name=icon_name %}<span>{{ guide_label | escape }}</span></a>
         {% endfor %}
         <p class="nav-title">Resources</p>
         <a href="https://github.com/ESN-CH/it-roadmap">{% include guide-icon.html name="book" %}<span>National IT handbook &amp; roadmap</span></a>
@@ -48,42 +62,72 @@
   <main id="main" tabindex="-1">
     {% if page.url == "/" %}
     <header class="page-head hero">
-      <div class="hero-kicker"><span class="brand-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Your section IT hub</div>
-      <h1>{{ page.title | escape }}</h1>
-      {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
-      <div class="hero-meta">
-        <span>{% include guide-icon.html name="globe" %} 13 local sections</span>
-        <span>{% include guide-icon.html name="book" %} Practical step-by-step guides</span>
+      <div class="hero-copy">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+        <div class="hero-actions">
+          <a class="primary-button" href="#your-onboarding-checklist">Start onboarding {% include guide-icon.html name="arrow" %}</a>
+          <a class="secondary-button" href="#choose-a-task">Browse guides</a>
+        </div>
+        <p class="hero-footnote">One help centre for all 13 local sections.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 250 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="30" width="190" height="150" rx="22" fill="#fff" stroke="#B9DCE8"/>
+          <path d="M30 68h190" stroke="#DCE9EE" stroke-width="1.5"/>
+          <circle cx="51" cy="49" r="4" fill="#00AEEF"/><circle cx="66" cy="49" r="4" fill="#EC008C"/><circle cx="81" cy="49" r="4" fill="#8DC63F"/>
+          <rect x="48" y="84" width="50" height="76" rx="9" fill="#E5F6FD"/>
+          <path d="M60 101h26M60 113h19M60 125h22M60 137h16" stroke="#006E9C" stroke-width="3" stroke-linecap="round"/>
+          <rect x="113" y="84" width="88" height="18" rx="6" fill="#EFF7E3"/><path d="m121 93 4 4 7-8" stroke="#36591B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="113" y="111" width="88" height="18" rx="6" fill="#FCE9F4"/><path d="M122 120h61" stroke="#981858" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <rect x="113" y="138" width="88" height="18" rx="6" fill="#FFF1DF"/><path d="M122 147h43" stroke="#82430B" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <path d="M12 90h18M220 127h18M125 180v18M125 12v18" stroke="#00AEEF" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+          <circle cx="12" cy="90" r="5" fill="#EC008C"/><circle cx="238" cy="127" r="5" fill="#F7941D"/><circle cx="125" cy="198" r="5" fill="#8DC63F"/><circle cx="125" cy="12" r="5" fill="#00AEEF"/>
+        </svg>
       </div>
     </header>
     {% else %}
-    <div class="breadcrumb"><a href="{{ root }}">IT Help Centre</a>{% include guide-icon.html name="breadcrumb" %}<span aria-current="page">{{ page.nav_title | default: page.title | split: '. ' | last | escape }}</span></div>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ root }}">IT Help Centre</a>{% include guide-icon.html name="breadcrumb" %}<span aria-current="page">{{ page.nav_title | default: page.title | split: '. ' | last | escape }}</span></nav>
     <header class="page-head">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>{{ page.audience | default: 'All local sections' | escape }}</div>
       <h1>{{ page.title | escape }}</h1>
       {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+      <p class="audience-label"><span class="audience-dot" aria-hidden="true"></span> {{ page.audience | default: 'All local sections' | escape }}</p>
     </header>
     {% endif %}
-    <article class="article-content">
-      {{ content }}
-    </article>
+    <div class="article-grid">
+      {% unless page.url == "/" %}
+      <aside class="toc" hidden data-toc>
+        <details id="toc-menu" open><summary>On this page {% include guide-icon.html name="chevron" %}</summary><nav id="toc-links" aria-label="On this page"></nav></details>
+      </aside>
+      {% endunless %}
+      <article class="article-content">
+        {% if page.order == 0 or page.order == 2 or page.order == 3 or page.order == 4 %}{% include section-context.html %}{% endif %}
+        {{ content }}
+      </article>
+    </div>
+    {% unless page.url == "/" %}
+    <div class="article-end">
+      <p>Need a hand with this task? <a href="{{ root }}sections/help/">Troubleshooting</a> · <a href="mailto:webmaster@esn.ch">Contact National IT</a></p>
+      <div class="page-neighbours">
+        {% assign previous_order = page.order | minus: 1 %}{% assign next_order = page.order | plus: 1 %}
+        {% for guide in guides %}{% if guide.order == previous_order %}<a href="{{ guide.url | remove_first: '/' | prepend: root }}"><small>Previous guide</small><strong>{{ guide.nav_title | default: guide.title | split: '. ' | last | escape }}</strong></a>{% endif %}{% endfor %}
+        {% for guide in guides %}{% if guide.order == next_order %}<a class="next-guide" href="{{ guide.url | remove_first: '/' | prepend: root }}"><small>Next guide</small><strong>{{ guide.nav_title | default: guide.title | split: '. ' | last | escape }} {% include guide-icon.html name="arrow" %}</strong></a>{% endif %}{% endfor %}
+      </div>
+    </div>
+    {% endunless %}
     <footer>
       <div class="footer-top"><p>ESN Switzerland · National IT</p><p><a href="mailto:webmaster@esn.ch">Contact support</a> · <a href="https://github.com/ESN-CH/it-roadmap">Suggest an edit</a></p></div>
       <p>First edition · November 2026</p>
     </footer>
   </main>
 </div>
-<script>
-  // Native disclosure: all navigation remains available without JavaScript.
-  (function () {
-    var menu = document.getElementById('guide-menu');
-    if (!menu || !window.matchMedia) return;
-    var narrow = window.matchMedia('(max-width: 760px)');
-    function sync() { menu.open = !narrow.matches; }
-    sync();
-    if (narrow.addEventListener) narrow.addEventListener('change', sync);
-    else if (narrow.addListener) narrow.addListener(sync);
-  }());
-</script>
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title" hidden>
+  <div class="search-head"><h2 id="search-title">Search guides</h2><button class="icon-button" type="button" id="close-search" aria-label="Close search">{% include guide-icon.html name="close" %}</button></div>
+  <label class="sr-only" for="search-input">Search documentation</label>
+  <div class="search-field">{% include guide-icon.html name="search" %}<input id="search-input" type="search" placeholder="Try password reset, groups, handover…" autocomplete="off" spellcheck="false"></div>
+  <p id="search-status" role="status" class="search-status">Find a guide by topic or task.</p>
+  <ul id="search-results" class="search-results" aria-label="Search results"></ul>
+  <p class="search-hint"><kbd>Esc</kbd> Close · <kbd>Tab</kbd> Move between results</p>
+</dialog>
 </body>
 </html>
