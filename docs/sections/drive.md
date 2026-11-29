@@ -63,7 +63,7 @@ Every section works a little differently, so you can organize your drive however
 
 ## Existing drives
 
-Basel, EPFL, UNIL and Zürich already had their own drives. We kept those setups rather than replacing them. Ask your local team which drive to use and whether its access groups are connected to it; don't assume the new setup applies.
+Basel and Zürich had existing Shared Drive arrangements, which we preserved. The Lausanne Drive arrangement still needs clarification: the current rollout record does not establish whether it serves EPF Lausanne, Uni Lausanne or both. If you're in one of these sections, ask your local team which drive to use and whether its access groups are connected.
 
 For permissions and role descriptions, see [Google's Shared Drive guidance](https://support.google.com/a/users/answer/9310351).
 
