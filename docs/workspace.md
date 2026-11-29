@@ -22,7 +22,7 @@ National IT retains group ownership. Local president, HR and webmaster are manag
 
 ## Shared drives
 
-Nine new drives were created and assigned to their section OUs. Basel, EPFL, UNIL and Zürich were excluded from provisioning to preserve their existing arrangements. The applicability of the existing Lausanne drive to both Lausanne sections remains to be confirmed. Do not alter existing drives unless the section agrees.
+Nine new drives were created and assigned to their section OUs. Basel and Zürich retained their existing local arrangements. The Lausanne sections were also excluded from provisioning based on an existing arrangement, but the rollout record does not establish whether that drive serves EPF Lausanne, Uni Lausanne or both. Confirm local coverage before assuming that both sections have separate drives. Do not alter existing drives unless the section agrees.
 
 | Principal | New section drive | Limited-access Board folder |
 | --- | --- | --- |
