@@ -12,20 +12,20 @@ summary: Everything local board members and volunteers need to get started with 
 ## Choose a task
 
 <div class="guide-grid">
-  <a class="guide-card" href="./sections/account/"><small>01 · BOARD MEMBERS</small><strong>Activate your account</strong><span>Use the setup email within 48 hours, choose your password and sign in safely.</span></a>
-  <a class="guide-card" href="./sections/drive/"><small>02 · EVERYONE</small><strong>Access your Shared Drive</strong><span>Find section files, understand the Board folder and use the correct account.</span></a>
-  <a class="guide-card" href="./sections/groups/"><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span>Give volunteers individual access through Google Groups, without sharing passwords.</span></a>
-  <a class="guide-card" href="./sections/admin/"><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span>Enable two-step verification, manage accounts when delegated and request changes.</span></a>
-  <a class="guide-card" href="./sections/email/"><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span>What stays on kos.li, when to use Gmail and how to request delegated mail access.</span></a>
-  <a class="guide-card" href="./sections/help/"><small>06 · EVERYONE</small><strong>Troubleshooting</strong><span>Resolve common sign-in, permission and mail problems.</span></a>
+  <a class="guide-card category-blue" href="./sections/account/"><span class="card-icon">{% include guide-icon.html name="1" %}</span><small>01 · BOARD MEMBERS</small><strong>Activate your account</strong><span class="card-description">Use the setup email within 48 hours, choose your password and sign in safely.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-blue" href="./sections/drive/"><span class="card-icon">{% include guide-icon.html name="2" %}</span><small>02 · EVERYONE</small><strong>Access your Shared Drive</strong><span class="card-description">Find section files, understand the Board folder and use the correct account.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-blue" href="./sections/groups/"><span class="card-icon">{% include guide-icon.html name="3" %}</span><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span class="card-description">Give volunteers individual access through Google Groups, without sharing passwords.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-blue" href="./sections/admin/"><span class="card-icon">{% include guide-icon.html name="4" %}</span><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span class="card-description">Enable two-step verification, manage accounts when delegated and request changes.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-blue" href="./sections/email/"><span class="card-icon">{% include guide-icon.html name="5" %}</span><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span class="card-description">What stays on kos.li, when to use Gmail and how to request delegated mail access.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-blue" href="./sections/help/"><span class="card-icon">{% include guide-icon.html name="6" %}</span><small>06 · EVERYONE</small><strong>Troubleshooting</strong><span class="card-description">Resolve common sign-in, permission and mail problems.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
 </div>
 
 ## Manage your section over time
 
 <div class="guide-grid">
-  <a class="guide-card" href="./sections/best-practices/"><small>07 · LOCAL BOARDS</small><strong>IT best practices</strong><span>Recommended standards for accounts, security, access, documents and data protection.</span></a>
-  <a class="guide-card" href="./sections/handover/"><small>08 · INCOMING AND OUTGOING BOARDS</small><strong>Board transition and IT handover</strong><span>Securely transfer role accounts, documents, permissions and website access.</span></a>
-  <a class="guide-card" href="./sections/training/"><small>09 · LOCAL LEADERS</small><strong>Training and workshops</strong><span>Proposed onboarding session, practical exercises and preparation checklist.</span></a>
+  <a class="guide-card category-green" href="./sections/best-practices/"><span class="card-icon">{% include guide-icon.html name="7" %}</span><small>07 · LOCAL BOARDS</small><strong>IT best practices</strong><span class="card-description">Recommended standards for accounts, security, access, documents and data protection.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-orange" href="./sections/handover/"><span class="card-icon">{% include guide-icon.html name="8" %}</span><small>08 · INCOMING AND OUTGOING BOARDS</small><strong>Board transition and IT handover</strong><span class="card-description">Securely transfer role accounts, documents, permissions and website access.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+  <a class="guide-card category-pink" href="./sections/training/"><span class="card-icon">{% include guide-icon.html name="9" %}</span><small>09 · LOCAL LEADERS</small><strong>Training and workshops</strong><span class="card-description">Proposed onboarding session, practical exercises and preparation checklist.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
 </div>
 
 ## Which account should I use?

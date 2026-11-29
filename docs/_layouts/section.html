@@ -1,35 +1,89 @@
 <!doctype html>
+{% assign root = "../../" %}{% if page.url == "/" %}{% assign root = "./" %}{% endif %}
+{% assign category = "blue" %}{% case page.order %}{% when 7 %}{% assign category = "green" %}{% when 8 %}{% assign category = "orange" %}{% when 9 %}{% assign category = "pink" %}{% endcase %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FCFBF8">
   <title>{{ page.title | escape }} | ESN Switzerland IT</title>
   <meta name="description" content="{{ site.description | escape }}">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}assets/esn_ch-light.svg">
   <style>{% include section.css %}</style>
 </head>
-<body>
-{% assign root = "../../" %}{% if page.url == "/" %}{% assign root = "./" %}{% endif %}
+<body class="{% if page.url == '/' %}home {% endif %}category-{{ category }}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="top-inner"><a class="brand" href="{{ root }}"><span class="mark" aria-hidden="true">IT</span><span>ESN Switzerland<small>Section help centre</small></span></a><a class="support" href="mailto:webmaster@esn.ch">Contact IT</a></div></header>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="{{ root }}" aria-label="ESN Switzerland IT Help Centre home">
+      <img class="brand-logo" src="{{ root }}assets/esn_ch-light.svg" alt="ESN Switzerland" width="300" height="151">
+      <span class="brand-text"><strong>IT Help Centre</strong><small>For local sections</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="top-link" href="https://github.com/ESN-CH/it-roadmap">IT roadmap {% include guide-icon.html name="external" %}</a>
+      <a class="support" href="mailto:webmaster@esn.ch">{% include guide-icon.html name="5" %} Contact IT</a>
+    </div>
+  </div>
+</header>
 <div class="shell">
-  <nav aria-label="Section IT guides">
-    <p class="nav-title">GET STARTED</p>
-    {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
-    {% for guide in guides %}
-      {% if guide.order == 7 %}<p class="nav-title">LONG-TERM IT MANAGEMENT</p>{% endif %}
-      <a href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.nav_title | default: guide.title | escape }}</a>
-    {% endfor %}
-    <p class="nav-title">RESOURCES</p>
-    <a href="https://github.com/ESN-CH/it-roadmap">National IT handbook &amp; roadmap</a>
-    <a href="https://www.esn.ch/">ESN Switzerland</a>
-  </nav>
-  <main id="main">
-    <div class="eyebrow">{{ page.audience | default: 'All local sections' | escape }}</div>
-    <h1>{{ page.title | escape }}</h1>
-    {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
-    {{ content }}
-    <footer><p>ESN Switzerland · National IT · <a href="mailto:webmaster@esn.ch">webmaster@esn.ch</a></p><p>First edition · November 2026 · <a href="https://github.com/ESN-CH/it-roadmap">Documentation repository</a></p></footer>
+  <aside class="sidebar">
+    <details class="nav-menu" id="guide-menu" open>
+      <summary>Browse guides {% include guide-icon.html name="chevron" %}</summary>
+      <nav class="nav-content" aria-label="Section IT guides">
+        <p class="nav-title">Get started</p>
+        {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
+        {% for guide in guides %}
+          {% if guide.order == 7 %}<p class="nav-title">Long-term IT management</p>{% endif %}
+          {% assign guide_category = "blue" %}{% case guide.order %}{% when 7 %}{% assign guide_category = "green" %}{% when 8 %}{% assign guide_category = "orange" %}{% when 9 %}{% assign guide_category = "pink" %}{% endcase %}
+          {% assign icon_name = guide.order | append: '' %}
+          {% assign guide_label = guide.nav_title | default: guide.title | split: '. ' | last %}
+          <a class="category-{{ guide_category }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name=icon_name %}<span>{{ guide_label | escape }}</span></a>
+        {% endfor %}
+        <p class="nav-title">Resources</p>
+        <a href="https://github.com/ESN-CH/it-roadmap">{% include guide-icon.html name="book" %}<span>National IT handbook &amp; roadmap</span></a>
+        <a href="https://www.esn.ch/">{% include guide-icon.html name="globe" %}<span>ESN Switzerland</span></a>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" tabindex="-1">
+    {% if page.url == "/" %}
+    <header class="page-head hero">
+      <div class="hero-kicker"><span class="brand-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Your section IT hub</div>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+      <div class="hero-meta">
+        <span>{% include guide-icon.html name="globe" %} 13 local sections</span>
+        <span>{% include guide-icon.html name="book" %} Practical step-by-step guides</span>
+      </div>
+    </header>
+    {% else %}
+    <div class="breadcrumb"><a href="{{ root }}">IT Help Centre</a>{% include guide-icon.html name="breadcrumb" %}<span aria-current="page">{{ page.nav_title | default: page.title | split: '. ' | last | escape }}</span></div>
+    <header class="page-head">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>{{ page.audience | default: 'All local sections' | escape }}</div>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+    </header>
+    {% endif %}
+    <article class="article-content">
+      {{ content }}
+    </article>
+    <footer>
+      <div class="footer-top"><p>ESN Switzerland · National IT</p><p><a href="mailto:webmaster@esn.ch">Contact support</a> · <a href="https://github.com/ESN-CH/it-roadmap">Suggest an edit</a></p></div>
+      <p>First edition · November 2026</p>
+    </footer>
   </main>
 </div>
+<script>
+  // Native disclosure: all navigation remains available without JavaScript.
+  (function () {
+    var menu = document.getElementById('guide-menu');
+    if (!menu || !window.matchMedia) return;
+    var narrow = window.matchMedia('(max-width: 760px)');
+    function sync() { menu.open = !narrow.matches; }
+    sync();
+    if (narrow.addEventListener) narrow.addEventListener('change', sync);
+    else if (narrow.addListener) narrow.addListener(sync);
+  }());
+</script>
 </body>
 </html>
