@@ -113,7 +113,7 @@
     const ready = Boolean(section && role);
     show($('#personalized-summary'), ready);
     if (!ready) return;
-    text($('#personalized-title'), selectedSectionName() + ' · ' + roleLabels[role] + ' workspace');
+    text($('#personalized-title'), selectedSectionName() + (role === 'all' ? ' · overview' : ' · ' + roleLabels[role] + ' workspace'));
     text($('#personalized-summary-copy'), 'Here is the account and access setup to keep in mind as you work through the guides.');
     text($('#personalized-account'), accountGuidance() + (roleGroup() === 'member' ? '' : '. If the account for your position is missing, ask your president or National IT.'));
     text($('#personalized-drive'), driveGuidance());
@@ -216,6 +216,7 @@
     const chosen = sections.get(section);
     show($('#section-details'), Boolean(chosen));
     show($('#section-addresses'), Boolean(chosen));
+    $('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
     text($('#section-context-title'), chosen ? selectedSectionName() + ' at a glance' : 'Your section details');
     text($('#section-context-intro'), chosen ? 'Use these details when following the steps in this guide.' : 'Choose your section above to see its domain and access groups.');
     text($('#section-drive-note'), chosen ? driveGuidance() : '');
@@ -366,8 +367,9 @@
       container.append(link);
     });
     const sectionText = section ? ' for ' + selectedSectionName() : '';
-    text($('#recommended-intro'), role && role !== 'all'
-      ? 'A good place to start as ' + roleLabels[role] + sectionText + '. You can still browse every guide below.'
+    text($('#recommended-intro'), role === 'all'
+      ? 'Showing the full guide library' + sectionText + '. Choose a position if you would like a shorter, more focused list.'
+      : role ? 'A good place to start as ' + roleLabels[role] + sectionText + '. You can still browse every guide below.'
       : 'Choose a position above to see a shorter list of guides that match what you do.');
     if (group === 'hr') text($('#recommended-intro'), 'Help volunteers find the files they need. You can manage the Members group if you have been made a Google Groups Manager.');
     show($('#recommended-tasks'), Boolean(role && group !== 'all' && container.childElementCount > 0));
