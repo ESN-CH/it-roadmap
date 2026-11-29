@@ -103,13 +103,18 @@ Review the inventory with the next board. For hosting and domains, coordinate ch
 
 ## Recommended recurring checklist
 
-- [ ] Active role holders and account list are accurate.
-- [ ] Members and Board access match current responsibilities.
-- [ ] Admin and Drive Manager access is necessary and verified.
-- [ ] 2SV and recovery arrangements are working for privileged accounts.
-- [ ] Section documents live in appropriate shared storage.
-- [ ] Personal data is restricted and retention needs have been reviewed.
-- [ ] Website, external tools and integration owners are documented.
-- [ ] Handover and support contacts are current.
+{% capture checklist_items %}
+<div class="checklist-items">
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-1" disabled><span>Active role holders and account list are accurate.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-2" disabled><span>Members and Board access match current responsibilities.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-3" disabled><span>Admin and Drive Manager access is necessary and verified.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-4" disabled><span>2SV and recovery arrangements are working for privileged accounts.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-5" disabled><span>Section documents live in appropriate shared storage.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-6" disabled><span>Personal data is restricted and retention needs have been reviewed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-7" disabled><span>Website, external tools and integration owners are documented.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="best-practices-8" disabled><span>Handover and support contacts are current.</span></label></div>
+</div>
+{% endcapture %}
+{% include guide-checklist.html id="best-practices" label="Recurring IT review checklist" items=checklist_items %}
 
 Continue with the [board handover guide](../handover/) or [training and workshops](../training/).

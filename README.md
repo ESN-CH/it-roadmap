@@ -6,6 +6,12 @@ This repository is the public documentation and work-tracking home for ESN Switz
 
 Local board members and volunteers can use the [section onboarding guides](docs/index.md) for account activation, Google Groups, shared drives, local administration, email migration and troubleshooting, as well as [IT best practices](docs/sections/best-practices.md), [board handover](docs/sections/handover.md) and [training and workshops](docs/sections/training.md).
 
+### Help Centre features and maintenance
+
+The static site offers full-text guide search, section-specific public address examples, role-based onboarding, article contents and reusable checklists. Section selection and checklist progress are browser-local preferences only; they are not synchronized or sent to National IT. No runtime framework, third-party search service or account login is required. Core content remains readable without JavaScript.
+
+Section names, domains and the existing-Drive exceptions live in `docs/_data/sections.yml`. Shared layout, CSS and checklist markup live in `docs/_layouts/` and `docs/_includes/`. Browser enhancements live in `docs/assets/help-centre.js`; Jekyll generates `search-index.json` from the public guide pages.
+
 ### Publish with GitHub Pages
 
 The section help centre uses Jekyll in `docs/`, with a shared navigation layout and no custom build plugins. To publish after merging:

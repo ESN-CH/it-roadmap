@@ -13,7 +13,7 @@ summary: Find shared resources and understand which folders you can open or edit
 1. Go to [drive.google.com](https://drive.google.com/).
 2. Board members: select your ESN role account. Regular members: select the personal Google account your local manager added.
 3. In the left navigation, choose **Shared drives**.
-4. Open the drive for your section, e.g. ESN Bern. For existing Drive arrangements, use the link or instructions your local team provides.
+4. Open the drive for your section, e.g. ESN Bern (select your section above for the relevant domain and arrangement). For existing Drive arrangements, use the link or instructions your local team provides.
 
 If an expected drive is absent, ask your local manager to confirm your group membership and send you the drive link. Access changes may take time to propagate. External accounts are subject to effective sharing policies.
 
