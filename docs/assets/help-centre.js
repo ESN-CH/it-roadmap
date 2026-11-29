@@ -42,6 +42,35 @@
     }
   }
 
+
+  // Theme preference: follow the operating system until the visitor chooses a mode.
+  const themeToggle = $('#theme-toggle');
+  const themeToggleLabel = $('#theme-toggle-label');
+  const themeMeta = $('#theme-color-meta');
+  const systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let themePreference = read('theme', null);
+  if (themePreference !== 'dark' && themePreference !== 'light') themePreference = null;
+  function applyTheme(theme, persist) {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = selected;
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (selected === 'dark' ? 'light' : 'dark') + ' mode');
+    }
+    text(themeToggleLabel, selected === 'dark' ? 'Light mode' : 'Dark mode');
+    if (themeMeta) themeMeta.content = selected === 'dark' ? '#0C1520' : '#FCFBF8';
+    if (persist) {
+      themePreference = selected;
+      write('theme', selected);
+    }
+  }
+  applyTheme(themePreference === 'dark' || themePreference === 'light' ? themePreference : (systemTheme && systemTheme.matches ? 'dark' : 'light'), false);
+  if (systemTheme) {
+    const syncSystemTheme = event => { if (!themePreference) applyTheme(event.matches ? 'dark' : 'light', false); };
+    if (systemTheme.addEventListener) systemTheme.addEventListener('change', syncSystemTheme);
+    else if (systemTheme.addListener) systemTheme.addListener(syncSystemTheme);
+  }
+  if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
   // Navigation and actual sticky-header height (including zoom and wrapping).
   const menu = $('#guide-menu');
   const narrow = matchMedia('(max-width: 820px)');
@@ -216,7 +245,7 @@
     const chosen = sections.get(section);
     show($('#section-details'), Boolean(chosen));
     show($('#section-addresses'), Boolean(chosen));
-    $('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
+    $$('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
     text($('#section-context-title'), chosen ? selectedSectionName() + ' at a glance' : 'Your section details');
     text($('#section-context-intro'), chosen ? 'Use these details when following the steps in this guide.' : 'Choose your section above to see its domain and access groups.');
     text($('#section-drive-note'), chosen ? driveGuidance() : '');
@@ -278,7 +307,7 @@
     }
   });
   $$('[data-copy-address]').forEach(button => button.addEventListener('click', () => copy(address(button.dataset.copyAddress), $('#copy-address-status'))));
-  $('a[href="#section-select"],a[href="#onboarding-role"],a[href="#profile-settings"],a[href="#section-details"]').forEach(a => a.addEventListener('click', () => {
+  $$('a[href="#section-select"],a[href="#onboarding-role"],a[href="#profile-settings"],a[href="#section-details"]').forEach(a => a.addEventListener('click', () => {
     const target = $(a.getAttribute('href'));
     if (target) target.focus();
   }));
@@ -358,7 +387,7 @@
     container.replaceChildren();
     const group = roleGroup();
     const routes = roleGuides[group] || [];
-    const navLinks = $('[data-guide-url]');
+    const navLinks = $$('[data-guide-url]');
     routes.forEach(route => {
       const guide = navLinks.find(a => a.dataset.guideUrl === route);
       if (!guide) return;
@@ -402,7 +431,7 @@
   if (supportProblem) {
     supportProblem.addEventListener('change', updateSupportDraft);
     $('#support-copy')?.addEventListener('click', () => copy(supportDraft, $('#support-copy-status')));
-    $('[data-problem-link]').forEach(link => link.addEventListener('click', () => {
+    $$('[data-problem-link]').forEach(link => link.addEventListener('click', () => {
       const value = link.dataset.problemLink;
       if (Array.from(supportProblem.options).some(option => option.value === value)) supportProblem.value = value;
       updateSupportDraft();
@@ -418,7 +447,7 @@
     revealProblem();
     let printStates = [];
     window.addEventListener('beforeprint', () => {
-      printStates = $('.problem-item').map(item => [item, item.open]);
+      printStates = $$('.problem-item').map(item => [item, item.open]);
       printStates.forEach(([item]) => { item.open = true; });
     });
     window.addEventListener('afterprint', () => { printStates.forEach(([item, open]) => { item.open = open; }); printStates = []; });
@@ -641,7 +670,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog) { const rect = dialog.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close(); } });
     searchInput.addEventListener('input', () => { renderSearch(); if (searchInput.value.trim()) loadTopics(); });
     dialog.addEventListener('keydown', e => {
-      const links = $('a', searchResults);
+      const links = $$('a', searchResults);
       const current = links.indexOf(document.activeElement);
       if (document.activeElement !== searchInput && current < 0) return;
       if (e.key === 'ArrowDown' && links.length) {
@@ -654,7 +683,8 @@
     });
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
   }
-  // Reveal only enhancements that were initialized; no-JS users retain all guides.
+  // Reveal enhancements only after their initial state has been populated successfully.
+  updateSection();
+  refreshChecklists();
   $$('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
-  updateSection(); refreshChecklists();
 })();

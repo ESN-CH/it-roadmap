@@ -8,10 +8,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FCFBF8">
+  <meta name="theme-color" content="#FCFBF8" id="theme-color-meta">
   <title>{{ page.title | escape }} | ESN Switzerland IT</title>
   <meta name="description" content="{{ page.summary | default: site.description | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ root }}assets/esn_ch-light.svg">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("esn-ch-help:v1:theme") || "null");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (systemDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var themeMeta = document.getElementById("theme-color-meta");
+        if (themeMeta) themeMeta.content = theme === "dark" ? "#0C1520" : "#FCFBF8";
+      } catch (_) { document.documentElement.dataset.theme = "light"; }
+    }());
+  </script>
   <style>{% include section.css %}</style>
   <script src="{{ root }}assets/help-centre.js" defer></script>
 </head>
@@ -20,11 +32,20 @@
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="{{ root }}" aria-label="ESN Switzerland IT Help Centre home">
-      <img class="brand-logo" src="{{ root }}assets/esn_ch-light.svg" alt="ESN Switzerland" width="300" height="151">
+      <img class="brand-logo brand-logo-light" src="{{ root }}assets/esn_ch-light.svg" alt="ESN Switzerland" width="300" height="151">
+      <img class="brand-logo brand-logo-dark" src="{{ root }}assets/esn_ch-dark.svg" alt="" aria-hidden="true" width="300" height="151">
       <span class="brand-text"><strong>IT Help Centre</strong><small>For local sections</small></span>
     </a>
     <div class="top-actions">
       <button class="search-trigger" type="button" data-enhance hidden id="open-search" aria-label="Search guides" aria-haspopup="dialog">{% include guide-icon.html name="search" %}<span>Search guides</span><kbd>Ctrl K</kbd></button>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" data-enhance hidden>
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle class="theme-sun-shape" cx="12" cy="12" r="4"></circle>
+          <path class="theme-sun-shape" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          <path class="theme-moon-shape" d="M20.8 14.1A8.5 8.5 0 0 1 9.9 3.2 8.7 8.7 0 1 0 20.8 14.1Z"></path>
+        </svg>
+        <span id="theme-toggle-label">Dark mode</span>
+      </button>
       <a class="support" href="mailto:webmaster@esn.ch">{% include guide-icon.html name="5" %} <span>Contact IT</span></a>
     </div>
   </div>
@@ -57,7 +78,7 @@
     </details>
   </aside>
   <main id="main" tabindex="-1">
-    <section class="profile-bar {% if page.url == '/' %}profile-bar-home{% else %}profile-bar-compact{% endif %}" id="profile-settings" tabindex="-1" data-enhance hidden aria-labelledby="profile-title">
+    <section class="profile-bar {% if page.url == '/' %}profile-bar-home{% else %}profile-bar-compact{% endif %}" id="profile-settings" tabindex="-1" aria-labelledby="profile-title">
       <div class="profile-copy">
         <span class="profile-mark" aria-hidden="true">{% include guide-icon.html name="globe" %}</span>
         <div>
@@ -102,6 +123,7 @@
         <p id="profile-save-note" role="status">Your choices stay in this browser only.</p>
       </div>
       <span id="section-change-status" class="sr-only" role="status"></span>
+      <noscript><p class="profile-noscript">Personalized recommendations need JavaScript. You can still browse all the guides below.</p></noscript>
     </section>
     {% if page.url == "/" %}
     <header class="page-head hero">
