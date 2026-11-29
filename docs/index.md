@@ -68,6 +68,6 @@ Your ESN board account belongs to your position, so it can stay with the section
 
 ## Existing section arrangements
 
-We've set up new Shared Drives for Bern, Chur, FHNW, Fribourg, Geneva, Lugano, Luzern, Neuchâtel and Winterthur. Basel, EPFL, UNIL and Zürich are keeping their existing drives. If you're in one of those four sections, ask your local team which drive to use and whether your access groups are connected to it.
+New standardized Shared Drives have been provisioned for Bern, Chur, FHNW, Fribourg, Geneva, Lugano, Luzern, Neuchâtel and Winterthur. Basel and Zürich kept their existing arrangements. There is also an existing Lausanne Drive arrangement, but its coverage of EPF Lausanne, Uni Lausanne or both has not yet been confirmed. If you're in Basel, Zürich or either Lausanne section, ask your local team which drive to use and whether your access groups are connected.
 
 Missing an account for your board position or not sure who manages your group's access? Get in touch with National IT. We'll help you sort it out rather than creating duplicate accounts or drives.
