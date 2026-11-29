@@ -373,7 +373,7 @@
       ? 'Showing the full guide library' + sectionText + '. Choose a position if you would like a shorter, more focused list.'
       : role ? 'A good place to start as ' + roleLabels[role] + sectionText + '. You can still browse every guide below.'
       : 'Choose a position above to see a shorter list of guides that match what you do.');
-    if (group === 'hr') text($('#recommended-intro'), 'Help volunteers find the files they need. You can manage the Members group if you have been made a Google Groups Manager.');
+    if (group === 'hr') text($('#recommended-intro'), 'As HR Manager' + sectionText + ', help volunteers find the files they need. You can manage the Members group if you have been made a Google Groups Manager.');
     show($('#recommended-tasks'), Boolean(role && group !== 'all' && container.childElementCount > 0));
   }
   const supportProblem = $('#support-problem');
@@ -383,7 +383,7 @@
     const chosen = sections.get(section);
     const label = supportProblem.selectedOptions[0]?.textContent.trim() || 'Other or not sure';
     const sectionLabel = chosen ? 'ESN ' + chosen.name : '[Your section]';
-    const roleLabel = role ? roleLabels[role] : '[Choose your position]';
+    const roleLabel = role === 'all' ? '[Position not selected]' : role ? roleLabels[role] : '[Choose your position]';
     const subject = 'ESN IT support: ' + label;
     const body = [
       'Hello National IT,', '', 'Section: ' + sectionLabel, 'Role: ' + roleLabel,
