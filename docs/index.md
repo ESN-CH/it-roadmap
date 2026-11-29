@@ -1,50 +1,67 @@
 ---
 layout: section
-title: Welcome to Google Workspace
+title: Your ESN IT help centre
 nav_title: Start here
 order: 0
 permalink: /
-summary: Everything local board members and volunteers need to get started with ESN Switzerland's Google Workspace.
+summary: Everything local boards and volunteers need to connect, collaborate and manage their section with Google Workspace.
 ---
 
 <div class="notice"><strong>During onboarding:</strong> Activate your Google account and start using Drive. Keep sending and receiving mail through kos.li until National IT announces your section's Gmail cutover.</div>
 
+## Your onboarding checklist
+
+<p>New to ESN IT? Follow the steps that apply to your role. Returning users can <a href="#choose-a-task">jump to the guides</a>.</p>
+<div class="role-setting" data-enhance hidden><label for="onboarding-role">Show steps for</label><select id="onboarding-role"><option value="all">All roles</option><option value="board">Board member</option><option value="member">Regular volunteer</option><option value="leader">President, HR or webmaster</option></select></div>
+{% capture onboarding_items %}
+<div class="checklist-items">
+  <div class="checklist-item"><label><input type="checkbox" data-task="activate-account" data-roles="board leader" disabled><span>Activate your ESN role account and confirm you can sign in.</span></label><a href="./sections/account/">Account guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="enable-2sv" data-roles="board leader" disabled><span>Set up two-step verification. It is required before delegated administrator access.</span></label><a href="./sections/account/#enable-two-step-verification">Security guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="confirm-group" data-roles="member" disabled><span>Ask a designated local manager to add your personal Google account to the Members group.</span></label><a href="./sections/drive/">Access guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="manage-members" data-roles="leader" disabled><span>Check your Members group and add approved volunteers if you are a designated group manager.</span></label><a href="./sections/groups/">Groups guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="access-drive" data-roles="board member leader" disabled><span>Open Drive with the correct account and verify access to the expected documents.</span></label><a href="./sections/drive/">Drive guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="confirm-admin" data-roles="leader" disabled><span>If you are a president or webmaster, confirm your delegated administrator assignment with National IT after enrolling in 2SV.</span></label><a href="./sections/admin/">Admin guide</a></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="mail-cutover" data-roles="board leader" disabled><span>Confirm which mail service your section should use. Continue using kos.li until the announced cutover.</span></label><a href="./sections/email/">Email guide</a></div>
+</div>
+{% endcapture %}
+{% include guide-checklist.html id="onboarding" label="Section onboarding checklist" items=onboarding_items %}
+
 ## Choose a task
 
-<div class="guide-grid">
-  <a class="guide-card category-blue" href="./sections/account/"><span class="card-icon">{% include guide-icon.html name="1" %}</span><small>01 · BOARD MEMBERS</small><strong>Activate your account</strong><span class="card-description">Use the setup email within 48 hours, choose your password and sign in safely.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-blue" href="./sections/drive/"><span class="card-icon">{% include guide-icon.html name="2" %}</span><small>02 · EVERYONE</small><strong>Access your Shared Drive</strong><span class="card-description">Find section files, understand the Board folder and use the correct account.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-blue" href="./sections/groups/"><span class="card-icon">{% include guide-icon.html name="3" %}</span><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span class="card-description">Give volunteers individual access through Google Groups, without sharing passwords.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-blue" href="./sections/admin/"><span class="card-icon">{% include guide-icon.html name="4" %}</span><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span class="card-description">Enable two-step verification, manage accounts when delegated and request changes.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-blue" href="./sections/email/"><span class="card-icon">{% include guide-icon.html name="5" %}</span><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span class="card-description">What stays on kos.li, when to use Gmail and how to request delegated mail access.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-blue" href="./sections/help/"><span class="card-icon">{% include guide-icon.html name="6" %}</span><small>06 · EVERYONE</small><strong>Troubleshooting</strong><span class="card-description">Resolve common sign-in, permission and mail problems.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+<div class="task-columns">
+  <section class="task-group" aria-labelledby="connected-heading">
+    <h3 id="connected-heading">Get connected</h3>
+    <a class="task-link category-blue" href="./sections/account/"><span class="task-icon">{% include guide-icon.html name="1" %}</span><span><strong>Activate your account</strong><small>Setup links, passwords and two-step verification.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/drive/"><span class="task-icon">{% include guide-icon.html name="2" %}</span><span><strong>Access your Shared Drive</strong><small>Find your files and understand folder access.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/help/"><span class="task-icon">{% include guide-icon.html name="6" %}</span><span><strong>Troubleshooting</strong><small>Resolve sign-in, access and mail problems.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  </section>
+  <section class="task-group" aria-labelledby="manage-heading">
+    <h3 id="manage-heading">Manage your section</h3>
+    <a class="task-link category-blue" href="./sections/groups/"><span class="task-icon">{% include guide-icon.html name="3" %}</span><span><strong>Add or remove members</strong><small>Grant individual volunteer access using Groups.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/admin/"><span class="task-icon">{% include guide-icon.html name="4" %}</span><span><strong>Local administration</strong><small>Manage existing accounts and request changes.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/email/"><span class="task-icon">{% include guide-icon.html name="5" %}</span><span><strong>Email migration and shared inboxes</strong><small>What stays on kos.li and when to use Gmail.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  </section>
 </div>
 
 ## Manage your section over time
 
-<div class="guide-grid">
-  <a class="guide-card category-green" href="./sections/best-practices/"><span class="card-icon">{% include guide-icon.html name="7" %}</span><small>07 · LOCAL BOARDS</small><strong>IT best practices</strong><span class="card-description">Recommended standards for accounts, security, access, documents and data protection.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-orange" href="./sections/handover/"><span class="card-icon">{% include guide-icon.html name="8" %}</span><small>08 · INCOMING AND OUTGOING BOARDS</small><strong>Board transition and IT handover</strong><span class="card-description">Securely transfer role accounts, documents, permissions and website access.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
-  <a class="guide-card category-pink" href="./sections/training/"><span class="card-icon">{% include guide-icon.html name="9" %}</span><small>09 · LOCAL LEADERS</small><strong>Training and workshops</strong><span class="card-description">Proposed onboarding session, practical exercises and preparation checklist.</span><span class="card-action">Read guide {% include guide-icon.html name="arrow" %}</span></a>
+<div class="long-term-guides">
+  <a class="feature-guide category-green" href="./sections/best-practices/"><span class="task-icon">{% include guide-icon.html name="7" %}</span><span><strong>IT best practices</strong><small>Accounts, security, permissions and data protection.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  <a class="feature-guide category-orange" href="./sections/handover/"><span class="task-icon">{% include guide-icon.html name="8" %}</span><span><strong>Board transition and IT handover</strong><small>Transfer accounts, files and services securely.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Proposed agenda, exercises and preparation.</small></span>{% include guide-icon.html name="arrow" %}</a>
 </div>
+
+{% include section-context.html %}
 
 ## Which account should I use?
 
 | I am… | Use… |
 | --- | --- |
-| A board member with an ESN role | The managed account for your position, e.g. `president@bern.esn.ch`. |
+| A board member with an ESN role | The managed account for your position, e.g. <code data-section-address="president">president@bern.esn.ch</code>. |
 | An ordinary volunteer | Your own personal Google account, added to the section's Members group. |
 | A president, HR manager or webmaster managing access | Your own designated ESN role account in Google Groups. |
 
 Role accounts are attached to positions to support handovers. They are not intended to be shared by the whole section.
-
-## Your onboarding checklist
-
-1. Board members: activate your ESN accounts and check that you can sign in.
-2. Presidents, HR and webmasters: check your Members group and add approved volunteers.
-3. Everyone: open Drive using the right account and verify access to the expected documents.
-4. Presidents and webmasters: enable two-step verification before requesting local Admin Console privileges.
-5. Continue using kos.li for mail until your section receives a cutover announcement.
 
 ## Existing section arrangements
 
