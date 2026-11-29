@@ -101,7 +101,7 @@
       </aside>
       {% endunless %}
       <article class="article-content">
-        {% if page.order == 0 or page.order == 2 or page.order == 3 or page.order == 4 %}{% include section-context.html %}{% endif %}
+        {% if page.order == 2 or page.order == 3 or page.order == 4 %}{% include section-context.html %}{% endif %}
         {{ content }}
       </article>
     </div>
