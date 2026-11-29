@@ -12,12 +12,12 @@ summary: Everything local board members and volunteers need to get started with 
 ## Choose a task
 
 <div class="guide-grid">
-  <a class="guide-card" href="{{ '/sections/account/' | relative_url }}"><small>01 · BOARD MEMBERS</small><strong>Activate your account</strong><span>Use the setup email within 48 hours, choose your password and sign in safely.</span></a>
-  <a class="guide-card" href="{{ '/sections/drive/' | relative_url }}"><small>02 · EVERYONE</small><strong>Access your Shared Drive</strong><span>Find section files, understand the Board folder and use the correct account.</span></a>
-  <a class="guide-card" href="{{ '/sections/groups/' | relative_url }}"><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span>Give volunteers individual access through Google Groups, without sharing passwords.</span></a>
-  <a class="guide-card" href="{{ '/sections/admin/' | relative_url }}"><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span>Enable two-step verification, manage accounts when delegated and request changes.</span></a>
-  <a class="guide-card" href="{{ '/sections/email/' | relative_url }}"><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span>What stays on kos.li, when to use Gmail and how to request delegated mail access.</span></a>
-  <a class="guide-card" href="{{ '/sections/help/' | relative_url }}"><small>06 · EVERYONE</small><strong>Troubleshooting and handover</strong><span>Resolve common problems, find support and hand over your role securely.</span></a>
+  <a class="guide-card" href="./sections/account/"><small>01 · BOARD MEMBERS</small><strong>Activate your account</strong><span>Use the setup email within 48 hours, choose your password and sign in safely.</span></a>
+  <a class="guide-card" href="./sections/drive/"><small>02 · EVERYONE</small><strong>Access your Shared Drive</strong><span>Find section files, understand the Board folder and use the correct account.</span></a>
+  <a class="guide-card" href="./sections/groups/"><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span>Give volunteers individual access through Google Groups, without sharing passwords.</span></a>
+  <a class="guide-card" href="./sections/admin/"><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span>Enable two-step verification, manage accounts when delegated and request changes.</span></a>
+  <a class="guide-card" href="./sections/email/"><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span>What stays on kos.li, when to use Gmail and how to request delegated mail access.</span></a>
+  <a class="guide-card" href="./sections/help/"><small>06 · EVERYONE</small><strong>Troubleshooting and handover</strong><span>Resolve common problems, find support and hand over your role securely.</span></a>
 </div>
 
 ## Which account should I use?
