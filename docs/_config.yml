@@ -1,0 +1,10 @@
+title: ESN Switzerland — Section IT Help
+description: Google Workspace onboarding and everyday IT tasks for local sections.
+lang: en
+markdown: kramdown
+exclude:
+  - infrastructure.md
+  - workspace.md
+  - procedures.md
+  - email-migration.md
+  - roadmap.md
