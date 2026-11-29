@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} | ESN Switzerland IT</title>
   <meta name="description" content="{{ site.description | escape }}">
-  <link rel="stylesheet" href="{{ '/assets/section.css' | relative_url }}">
+  <style>{% include section.css %}</style>
 </head>
 <body>
+{% assign root = "../../" %}{% if page.url == "/" %}{% assign root = "./" %}{% endif %}
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="top-inner"><a class="brand" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">IT</span><span>ESN Switzerland<small>Section help centre</small></span></a><a class="support" href="mailto:webmaster@esn.ch">Contact IT</a></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="{{ root }}"><span class="mark" aria-hidden="true">IT</span><span>ESN Switzerland<small>Section help centre</small></span></a><a class="support" href="mailto:webmaster@esn.ch">Contact IT</a></div></header>
 <div class="shell">
   <nav aria-label="Onboarding guides">
     <p class="nav-title">GET STARTED</p>
     {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
     {% for guide in guides %}
-      <a href="{{ guide.url | relative_url }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.nav_title | default: guide.title | escape }}</a>
+      <a href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.nav_title | default: guide.title | escape }}</a>
     {% endfor %}
     <p class="nav-title">RESOURCES</p>
     <a href="https://github.com/ESN-CH/it-roadmap">National IT handbook &amp; roadmap</a>
