@@ -1,0 +1,16 @@
+<section class="section-context" id="section-details" hidden aria-labelledby="section-context-title" data-enhance>
+  <div class="context-head">
+    <div><h2 id="section-context-title">Your section details</h2><p id="section-context-intro">Choose your section in the navigation to see its group addresses.</p></div>
+    <a class="text-action" href="#section-select">Change section</a>
+  </div>
+  <div id="section-addresses" hidden>
+    <dl class="address-list">
+      <div><dt>Section domain</dt><dd><code data-section-address="domain">bern.esn.ch</code><button class="copy-button" type="button" data-copy-address="domain" aria-label="Copy section domain">{% include guide-icon.html name="copy" %}<span>Copy</span></button></dd></div>
+      <div><dt>Members access group</dt><dd><code data-section-address="members">access-members@bern.esn.ch</code><button class="copy-button" type="button" data-copy-address="members" aria-label="Copy Members group address">{% include guide-icon.html name="copy" %}<span>Copy</span></button></dd></div>
+      <div><dt>Board access group</dt><dd><code data-section-address="board">access-board@bern.esn.ch</code><button class="copy-button" type="button" data-copy-address="board" aria-label="Copy Board group address">{% include guide-icon.html name="copy" %}<span>Copy</span></button></dd></div>
+    </dl>
+    <p id="section-drive-note" class="context-note"></p>
+    <div class="context-actions"><a href="https://groups.google.com/">Open Google Groups {% include guide-icon.html name="external" %}</a><a href="https://drive.google.com/">Open Google Drive {% include guide-icon.html name="external" %}</a></div>
+    <p class="inline-status" id="copy-address-status" role="status"></p>
+  </div>
+</section>
