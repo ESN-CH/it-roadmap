@@ -52,6 +52,8 @@ Send National IT the section name, role, requested email address, authorized hol
 
 For retirement or suspension, agree how to preserve historical mail and files before changing access. Never delete accounts or historical data as part of routine handover.
 
+For new board support positions, confirm whether a managed account is needed or whether individual group-based access is sufficient. See [IT best practices](../best-practices/) and [board transition and IT handover](../handover/).
+
 Official help: [Reset a user's password](https://support.google.com/a/answer/33319) and [Administrator 2SV enforcement](https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins).
 
 [Next: understand the email migration](../../sections/email/).

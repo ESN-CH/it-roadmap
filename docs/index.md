@@ -17,7 +17,15 @@ summary: Everything local board members and volunteers need to get started with 
   <a class="guide-card" href="./sections/groups/"><small>03 · PRESIDENT, HR, WEBMASTER</small><strong>Add or remove members</strong><span>Give volunteers individual access through Google Groups, without sharing passwords.</span></a>
   <a class="guide-card" href="./sections/admin/"><small>04 · PRESIDENT, WEBMASTER</small><strong>Local administration</strong><span>Enable two-step verification, manage accounts when delegated and request changes.</span></a>
   <a class="guide-card" href="./sections/email/"><small>05 · BOARD MEMBERS</small><strong>Email migration and shared inboxes</strong><span>What stays on kos.li, when to use Gmail and how to request delegated mail access.</span></a>
-  <a class="guide-card" href="./sections/help/"><small>06 · EVERYONE</small><strong>Troubleshooting and handover</strong><span>Resolve common problems, find support and hand over your role securely.</span></a>
+  <a class="guide-card" href="./sections/help/"><small>06 · EVERYONE</small><strong>Troubleshooting</strong><span>Resolve common sign-in, permission and mail problems.</span></a>
+</div>
+
+## Manage your section over time
+
+<div class="guide-grid">
+  <a class="guide-card" href="./sections/best-practices/"><small>07 · LOCAL BOARDS</small><strong>IT best practices</strong><span>Recommended standards for accounts, security, access, documents and data protection.</span></a>
+  <a class="guide-card" href="./sections/handover/"><small>08 · INCOMING AND OUTGOING BOARDS</small><strong>Board transition and IT handover</strong><span>Securely transfer role accounts, documents, permissions and website access.</span></a>
+  <a class="guide-card" href="./sections/training/"><small>09 · LOCAL LEADERS</small><strong>Training and workshops</strong><span>Proposed onboarding session, practical exercises and preparation checklist.</span></a>
 </div>
 
 ## Which account should I use?

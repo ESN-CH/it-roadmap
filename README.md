@@ -4,7 +4,7 @@ This repository is the public documentation and work-tracking home for ESN Switz
 
 ## Section onboarding help centre
 
-Local board members and volunteers can use the [section onboarding guides](docs/index.md) for account activation, Google Groups, shared drives, local administration, email migration and troubleshooting.
+Local board members and volunteers can use the [section onboarding guides](docs/index.md) for account activation, Google Groups, shared drives, local administration, email migration and troubleshooting, as well as [IT best practices](docs/sections/best-practices.md), [board handover](docs/sections/handover.md) and [training and workshops](docs/sections/training.md).
 
 ### Publish with GitHub Pages
 
