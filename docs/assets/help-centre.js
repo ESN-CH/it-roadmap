@@ -226,6 +226,12 @@
     }
     window.addEventListener('hashchange', revealProblem);
     revealProblem();
+    let printStates = [];
+    window.addEventListener('beforeprint', () => {
+      printStates = $('.problem-item').map(item => [item, item.open]);
+      printStates.forEach(([item]) => { item.open = true; });
+    });
+    window.addEventListener('afterprint', () => { printStates.forEach(([item, open]) => { item.open = open; }); printStates = []; });
   }
   function refreshChecklists() { lists.forEach(restore); updateRecommendations(); updateSupportDraft(); }
   function save(list) {
@@ -324,7 +330,7 @@
     let index = fallback, phase = 'idle', opener = null;
     function normalize(value) {
       return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/\b(?:2fa|2sv|mfa|two[- ]step verification|two[- ]factor authentication|multi[- ]factor authentication)\b/g, '2sv')
+        .replace(/\b(?:2fa|2sv|mfa|(?:2|two)[- ]step verification|(?:2|two)[- ]factor authentication|multi[- ]factor authentication)\b/g, '2sv')
         .replace(/\b(?:sign[ -]?in|log[ -]?in|login)\b/g, 'signin')
         .replace(/[^a-z0-9@.]+/g, ' ').trim();
     }
@@ -367,6 +373,11 @@
       shown.forEach(({ item }) => {
         const li = make('li'), a = make('a', 'search-result');
         a.href = routeFor(item.url, item.anchor);
+        a.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const target = new URL(a.href);
+          if (target.pathname === location.pathname && target.hash) { opener = null; dialog.close(); }
+        });
         a.append(highlighted('strong', item.title, rawTerms));
         if (item.guideTitle) a.append(make('span', 'search-guide-label', item.guideTitle));
         if (item.summary) a.append(highlighted('span', item.summary, rawTerms));
