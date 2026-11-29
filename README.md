@@ -12,8 +12,6 @@ The static site offers full-text guide search, section-specific public address e
 
 Section names, domains and the existing-Drive exceptions live in `docs/_data/sections.yml`. Shared layout, CSS and checklist markup live in `docs/_layouts/` and `docs/_includes/`. Browser enhancements live in `docs/assets/help-centre.js`; Jekyll generates `search-index.json` from the public guide pages.
 
-The dedicated **Validate IT Help Centre** pull-request workflow builds from `docs/` and tests the generated website with Chromium. It does not deploy or modify the existing roadmap workflow. Review the build and browser results before merging; test the live site after deployment.
-
 ### Publish with GitHub Pages
 
 The section help centre uses Jekyll in `docs/`, with a shared navigation layout and no custom build plugins. To publish after merging:
