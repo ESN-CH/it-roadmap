@@ -14,6 +14,12 @@ Section and role preferences and checklist progress are browser-local only; they
 
 Section names, domains and existing-Drive exceptions live in `docs/_data/sections.yml`. Guide categories, labels and icons are maintained in `docs/_data/guide_navigation.yml`; add an entry there when expanding navigation. Existing guide routes and previous/next order remain unchanged. Shared layout, styles and checklist markup live in `docs/_layouts/` and `docs/_includes/`. Browser enhancements live in `docs/assets/help-centre.js`; Jekyll generates `search-index.json` from public guide pages. No framework, third-party search service, account login or new browser-check workflow is required. Core guides remain usable without JavaScript.
 
+### Writing for the Help Centre
+
+Write like an ESN volunteer who enjoys technology and wants to help another member. Most readers are not IT specialists. Start with what the reader wants to achieve, explain why it helps, and use direct, conversational English, short paragraphs and practical examples. Explain unfamiliar terms the first time you use them. Prefer everyday language over infrastructure jargon. Keep exact Google button names and service names so readers can follow along.
+
+Save deeper technical explanations for administration, website management, hosting and webmaster tasks. Link to those guides rather than making every volunteer learn the infrastructure. Use a friendly tone even in technical reference material. Distinguish advice from requirements, keep security and privacy warnings unambiguous, and do not imply that accounts, permissions, migrations or workshops are confirmed when they are not. Preserve existing heading anchors, checklist IDs and guide URLs when editing.
+
 ### Publish with GitHub Pages
 
 The section help centre uses Jekyll in `docs/`, with a shared navigation layout and no custom build plugins. To publish after merging:
