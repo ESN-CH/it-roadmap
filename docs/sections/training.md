@@ -5,14 +5,14 @@ nav_title: 9. Training and workshops
 order: 9
 permalink: /sections/training/
 audience: Local presidents, webmasters and HR managers
-summary: Proposed onboarding session, self-guided preparation and practical exercises for local teams.
+summary: Learn how ESN's tools fit together, try a few things yourself and bring your questions to our planned onboarding workshop.
 ---
 
-<div class="notice"><strong>Workshop status: proposed, not scheduled.</strong> National IT intends to organize an online onboarding session. No date, registration link, recording or slide deck has been confirmed. Details will be published here once agreed and communicated to sections.</div>
+<div class="notice"><strong>We're planning an online workshop!</strong> We haven't confirmed a date, registration link, slides or recording yet. We'll share the details here once they're agreed and announced to sections.</div>
 
 ## Who should attend?
 
-The session is intended for local presidents, webmasters, HR managers and anyone responsible for section IT or member access. Sections with existing Drive arrangements are welcome; we can address their differences rather than assuming they follow the new standardized setup.
+If you're a president, webmaster, HR manager or someone who helps with your section's IT or member access, this is for you. Already using your own Shared Drive setup? You're welcome too! We can talk through the differences.
 
 ## Before the session
 
@@ -37,11 +37,11 @@ The agenda and duration are proposals, not a confirmed invitation.
 
 ## Self-guided practical exercises
 
-These can also be used independently of a workshop. Use a designated test account or an explicitly authorized volunteer and non-sensitive test documents. Do not change live permissions just to demonstrate a feature.
+Want to try things before the workshop? These exercises work on their own too. Use an approved test account (or a volunteer who is explicitly authorized to take part) and test files without private information. Don't change real access settings just for a demo.
 
 ### Exercise 1 — Account and identity
 
-Sign in to Drive with your managed role account. Verify the account in the profile menu. Check security settings and confirm 2SV status. If admin access is missing, confirm the prerequisites and request restoration through National IT rather than relaxing security.
+Open Drive with your ESN account and check the profile icon to make sure it's the right one. Have a look at your security settings and check two-step verification. If you're supposed to be an admin but can't access the console, check the requirements in the admin guide and ask National IT for help rather than loosening security.
 
 ### Exercise 2 — Member access
 
@@ -70,7 +70,7 @@ Use the [handover checklist](../handover/) to simulate a board transition on pap
 {% endcapture %}
 {% include guide-checklist.html id="training" label="Section readiness after training" items=checklist_items %}
 
-Report unresolved blockers privately to National IT. Completion of these exercises does not by itself authorize an email cutover.
+Still stuck on something? Let National IT know privately. Working through these exercises is a great way to prepare, but it doesn't mean your section can switch to Gmail yet.
 
 ## Workshop materials
 
