@@ -36,7 +36,7 @@ These groups are for access to files, not for sending newsletters. The Board gro
 
 Let's check that it actually worked. Ask the new member to open [Google Drive](https://drive.google.com/) with the same personal Google account and look under **Shared drives**. Send them the drive link if needed. Changes can take a little time to show up. Have them try opening a general section document, then check that they cannot open a private Board document.
 
-A note for Basel, EPFL, UNIL and Zürich: your existing drives were kept as they were, so check with your local team whether these groups are connected to them. The nine new drives already have these access groups linked.
+Basel and Zürich kept their existing Drive arrangements. The Lausanne Drive mapping still needs confirmation for EPF Lausanne and Uni Lausanne, so check locally which drive your section uses and whether the access groups are connected. The nine new drives have these access groups linked.
 
 ## Remove a departing member
 
