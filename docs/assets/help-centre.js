@@ -9,6 +9,7 @@
   let storageAvailable = true;
   const transient = new Map();
   function read(key, fallback) {
+    if (transient.has(key)) return transient.get(key);
     try { const value = localStorage.getItem(prefix + key); return value === null ? (transient.get(key) ?? fallback) : JSON.parse(value); }
     catch (_) { storageAvailable = false; return transient.get(key) ?? fallback; }
   }
@@ -183,6 +184,7 @@
         return [heading, a];
       });
       show(toc, true);
+      toc.closest('.article-grid').classList.add('has-toc');
       const compact = matchMedia('(max-width: 1199px)');
       const syncToc = () => { $('#toc-menu').open = !compact.matches; };
       syncToc();
