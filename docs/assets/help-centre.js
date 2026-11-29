@@ -90,7 +90,7 @@
   const select = $('#section-select');
   const roleSelect = $('#onboarding-role');
   const sectionOptions = select ? Array.from(select.options) : [];
-  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), existing: o.dataset.existingDrive === 'true' }]));
+  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), domain: o.dataset.domain, driveStatus: o.dataset.driveStatus }]));
   const validRoles = ['', 'all', 'president', 'vice-president', 'treasurer', 'hr', 'local-representative', 'event-manager', 'communications-manager', 'buddy-system', 'webmaster', 'board', 'member'];
   const roleLabels = {
     '': 'Choose your position', all: 'All guides', president: 'President', 'vice-president': 'Vice-President',
@@ -111,8 +111,8 @@
   if (select) select.value = section;
   if (roleSelect) roleSelect.value = role;
   const roleGroup = () => roleGroups[role] || 'all';
-  const address = (kind, slug = section || 'bern') => {
-    const domain = slug + '.esn.ch';
+  const address = (kind, sectionKey = section) => {
+    const domain = sections.get(sectionKey)?.domain || 'bern.esn.ch';
     return ({ domain, members: 'access-members@' + domain, board: 'access-board@' + domain, president: 'president@' + domain })[kind] || '';
   };
   function selectedSectionName() {
@@ -134,9 +134,9 @@
   function driveGuidance() {
     const chosen = sections.get(section);
     if (!chosen) return 'Choose your section to see its Drive arrangement.';
-    return chosen.existing
-      ? 'Your section keeps its existing Shared Drive arrangement. Ask your local team which drive to use and whether the access groups are connected.'
-      : 'Your section has the standardized Shared Drive arrangement. Ask a local manager to confirm your membership and access.';
+    if (chosen.driveStatus === 'preserved') return 'Your section’s existing Shared Drive arrangement was retained. Ask your local team which drive to use and whether the access groups are connected.';
+    if (chosen.driveStatus === 'existing-unverified') return 'The existing Lausanne Drive arrangement has not been mapped conclusively to EPF Lausanne and Uni Lausanne. Ask your local team which drive serves your section and whether its access groups are connected.';
+    return 'A new standardized Shared Drive has been provisioned for your section. Ask a local manager to confirm your membership and access.';
   }
   function updateHomeSummary() {
     const ready = Boolean(section && role);
@@ -153,7 +153,7 @@
   function guidanceFor(page, group) {
     const chosen = sections.get(section);
     const driveNote = chosen
-      ? (chosen.existing ? 'Your section has an existing Drive arrangement; check locally whether the groups are connected.' : 'Your section uses the standardized Shared Drive arrangement; confirm your own access with a local manager.')
+      ? driveGuidance()
       : 'Choose your section above to see its exact group addresses and Drive arrangement.';
     let intro = '';
     let points = [];
