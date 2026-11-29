@@ -57,13 +57,18 @@ Use the [handover checklist](../handover/) to simulate a board transition on pap
 
 ## Section readiness after training
 
-- [ ] Board account list and missing roles are confirmed.
-- [ ] Local board members can sign in or have requested support.
-- [ ] Designated group managers can manage volunteer access.
-- [ ] Board and ordinary member Drive access have been tested.
-- [ ] Local administrators understand the 2SV prerequisite and delegated scope.
-- [ ] The board knows which mail service to use until cutover.
-- [ ] A person is responsible for coordinating the next IT handover.
+{% capture checklist_items %}
+<div class="checklist-items">
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-1" disabled><span>Board account list and missing roles are confirmed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-2" disabled><span>Local board members can sign in or have requested support.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-3" disabled><span>Designated group managers can manage volunteer access.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-4" disabled><span>Board and ordinary member Drive access have been tested.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-5" disabled><span>Local administrators understand the 2SV prerequisite and delegated scope.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-6" disabled><span>The board knows which mail service to use until cutover.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="training-7" disabled><span>A person is responsible for coordinating the next IT handover.</span></label></div>
+</div>
+{% endcapture %}
+{% include guide-checklist.html id="training" label="Section readiness after training" items=checklist_items %}
 
 Report unresolved blockers privately to National IT. Completion of these exercises does not by itself authorize an email cutover.
 
