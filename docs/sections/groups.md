@@ -10,12 +10,12 @@ summary: Add approved volunteers using their own Google accounts. No Google Admi
 
 ## Understand the two groups
 
-Every section has two access groups. Replace the example domain with your own section domain.
+Every section has two access groups. Select your section above to customize the addresses, or replace the Bern example domain manually.
 
-| Group (Bern example) | Purpose | Who manages it? |
+| Group address (example if no section selected) | Purpose | Who manages it? |
 | --- | --- | --- |
-| `access-members@bern.esn.ch` | General section resources | Designated president, HR and webmaster |
-| `access-board@bern.esn.ch` | Board resources | National IT |
+| <code data-section-address="members">access-members@bern.esn.ch</code> | General section resources | Designated president, HR and webmaster |
+| <code data-section-address="board">access-board@bern.esn.ch</code> | Board resources | National IT |
 
 These are permission groups, not mailing lists. Only approved managed board accounts belong in the Board group. Ordinary volunteers should never share a board account password.
 
@@ -23,7 +23,7 @@ These are permission groups, not mailing lists. Only approved managed board acco
 
 1. Ask for the volunteer's individual email address associated with a Google account. It does not have to end in Gmail.
 2. Open [Google Groups](https://groups.google.com/) and switch to your managed ESN role account.
-3. Select **My groups**, then your section's **Members Access** group. Verify that its email is `access-members@` followed by your section domain.
+3. Select **My groups**, then your section's **Members Access** group. Verify that its email matches your section’s Members access group (shown above).
 4. Select **People → Members**, then **Add members**.
 5. Enter the volunteer's Google account email address. Add multiple approved volunteers together if needed.
 6. Select **Member** as the role, and **No email** as the subscription option if offered.
