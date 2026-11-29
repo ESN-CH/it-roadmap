@@ -398,7 +398,6 @@ footer p { margin: .3rem 0; }footer a { font-weight: 650; }
   border: 1px solid #C9DDE6;
   border-radius: 16px;
   background: rgba(255,255,255,.96);
-  box-shadow: 0 8px 24px rgba(16,27,45,.045);
 }
 .profile-bar-home {
   padding: 21px 23px;
