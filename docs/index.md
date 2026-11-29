@@ -10,7 +10,7 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
 <div class="notice"><strong>A quick note about email:</strong> You can set up your Google account and start using Drive now. Keep using kos.li for email until National IT tells your section it's time to switch to Gmail.</div>
 
 <section class="recommended-tasks" id="recommended-tasks" hidden aria-labelledby="recommended-title">
-  <div class="recommendation-heading"><div><h2 id="recommended-title">Recommended for you</h2><p id="recommended-intro"></p></div><a class="text-action" href="#onboarding-role">Change role</a></div>
+  <div class="recommendation-heading"><div><h2 id="recommended-title">Your next steps</h2><p id="recommended-intro"></p></div><a class="text-action" href="#profile-settings">Change setup</a></div>
   <div id="recommended-links" class="recommended-links"></div>
 </section>
 
@@ -33,8 +33,8 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
 
 ## Your onboarding checklist
 
-<p>Not sure where to start? Pick your role and tick off the steps that apply to you. Come back to this list whenever you're ready.</p>
-<p class="role-summary" data-enhance hidden><span id="checklist-role-summary">Showing all roles.</span> <a href="#onboarding-role">Change role</a></p>
+<p>Your checklist follows the position you selected above. Tick off each step as you go; your progress stays in this browser for the section you selected.</p>
+<p class="role-summary" data-enhance hidden><span id="checklist-role-summary">Showing all roles.</span> <a href="#profile-settings">Change position</a></p>
 {% capture onboarding_items %}
 <div class="checklist-items">
   <div class="checklist-item"><label><input type="checkbox" data-task="activate-account" data-roles="board president webmaster hr" disabled><span>Set up your ESN account and check that you can sign in.</span></label><a href="./sections/account/">Account guide</a></div>
@@ -55,8 +55,6 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
   <a class="feature-guide category-orange" href="./sections/handover/"><span class="task-icon">{% include guide-icon.html name="8" %}</span><span><strong>Board transition and IT handover</strong><small>Give the next board a head start without losing access or files.</small></span>{% include guide-icon.html name="arrow" %}</a>
   <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Learn together and try the tools for yourself.</small></span>{% include guide-icon.html name="arrow" %}</a>
 </div>
-
-{% include section-context.html %}
 
 ## Which account should I use?
 
