@@ -86,19 +86,24 @@ Keep this record in your restricted section workspace. One record per transition
 
 **Checklist**
 
-- [ ] Approved role list and incoming holders confirmed.
-- [ ] New roles, renamed accounts and legacy aliases requested.
-- [ ] Section files and open tasks transferred.
-- [ ] Passwords changed or secure resets completed.
-- [ ] 2SV, recovery factors and old sessions reviewed.
-- [ ] Members group and direct permissions reviewed.
-- [ ] Board group, delegated admin and Drive Manager access reviewed.
-- [ ] Mailboxes, forwarding and delegation reviewed for the active mail service.
-- [ ] Websites, hosting, calendars and external services reviewed.
-- [ ] Integrations, renewal contacts and backups handed over.
-- [ ] Incoming holder and ordinary-member access tested.
-- [ ] Outgoing access removed where no longer authorized.
-- [ ] Remaining blockers recorded with responsible owner.
+{% capture checklist_items %}
+<div class="checklist-items">
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-1" disabled><span>Approved role list and incoming holders confirmed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-2" disabled><span>New roles, renamed accounts and legacy aliases requested.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-3" disabled><span>Section files and open tasks transferred.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-4" disabled><span>Passwords changed or secure resets completed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-5" disabled><span>2SV, recovery factors and old sessions reviewed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-6" disabled><span>Members group and direct permissions reviewed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-7" disabled><span>Board group, delegated admin and Drive Manager access reviewed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-8" disabled><span>Mailboxes, forwarding and delegation reviewed for the active mail service.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-9" disabled><span>Websites, hosting, calendars and external services reviewed.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-10" disabled><span>Integrations, renewal contacts and backups handed over.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-11" disabled><span>Incoming holder and ordinary-member access tested.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-12" disabled><span>Outgoing access removed where no longer authorized.</span></label></div>
+  <div class="checklist-item"><label><input type="checkbox" data-task="handover-13" disabled><span>Remaining blockers recorded with responsible owner.</span></label></div>
+</div>
+{% endcapture %}
+{% include guide-checklist.html id="handover" label="Board handover checklist" items=checklist_items %}
 
 The local president should confirm completion with the incoming board and escalate unresolved national changes privately to [National IT](mailto:webmaster@esn.ch).
 
