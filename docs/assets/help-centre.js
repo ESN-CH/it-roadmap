@@ -91,17 +91,30 @@
     updateSection(); refreshChecklists();
   });
   $$('[data-copy-address]').forEach(button => button.addEventListener('click', () => copy(address(button.dataset.copyAddress), $('#copy-address-status'))));
-  $$('a[href="#section-select"]').forEach(a => a.addEventListener('click', () => { if (select) select.focus(); }));
+  $('a[href="#section-select"],a[href="#onboarding-role"]').forEach(a => a.addEventListener('click', () => { const target = $(a.getAttribute('href')); if (target) target.focus(); }));
 
   // Reusable checklist states, separate by public section and chosen audience.
   const roleSelect = $('#onboarding-role');
-  const validRoles = ['all', 'board', 'member', 'leader'];
+  const validRoles = ['all', 'board', 'member', 'president', 'webmaster', 'hr'];
   let role = read('role', 'all');
-  if (!validRoles.includes(role)) role = 'all';
+  if (!validRoles.includes(role)) role = 'all'; // A legacy combined leader role needs a new explicit choice.
   if (roleSelect) roleSelect.value = role;
   const lists = $$('[data-checklist]');
   function listKey(list) {
-    return 'checklist:' + (section || 'general') + ':' + list.dataset.checklist + (list.dataset.checklist === 'onboarding' ? ':' + role : '');
+    return 'checklist:' + (section || 'general') + ':' + list.dataset.checklist;
+  }
+  function savedTasks(list) {
+    const key = listKey(list);
+    let saved = read(key, null);
+    if (saved === null && list.dataset.checklist === 'onboarding') {
+      // Migrate legacy role-specific selections once. An empty saved array also marks migration complete.
+      saved = [...new Set(['all', 'board', 'member', 'leader'].flatMap(oldRole => {
+        const old = read(key + ':' + oldRole, []);
+        return Array.isArray(old) ? old : [];
+      }))];
+      write(key, saved);
+    }
+    return Array.isArray(saved) ? saved : [];
   }
   function entries(list) { return $$('input[type="checkbox"][data-task]', list); }
   function eligible(input, list) {
@@ -121,12 +134,20 @@
       const complete = items.length > 0 && done === items.length;
       text($('#onboarding-cta-label'), complete ? 'Review onboarding' : done ? 'Continue onboarding' : 'Start onboarding');
       text($('#onboarding-resume-status'), complete ? 'Your checklist is complete on this device.' : done ? done + ' of ' + items.length + ' onboarding tasks completed on this device.' : 'One help centre for all 13 local sections.');
+      const next = items.find(input => !input.checked);
+      const nextLink = next?.closest('.checklist-item')?.querySelector('a');
+      show($('#resume-next'), Boolean(next && nextLink));
+      if (next && nextLink) {
+        text($('#resume-task'), 'Next: ' + next.closest('label').querySelector('span').textContent.trim());
+        const link = $('#resume-guide');
+        if (link) link.href = nextLink.href;
+      }
     }
     const hint = $('.checklist-hint', list);
     if (!storageAvailable && hint) text(hint, 'Local storage is unavailable. Progress lasts only for this visit; copy the checklist to keep a record.');
   }
   function restore(list) {
-    const saved = read(listKey(list), []);
+    const saved = savedTasks(list);
     const checked = new Set(Array.isArray(saved) ? saved : []);
     entries(list).forEach(input => {
       const active = eligible(input, list);
@@ -137,9 +158,37 @@
     text($('[data-checklist-status]', list), '');
     updateProgress(list);
   }
-  function refreshChecklists() { lists.forEach(restore); }
+  const roleLabels = { all: 'All roles', board: 'Other board member', member: 'Volunteer', president: 'President', webmaster: 'Webmaster', hr: 'HR manager' };
+  const roleGuides = {
+    president: ['/sections/groups/', '/sections/admin/', '/sections/handover/'],
+    webmaster: ['/sections/admin/', '/sections/best-practices/', '/sections/handover/'],
+    hr: ['/sections/groups/', '/sections/drive/', '/sections/best-practices/'],
+    board: ['/sections/account/', '/sections/drive/', '/sections/email/'],
+    member: ['/sections/drive/', '/sections/help/']
+  };
+  function updateRecommendations() {
+    text($('#checklist-role-summary'), 'Showing steps for: ' + roleLabels[role] + '.');
+    const container = $('#recommended-links');
+    if (!container) return;
+    container.replaceChildren();
+    const routes = roleGuides[role] || [];
+    const navLinks = $('[data-guide-url]');
+    routes.forEach(route => {
+      const guide = navLinks.find(a => a.dataset.guideUrl === route);
+      if (!guide) return;
+      const link = guide.cloneNode(true);
+      link.removeAttribute('aria-current');
+      ['data-guide-url', 'data-guide-title', 'data-guide-summary'].forEach(attr => link.removeAttribute(attr));
+      link.classList.add('recommended-link');
+      container.append(link);
+    });
+    text($('#recommended-intro'), 'Useful starting points for ' + roleLabels[role].toLowerCase() + 's. All guides remain available below.');
+    if (role === 'hr') text($('#recommended-intro'), 'Manage member access and review permissions. Admin Console access is separate.');
+    show($('#recommended-tasks'), container.childElementCount > 0);
+  }
+  function refreshChecklists() { lists.forEach(restore); updateRecommendations(); }
   function save(list) {
-    write(listKey(list), entries(list).filter(input => input.checked && eligible(input, list)).map(input => input.dataset.task));
+    write(listKey(list), entries(list).filter(input => input.checked).map(input => input.dataset.task));
     updateProgress(list);
   }
   lists.forEach(list => {
@@ -153,8 +202,8 @@
     });
     const reset = $('[data-reset-checklist]', list);
     if (reset) reset.addEventListener('click', () => {
-      if (!window.confirm('Clear the saved progress for this checklist and selected section?')) return;
-      entries(list).forEach(input => { input.checked = false; });
+      if (!window.confirm('Clear the visible tasks for this checklist and selected section?')) return;
+      entries(list).filter(input => eligible(input, list)).forEach(input => { input.checked = false; });
       save(list); text($('[data-checklist-status]', list), 'Checklist reset.');
     });
   });
