@@ -2,6 +2,21 @@
 
 This repository is the public documentation and work-tracking home for ESN Switzerland (ESN CH) IT. It describes national infrastructure, the responsibilities of national IT and 13 local sections, and the transition to centrally managed Google Workspace.
 
+## Section onboarding help centre
+
+Local board members and volunteers can use the [section onboarding guides](docs/index.md) for account activation, Google Groups, shared drives, local administration, email migration and troubleshooting.
+
+### Publish with GitHub Pages
+
+The section help centre uses Jekyll in `docs/`, with a shared navigation layout and no custom build plugins. To publish after merging:
+
+1. Open repository **Settings → Pages**.
+2. Select **Deploy from a branch**.
+3. Select branch `main` and folder `/docs`, then save.
+4. Confirm the Pages build succeeds and open the URL shown by GitHub. The expected default project URL is `https://esn-ch.github.io/it-roadmap/`.
+
+If Pages already uses another publishing source or custom domain, review it before changing settings. The national handbook below remains available in GitHub; its administrative runbooks are excluded from this section-facing site. Excluding files from the site does not make them private in a public repository.
+
 ## Handbook
 
 | Document | Purpose |
