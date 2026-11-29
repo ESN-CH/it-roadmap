@@ -47,7 +47,7 @@ National Workspace includes Board, Board Support and Public collaboration areas.
 | Winterthur | winterthur.esn.ch | /sections/ESN Winterthur |
 | Zürich | zurich.esn.ch | /sections/ESN Zürich |
 
-Use the exact OU spelling for administrative operations; domain slugs are ASCII. Preserve existing national OUs and services.
+Public section names may differ from existing Workspace OU labels (for example, EPF Lausanne / ESN EPFL and Uni Lausanne / ESN UNIL). Use the exact OU spelling for administrative operations; domain slugs are ASCII. Preserve existing national OUs and services.
 
 ## Hosting and DNS
 
