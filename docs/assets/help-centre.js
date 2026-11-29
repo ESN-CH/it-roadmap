@@ -42,6 +42,35 @@
     }
   }
 
+
+  // Theme preference: follow the operating system until the visitor chooses a mode.
+  const themeToggle = $('#theme-toggle');
+  const themeToggleLabel = $('#theme-toggle-label');
+  const themeMeta = $('#theme-color-meta');
+  const systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let themePreference = read('theme', null);
+  function applyTheme(theme, persist) {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = selected;
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(selected === 'dark'));
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (selected === 'dark' ? 'light' : 'dark') + ' mode');
+    }
+    text(themeToggleLabel, selected === 'dark' ? 'Light mode' : 'Dark mode');
+    if (themeMeta) themeMeta.content = selected === 'dark' ? '#0C1520' : '#FCFBF8';
+    if (persist) {
+      themePreference = selected;
+      write('theme', selected);
+    }
+  }
+  applyTheme(themePreference === 'dark' || themePreference === 'light' ? themePreference : (systemTheme && systemTheme.matches ? 'dark' : 'light'), false);
+  if (systemTheme) {
+    const syncSystemTheme = event => { if (!themePreference) applyTheme(event.matches ? 'dark' : 'light', false); };
+    if (systemTheme.addEventListener) systemTheme.addEventListener('change', syncSystemTheme);
+    else if (systemTheme.addListener) systemTheme.addListener(syncSystemTheme);
+  }
+  if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
   // Navigation and actual sticky-header height (including zoom and wrapping).
   const menu = $('#guide-menu');
   const narrow = matchMedia('(max-width: 820px)');
