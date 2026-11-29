@@ -92,8 +92,8 @@
   }
   function accountGuidance() {
     if (roleGroup() === 'member') return 'Your personal Google account';
-    if (roleGroup() === 'all') return 'The ESN role account provisioned for your board position';
-    return 'The ESN Google account created for your ' + roleLabels[role] + ' position';
+    if (roleGroup() === 'all') return 'Your ESN role account if you are on the board, or your personal Google account if you are a volunteer';
+    return 'The ESN Google account provisioned for your position';
   }
   function accessGuidance() {
     const group = roleGroup();
@@ -113,7 +113,7 @@
     const ready = Boolean(section && role);
     show($('#personalized-summary'), ready);
     if (!ready) return;
-    text($('#personalized-title'), selectedSectionName() + ' workspace');
+    text($('#personalized-title'), selectedSectionName() + ' · ' + roleLabels[role] + ' workspace');
     text($('#personalized-summary-copy'), 'Here is the account and access setup to keep in mind as you work through the guides.');
     text($('#personalized-account'), accountGuidance() + (roleGroup() === 'member' ? '' : '. If the account for your position is missing, ask your president or National IT.'));
     text($('#personalized-drive'), driveGuidance());
