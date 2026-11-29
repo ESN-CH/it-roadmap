@@ -45,4 +45,4 @@ Send screenshots privately and redact setup links, passwords, tokens, recovery c
 
 For non-sensitive improvements to these guides, use the [documentation repository](https://github.com/ESN-CH/it-roadmap).
 
-[Return to the onboarding overview]({{ '/' | relative_url }}).
+[Return to the onboarding overview](../../).
