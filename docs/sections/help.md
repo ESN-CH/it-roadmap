@@ -1,7 +1,7 @@
 ---
 layout: section
-title: Troubleshooting and board handover
-nav_title: 6. Troubleshooting and handover
+title: Troubleshooting and support
+nav_title: 6. Troubleshooting
 order: 6
 permalink: /sections/help/
 audience: All local sections
@@ -31,6 +31,8 @@ summary: Solve common onboarding problems and know when to ask National IT for h
 5. Confirm that the incoming holder can sign in, use Drive and, after migration, receive mail. Verify that outgoing holders no longer have unauthorized access.
 
 Avoid distributing passwords, setup links, backup codes or one-time verification codes. Use an approved secure recovery process rather than handing over personal authentication factors.
+
+For a complete transition procedure, role responsibilities, acceptance tests and a copyable checklist, see the [dedicated board handover guide](../handover/).
 
 ## Contact National IT
 
