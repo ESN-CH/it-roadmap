@@ -44,4 +44,4 @@ Basel, EPFL, UNIL and Zürich retain their existing arrangements. Their folder s
 
 For permissions and role descriptions, see [Google's Shared Drive guidance](https://support.google.com/a/users/answer/9310351).
 
-[Next: manage access for volunteers]({{ '/sections/groups/' | relative_url }}).
+[Next: manage access for volunteers](../../sections/groups/).
