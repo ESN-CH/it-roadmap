@@ -29,7 +29,7 @@ Configured means the new drive and Board folder were provisioned and read back, 
 | EPF Lausanne | Provisioned | Existing arrangement preserved; confirm coverage | President + webmaster | Verify |
 | FHNW | Provisioned | Configured | President; webmaster pending | Verify |
 | Fribourg | Provisioned; role update requested | Configured | President + webmaster | Reconcile revised address list |
-| Genève | Provisioned | Configured | President + webmaster | Verify |
+| Geneva | Provisioned | Configured | President + webmaster | Verify |
 | Lugano | Provisioned | Configured | President + webmaster | Verify |
 | Luzern | Provisioned; additional roles/board mailbox to clarify | Configured; local manager pending | Pending | Verify |
 | Neuchâtel | Provisioned | Configured | President + webmaster | Verify |
