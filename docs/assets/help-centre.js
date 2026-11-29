@@ -54,7 +54,6 @@
     const selected = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = selected;
     if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(selected === 'dark'));
       themeToggle.setAttribute('aria-label', 'Switch to ' + (selected === 'dark' ? 'light' : 'dark') + ' mode');
     }
     text(themeToggleLabel, selected === 'dark' ? 'Light mode' : 'Dark mode');
@@ -684,7 +683,8 @@
     });
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
   }
-  // Reveal only enhancements that were initialized; no-JS users retain all guides.
-  $$('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
-  updateSection(); refreshChecklists();
+  // Reveal enhancements only after their initial state has been populated successfully.
+  updateSection();
+  refreshChecklists();
+  $('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
 })();
