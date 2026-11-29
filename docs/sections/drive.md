@@ -5,21 +5,23 @@ nav_title: 2. Use Shared Drives
 order: 2
 permalink: /sections/drive/
 audience: Board members and volunteers
-summary: Find shared resources and understand which folders you can open or edit.
+summary: Find the documents your section shares, understand who can see what, and keep useful files around for the next board.
 ---
 
 ## Open your drive
 
+Ever had to ask a former board member for a file because it was saved in their personal Drive? That's one of the reasons we use Shared Drives. Your section's documents can stay with the team even when people leave.
+
 1. Go to [drive.google.com](https://drive.google.com/).
-2. Board members: select your ESN role account. Regular members: select the personal Google account your local manager added.
+2. If you're on the board, switch to your ESN account. Otherwise, use the personal Google account your section added to its Members group.
 3. In the left navigation, choose **Shared drives**.
 4. Open the drive for your section, e.g. ESN Bern (select your section above for the relevant domain and arrangement). For existing Drive arrangements, use the link or instructions your local team provides.
 
-If an expected drive is absent, ask your local manager to confirm your group membership and send you the drive link. Access changes may take time to propagate. External accounts are subject to effective sharing policies.
+Can't see your section's drive? First check which Google account you're using. Ask your local manager to check your group membership and send you the drive link. Changes can take a little time to show up, and personal accounts need to be allowed by the sharing settings.
 
 ## What can I access?
 
-On the newly provisioned section drives:
+Here's how access works in the new Shared Drives. Your account's permissions decide which files you can open or change.
 
 <figure class="guide-diagram permission-diagram" aria-labelledby="drive-diagram-caption">
   <div class="permission-paths">
@@ -28,18 +30,18 @@ On the newly provisioned section drives:
       <div class="diagram-connector" aria-hidden="true"></div>
       <div class="diagram-node"><strong>Members group</strong><small>Contributor</small></div>
       <div class="diagram-connector" aria-hidden="true"></div>
-      <div class="diagram-node"><strong>General resources</strong><small>No default Board folder access</small></div>
+      <div class="diagram-node"><strong>General resources</strong><small>Cannot open the Board folder by default</small></div>
     </div>
     <div class="permission-path category-pink">
       <div class="diagram-node"><span>{% include guide-icon.html name="1" %} Approved board accounts</span><small>Managed ESN role accounts</small></div>
       <div class="diagram-connector" aria-hidden="true"></div>
       <div class="diagram-node"><strong>Board group</strong><small>Content manager</small></div>
       <div class="diagram-connector" aria-hidden="true"></div>
-      <div class="diagram-node"><strong>General resources + Board folder</strong><small>Limited-access folder available</small></div>
+      <div class="diagram-node"><strong>General resources + Board folder</strong><small>Can open the Board folder</small></div>
     </div>
   </div>
-  <div class="diagram-manager category-green"><strong>{% include guide-icon.html name="7" %} Designated Drive Managers</strong><span>Retain access to all folders and manage permissions.</span></div>
-  <figcaption id="drive-diagram-caption">Standardized Shared Drive permissions. Existing section arrangements may differ; confirm access before storing confidential files.</figcaption>
+  <div class="diagram-manager category-green"><strong>{% include guide-icon.html name="7" %} Designated Drive Managers</strong><span>Can access all folders and manage who has access.</span></div>
+  <figcaption id="drive-diagram-caption">How the new Shared Drives work. Older drives may be set up differently, so check access before storing private documents.</figcaption>
 </figure>
 
 | Role | General resources | Restricted Board folder |
@@ -48,20 +50,20 @@ On the newly provisioned section drives:
 | Approved board account (Content manager) | Create, edit, organize and manage content | Access through the Board group |
 | Designated Drive Manager | Manage content and membership | Full access |
 
-The Board folder's name may be visible to ordinary members without access to its contents. Managers retain access to limited-access folders. Do not use this folder to store records that must be confidential even from Drive Managers.
+You might see a folder called Board but be unable to open it. For ordinary members, that's expected! Drive Managers can still open limited-access folders, so don't keep anything there that needs to stay private even from them.
 
 ## Organize your documents
 
-Sections choose their own folder structure. A restricted Board folder is the only standardized initial folder. Use the shared drive rather than personal My Drive for lasting section documents.
+Every section works a little differently, so you can organize your drive however you like. The only folder we initially set up in the new drives is a restricted Board folder. The important bit: save documents that belong to your section in its Shared Drive, not your personal My Drive.
 
-- Use group-based permissions rather than sharing individual files with every volunteer.
-- Keep personal data and confidential records in appropriately restricted locations.
-- Do not make documents public or change existing security restrictions to resolve access problems.
-- Ask your designated Drive Manager or National IT before adding another restricted folder; verify permissions before storing confidential records.
+- Give access through the Members or Board group instead of sharing every file with every person.
+- Keep personal information and private documents in folders that only the right people can open.
+- Never make a file public or loosen security settings just because someone can't open it.
+- Need another private folder? Ask your Drive Manager or National IT, and check who can open it before adding confidential files.
 
 ## Existing drives
 
-Basel, EPFL, UNIL and Zürich retain their existing arrangements. Their folder structure and role grants may differ. Local teams should confirm group-to-drive mappings before relying on automatic access.
+Basel, EPFL, UNIL and Zürich already had their own drives. We kept those setups rather than replacing them. Ask your local team which drive to use and whether its access groups are connected to it; don't assume the new setup applies.
 
 For permissions and role descriptions, see [Google's Shared Drive guidance](https://support.google.com/a/users/answer/9310351).
 

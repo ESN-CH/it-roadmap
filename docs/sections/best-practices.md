@@ -5,22 +5,22 @@ nav_title: 7. IT best practices
 order: 7
 permalink: /sections/best-practices/
 audience: Local boards, webmasters and HR managers
-summary: A practical baseline for managing accounts, passwords, documents and access across board mandates.
+summary: A few good habits now can save your section a lot of time and headaches later.
 ---
 
 ## How to use this guide
 
-This guide describes the existing ESN CH operating model and recommended local practices. It is not a new binding national IT or data protection policy. Sections retain autonomy over their internal organization, subject to applicable law, existing national requirements and centrally configured service restrictions.
+Think of this as a collection of tips for keeping your section's digital life organized and safe. Your section can still decide how to work internally, within existing national requirements, service restrictions and applicable law. These tips are not a new national IT or data protection policy.
 
-- **Current setup:** how ESN CH has configured or intends to operate the managed services; actual assignments and migration status must be confirmed.
-- **Required:** restrictions already imposed by the service or applicable rules, such as Google's two-step verification requirement for administrators.
-- **Recommended:** practices proposed for consistent, secure operation. A future national policy may formalize these separately.
+- **How things work today:** the ESN CH setup described in these guides. Check your actual access and email migration status with the team.
+- **Things you must do:** existing rules, such as Google's requirement for administrators to use two-step verification.
+- **Good habits:** suggestions to make things easier and safer for your team. A future national policy may make some of these formal requirements.
 
 ## 1. Give each person the right identity
 
-Use the centrally provisioned ESN role account for an approved board position and a personal Google account for an ordinary volunteer's group-based access. Assign one accountable holder to each managed role account. Do not distribute its credentials to the whole board.
+If you're on the board, use the ESN account created for your position. If you're a regular volunteer, you can use your own Google account to access the section's files through the Members group. Each ESN role account should have one person responsible for it. Don't share its password with the rest of the board.
 
-For a team mailbox, request Gmail delegation or another approved shared-inbox arrangement rather than sharing the password. These features need separate configuration and should be coordinated with the email migration.
+Need several people to answer your contact inbox? Ask about Gmail delegation (opening another mailbox from your own account) or an approved shared inbox. These need to be set up separately as part of the move to Gmail. Don't share the password.
 
 If board support roles are added or positions change, send National IT the proposed role, responsibilities, requested address, authorized holder and existing addresses or aliases to preserve. Not every support role needs a managed mailbox; access through an individual Google account may be sufficient. Confirm the required access before provisioning.
 
@@ -33,27 +33,27 @@ If board support roles are added or positions change, send National IT the propo
 | Create, rename or retire managed accounts; change Board group membership or admin privileges | National IT |
 | Global policies, domain changes, mail migration and national hosting coordination | National IT |
 
-A Google Groups Manager, Drive Manager and Workspace administrator are different roles. Request only the access needed for the task.
+One thing worth knowing: managing a Google Group, managing a Drive and administering Workspace accounts are three different jobs. You only need the permissions for the job you actually do.
 
 ## 2. Protect passwords and recovery
 
-- Use a unique, long password for each account. A reputable password manager can generate and store it securely.
-- Use an organization-approved password manager or secure credential storage arrangement for operational secrets; do not use a shared spreadsheet, email or chat. Do not store credentials in ordinary handover documents.
-- Turn on two-step verification (2SV) for every managed account where available. It is required for administrator accounts; organization-wide enforcement for ordinary users is not asserted here.
+- Give each account its own long, unique password. A good password manager can create and remember it for you.
+- For passwords and other secrets your section needs to keep, use an approved password manager or another secure storage method. A spreadsheet, email, chat or ordinary handover document is not a safe place for them.
+- Turn on two-step verification (2SV) for your ESN account where available. It adds an extra check when you sign in. Google requires it for administrators; for other managed accounts we recommend it, without assuming it is enforced everywhere.
 - Prefer passkeys or security keys where supported; keep recovery arrangements documented securely with National IT. Do not depend exclusively on an outgoing holder's phone or private email.
 - Never disclose a password, setup link, backup code or one-time verification code in a support request.
-- Change the password and replace obsolete recovery factors at handover, or promptly if compromise is suspected. Routine forced rotation without a reason is not proposed here.
+- Change passwords and replace old recovery methods when someone takes over a role, or straight away if you suspect someone has gained unauthorized access. There's no recommendation here to change a password regularly for no reason.
 - Keep browsers, operating systems and apps updated; use a screen lock and avoid saving ESN credentials on shared public devices.
 
 See [account activation and 2SV](../account/) and [local administration](../admin/) for the actual setup and recovery steps.
 
 ## 3. Manage access as a lifecycle
 
-**When a volunteer joins:** confirm their identity and role; ask for their individual Google account; add them as an ordinary member of the correct Members group; test access.
+**When someone joins:** confirm who they are and what they do, ask which Google account they use, add them as a Member of the right Members group, and check they can open the files they need.
 
-**When responsibilities change:** review existing permissions and request changes to managed roles through National IT. Avoid accumulating elevated rights. Use the Board group only for approved managed board accounts.
+**When someone changes role:** check what they can already access, and ask National IT for any account changes. Remove access they no longer need. The Board group is only for approved ESN board accounts.
 
-**When a volunteer leaves:** remove obsolete group memberships and check direct grants, other groups, third-party services and delegated mail access. Arrange transfer of section material before removing access when feasible; do not delay revoking access for a security incident.
+**When someone leaves:** remove access they no longer need. Check groups, files shared directly with them, other tools and shared mailboxes. Where possible, arrange to keep the section's files before removing access; if there's a security incident, don't delay removing unauthorized access.
 
 **At every board transition and semester:** review the Members group, Board group with National IT, Drive Managers, administrator assignments, mailbox delegates and website accounts. Record who is responsible and the date of review in restricted section storage.
 
@@ -61,7 +61,7 @@ See [group management](../groups/) and the [board handover checklist](../handove
 
 ## 4. Organize files for continuity
 
-Store long-lived section documents in the section Shared Drive instead of a volunteer's personal My Drive. Use consistent file names and a clear archive by semester or mandate. One possible structure:
+Imagine the next board trying to find last year's event plan. Help them out by saving section files in the Shared Drive instead of someone's personal My Drive. Give files useful names and archive them by semester or board term. Here's one way to organize things:
 
 | Example folder | Content |
 | --- | --- |
@@ -71,15 +71,15 @@ Store long-lived section documents in the section Shared Drive instead of a volu
 | Archive | Previous semesters' material retained for a valid purpose |
 | Board (limited access) | Internal board documents that only authorized board accounts and Drive Managers should access |
 
-This is an example, not a mandatory folder hierarchy. The restricted Board folder is the only standardized initial folder on the newly provisioned drives. Its contents are not accessible to ordinary members by default; Drive Managers retain access. Sensitive records that must be hidden even from Managers need another suitable restricted location coordinated with National IT.
+This is just an example. Use a structure that makes sense for your section. The restricted Board folder is the only standardized initial folder on the newly provisioned drives. Its contents are not accessible to ordinary members by default; Drive Managers retain access. Sensitive records that must be hidden even from Managers need another suitable restricted location coordinated with National IT.
 
-Prefer group-based permissions. Do not make files public or relax central sharing restrictions to resolve access problems. Before sharing with an external partner, check that sharing is permitted, that the partner needs the material and that only the necessary files are included. Ask the Drive Manager or National IT if the existing restrictions prevent the intended collaboration.
+Whenever possible, give people access through the right group rather than sharing each file separately. Do not make files public or relax central sharing restrictions to resolve access problems. Before sharing with an external partner, check that sharing is permitted, that the partner needs the material and that only the necessary files are included. Ask the Drive Manager or National IT if the existing restrictions prevent the intended collaboration.
 
-Before moving material from another drive, review ownership, permissions, links and confidential content. Test with a small batch, verify access from both board and ordinary member accounts, and retain the source until the transfer is accepted. Do not copy old personal data without a continuing purpose.
+Moving files from another drive? Check who owns them, who can open them, whether links will still work and whether they contain private information. Try a few files first, check access with board and ordinary member accounts, and keep the originals until the team has confirmed the move. Don't copy old personal information unless you still need it.
 
 ## 5. Handle personal data responsibly
 
-Collect only the information needed for a legitimate section activity; explain its purpose and limit access to people who need it. Avoid keeping membership lists, event registrations, emergency information, financial details or complaints in general-access folders.
+Running an event or welcoming new volunteers? Only ask for information you actually need for a legitimate section activity, explain why you need it, and share it only with people who need to use it. Avoid keeping membership lists, event registrations, emergency information, financial details or complaints in general-access folders.
 
 Use restricted storage and appropriate retention periods. Review old exports, registration lists and obsolete copies. Agree retention and deletion needs with the responsible board member and National IT; legal obligations or an investigation may require preservation. If sensitivity labels are available, use the agreed labels, but remember that a label alone does not guarantee access restrictions.
 
@@ -87,17 +87,17 @@ Do not publish personal information in GitHub issues, documentation examples, pu
 
 ## 6. Know how to react to incidents
 
-If you suspect phishing, unauthorized access, a leaked credential or an unintended data disclosure:
+Received a suspicious email, lost a password, noticed someone accessing an account without permission or shared something private by mistake? Here's what to do:
 
 1. Stop the suspicious activity; do not approve unexpected authentication prompts.
 2. Contact National IT promptly through a trusted channel. If the account is compromised, use a separate safe account or device.
 3. Preserve relevant times, error messages and evidence privately; never publish credentials or affected personal information.
-4. Coordinate containment: password reset, revocation of sessions and obsolete recovery factors, review of forwarding rules, group memberships and sharing permissions as applicable.
+4. Work with National IT to stop the problem. Depending on what happened, this may mean resetting passwords, signing out old sessions, removing old recovery methods, or checking email forwarding, groups and file access.
 5. Verify that access has been restored safely and record follow-up actions with the responsible people.
 
 ## 7. Maintain a small IT inventory
 
-Keep a restricted section inventory of services, responsible roles, account ownership, recovery contact, renewal dates, dependencies and handover status. Include website hosting, domain-related requests, event tools, calendars, shared mailboxes and external integrations where used. Record where secrets are securely stored, not the secrets themselves.
+Keep a private list of the digital tools your section uses: who looks after each one, who owns the accounts, who to contact for recovery, renewal dates, what depends on each tool and what needs to be handed over. Include website hosting, domain-related requests, event tools, calendars, shared mailboxes and external integrations where used. Record where secrets are securely stored, not the secrets themselves.
 
 Review the inventory with the next board. For hosting and domains, coordinate changes with National IT; never change mail or DNS settings independently during migration.
 

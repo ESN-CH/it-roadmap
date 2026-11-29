@@ -5,23 +5,23 @@ nav_title: 6. Troubleshooting
 order: 6
 permalink: /sections/help/
 audience: All local sections
-summary: Solve common onboarding problems and know when to ask National IT for help.
+summary: Can't sign in, find your files or get your email working? Here are a few things to try.
 ---
 
 ## Common problems
 
-Choose the situation that matches what you see. Expand it for the recommended next step.
+Something not working quite as expected? Pick the problem that sounds familiar to see what you can try next.
 
 <div class="problem-list">
-<details class="problem-item" id="problem-missing-invitation"><summary>No setup email received {% include guide-icon.html name="chevron" %}</summary><p>Check the existing kos.li inbox, spam and any agreed alternate recipient. Contact National IT if missing.</p><a href="#contact-national-it" data-problem-link="missing-invitation">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-expired-link"><summary>Setup link expired {% include guide-icon.html name="chevron" %}</summary><p>Request a replacement privately. Do not create a new Google account.</p><a href="#contact-national-it" data-problem-link="expired-link">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-sign-in-2sv"><summary>Google says sign-in does not meet the organization's 2-Step Verification policy {% include guide-icon.html name="chevron" %}</summary><p>Contact National IT. A delegated administrator assignment may need to be temporarily removed during activation; enroll in 2SV before restoration.</p><a href="#contact-national-it" data-problem-link="sign-in-2sv">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-admin-console"><summary>Cannot open the Admin Console {% include guide-icon.html name="chevron" %}</summary><p>Confirm your account and 2SV enrollment; ask IT to confirm your scoped administrator assignment. Google Groups management does not require this role.</p><a href="#contact-national-it" data-problem-link="admin-console">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-groups"><summary>My groups is empty or Add members is missing {% include guide-icon.html name="chevron" %}</summary><p>Switch to the correct ESN account and verify your Members group Manager role.</p><a href="#contact-national-it" data-problem-link="groups">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-shared-drive"><summary>Volunteer cannot see the Shared Drive {% include guide-icon.html name="chevron" %}</summary><p>Check the exact Google account, membership, pending invitation and propagation; ask the manager for the drive link.</p><a href="#contact-national-it" data-problem-link="shared-drive">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-board-folder"><summary>Board folder visible but cannot be opened {% include guide-icon.html name="chevron" %}</summary><p>This is expected for ordinary members. For an approved board account, ask National IT to check its Board group membership.</p><a href="#contact-national-it" data-problem-link="board-folder">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-existing-drive"><summary>Existing section drive does not follow these instructions {% include guide-icon.html name="chevron" %}</summary><p>Ask your local team. Basel, EPFL, UNIL and Zürich retain their existing arrangements.</p><a href="#contact-national-it" data-problem-link="existing-drive">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-email"><summary>Gmail is empty or mail still arrives at kos.li {% include guide-icon.html name="chevron" %}</summary><p>Check your section's announced cutover status. Do not change mail routing yourself.</p><a href="#contact-national-it" data-problem-link="email">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-missing-invitation"><summary>I haven't received my setup email {% include guide-icon.html name="chevron" %}</summary><p>Look in your existing kos.li inbox, including spam, and check any other address agreed with IT. Still nothing? Ask National IT for help.</p><a href="#contact-national-it" data-problem-link="missing-invitation">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-expired-link"><summary>My setup link has expired {% include guide-icon.html name="chevron" %}</summary><p>Ask National IT privately for a new link. You don't need to create another account, and an expired link doesn't delete your old email.</p><a href="#contact-national-it" data-problem-link="expired-link">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-sign-in-2sv"><summary>Google won't let me sign in because of two-step verification {% include guide-icon.html name="chevron" %}</summary><p>Get in touch with National IT. If you're a local administrator, IT may need to temporarily remove your admin rights so you can sign in and set up two-step verification before getting those rights back. Don't try to bypass the security check.</p><a href="#contact-national-it" data-problem-link="sign-in-2sv">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-admin-console"><summary>I can't open the Admin Console {% include guide-icon.html name="chevron" %}</summary><p>Check that you're using your ESN account and have set up two-step verification. If you're a president or webmaster, ask National IT to check your admin permissions. Just managing members in Google Groups? You don't need Admin Console access for that.</p><a href="#contact-national-it" data-problem-link="admin-console">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-groups"><summary>I can't find my group or the Add members button {% include guide-icon.html name="chevron" %}</summary><p>First, check the profile icon to make sure you're using your ESN account. If you're supposed to manage the Members group, ask IT to check that you've been given the Manager role.</p><a href="#contact-national-it" data-problem-link="groups">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-shared-drive"><summary>I can't see my section's Shared Drive {% include guide-icon.html name="chevron" %}</summary><p>Make sure you're using the same Google account that your local manager added to the group. Check whether you still need to accept an invitation. Ask your manager to check your membership and send the Drive link. Access changes can take a little while.</p><a href="#contact-national-it" data-problem-link="shared-drive">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-board-folder"><summary>I can see the Board folder but can't open it {% include guide-icon.html name="chevron" %}</summary><p>If you're an ordinary volunteer, this is expected. If you're using an approved board account and should have access, ask National IT to check your Board group membership.</p><a href="#contact-national-it" data-problem-link="board-folder">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-existing-drive"><summary>My section's Drive looks different from this guide {% include guide-icon.html name="chevron" %}</summary><p>Ask your local team which drive to use. Basel, EPFL, UNIL and Zürich are keeping their existing setups, which may work a little differently.</p><a href="#contact-national-it" data-problem-link="existing-drive">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-email"><summary>My new emails still arrive at kos.li {% include guide-icon.html name="chevron" %}</summary><p>Being able to open Gmail doesn't mean your mail has moved. Check whether National IT has announced your section's switch. Until then, keep using kos.li and don't change the mail settings yourself.</p><a href="#contact-national-it" data-problem-link="email">Still need help? Contact IT</a></details>
 </div>
 
 ## Board handover checklist
@@ -34,7 +34,7 @@ Choose the situation that matches what you see. Expand it for the recommended ne
 
 Avoid distributing passwords, setup links, backup codes or one-time verification codes. Use an approved secure recovery process rather than handing over personal authentication factors.
 
-For a complete transition procedure, role responsibilities, acceptance tests and a copyable checklist, see the [dedicated board handover guide](../handover/).
+Passing your role on to someone new? The [board handover guide](../handover/) has a full checklist, who can help with each step and what to check before you finish.
 
 ## Contact National IT
 
@@ -42,19 +42,19 @@ Email [webmaster@esn.ch](mailto:webmaster@esn.ch). For suspected account comprom
 
 <div class="support-builder" hidden data-enhance data-search-ignore>
   <h3>Prepare a support email</h3>
-  <p>Choose a problem to prepare a draft. Your selected section and role are used only on this device. Nothing is sent automatically.</p>
+  <p>Pick a problem and we'll put together a draft email for you. Your section and role choices stay on this device. You can edit the draft before sending it yourself.</p>
   <label for="support-problem">Problem category</label>
   <select id="support-problem">
     <option value="other">Other or not sure</option>
-    <option value="missing-invitation">No setup email received</option>
-    <option value="expired-link">Setup link expired</option>
-    <option value="sign-in-2sv">Google says sign-in does not meet the organization's 2-Step Verification policy</option>
-    <option value="admin-console">Cannot open the Admin Console</option>
-    <option value="groups">My groups is empty or Add members is missing</option>
-    <option value="shared-drive">Volunteer cannot see the Shared Drive</option>
-    <option value="board-folder">Board folder visible but cannot be opened</option>
-    <option value="existing-drive">Existing section drive does not follow these instructions</option>
-    <option value="email">Gmail is empty or mail still arrives at kos.li</option>
+    <option value="missing-invitation">I haven't received my setup email</option>
+    <option value="expired-link">My setup link has expired</option>
+    <option value="sign-in-2sv">Google won't let me sign in because of two-step verification</option>
+    <option value="admin-console">I can't open the Admin Console</option>
+    <option value="groups">I can't find my group or the Add members button</option>
+    <option value="shared-drive">I can't see my section's Shared Drive</option>
+    <option value="board-folder">I can see the Board folder but can't open it</option>
+    <option value="existing-drive">My section's Drive looks different from this guide</option>
+    <option value="email">My new emails still arrive at kos.li</option>
   </select>
   <p class="support-context" id="support-context"></p>
   <div class="support-builder-actions">
@@ -62,7 +62,7 @@ Email [webmaster@esn.ch](mailto:webmaster@esn.ch). For suspected account comprom
     <button type="button" class="secondary-button" id="support-copy">{% include guide-icon.html name="copy" %} Copy email template</button>
   </div>
   <p class="inline-status" id="support-copy-status" role="status"></p>
-  <p class="support-privacy">Fill in affected account details and redacted error information privately in your email client. Never include passwords, setup links, recovery codes or verification codes.</p>
+  <p class="support-privacy">In your email app, fill in the affected address and error message, with private information removed. Never include passwords, setup links, recovery codes or verification codes.</p>
 </div>
 
 Include:
@@ -74,6 +74,6 @@ Include:
 
 Send screenshots privately and redact setup links, passwords, tokens, recovery codes and other people's information. Do not post personal access or security incidents in public GitHub issues.
 
-For non-sensitive improvements to these guides, use the [documentation repository](https://github.com/ESN-CH/it-roadmap).
+Spotted a typo or have an idea for a better guide? You can suggest a non-sensitive improvement in our [documentation repository](https://github.com/ESN-CH/it-roadmap).
 
 [Return to the onboarding overview](../../).

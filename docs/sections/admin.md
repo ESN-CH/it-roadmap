@@ -5,12 +5,12 @@ nav_title: 4. Local administration
 order: 4
 permalink: /sections/admin/
 audience: Local presidents and webmasters
-summary: Manage existing section accounts when your delegated administrator role has been activated.
+summary: A more technical guide for presidents and webmasters who have been given permission to manage their section's accounts.
 ---
 
 ## Before using the Admin Console
 
-Local presidents and webmasters are eligible for the Section Administrator role, scoped to their own section. The actual assignment must be confirmed by National IT.
+If you're your section's president or webmaster, you may be given the Section Administrator role. This lets you manage existing users within your own section's organizational unit, rather than the whole ESN CH Workspace. National IT must confirm your assignment first.
 
 <div class="notice"><strong>Two-step verification is a prerequisite.</strong> During initial onboarding, administrator assignments may be temporarily removed to allow account activation. Google requires two-step verification for administrator accounts. Activate your account, enroll in two-step verification, and contact National IT to have your scoped administrator role confirmed or restored. Do not disable security to regain access.</div>
 
@@ -19,7 +19,7 @@ Local presidents and webmasters are eligible for the Section Administrator role,
 3. Visit [admin.google.com](https://admin.google.com/) and select your ESN role account.
 4. Open **Directory → Users**. Confirm that you are working within your own section.
 
-Google Groups management is separate from Admin Console access. HR, presidents and webmasters can manage the Members Access group if they have that group's Manager role, even without a Workspace administrator role.
+An important distinction: Google Groups management is separate from Admin Console access. HR, presidents and webmasters can manage the Members Access group if they have that group's Manager role, even without a Workspace administrator role.
 
 ## What you can do
 
@@ -35,7 +35,7 @@ Google Groups management is separate from Admin Console access. HR, presidents a
 
 ## Reset an ordinary local user's password
 
-Only reset an account after verifying the requester's identity and authorization to hold that position. If the account is itself an administrator or the request is suspicious, escalate to National IT.
+Before you reset a password, verify the person's identity and that they are authorized to hold that position. If the account is itself an administrator or the request is suspicious, escalate to National IT.
 
 1. Open **Directory → Users** in the Admin Console.
 2. Find the exact email address and confirm it belongs to your section.
