@@ -49,6 +49,7 @@
   const themeMeta = $('#theme-color-meta');
   const systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   let themePreference = read('theme', null);
+  if (themePreference !== 'dark' && themePreference !== 'light') themePreference = null;
   function applyTheme(theme, persist) {
     const selected = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = selected;
