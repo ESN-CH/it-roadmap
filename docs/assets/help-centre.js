@@ -72,7 +72,7 @@
     const chosen = sections.get(section);
     $$('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
     text($('#section-context-title'), chosen ? 'ESN ' + chosen.name + ' · section details' : 'Your section details');
-    text($('#section-context-intro'), chosen ? 'Use these public addresses when following the guides.' : 'Choose your section to see the correct domain and access group addresses.');
+    text($('#section-context-intro'), chosen ? 'Here are the addresses you can use with our guides.' : 'Pick your section to find its domain and group addresses.');
     show($('#section-addresses'), Boolean(chosen));
     text($('#section-drive-note'), chosen ? (chosen.existing
       ? 'Your section retains its existing Shared Drive arrangement. Confirm group-to-drive permissions with your local team.'
@@ -144,7 +144,7 @@
       }
     }
     const hint = $('.checklist-hint', list);
-    if (!storageAvailable && hint) text(hint, 'Local storage is unavailable. Progress lasts only for this visit; copy the checklist to keep a record.');
+    if (!storageAvailable && hint) text(hint, 'Your browser cannot save this checklist between visits. You can copy it to keep a record.');
   }
   function restore(list) {
     const saved = savedTasks(list);
@@ -182,8 +182,8 @@
       link.classList.add('recommended-link');
       container.append(link);
     });
-    text($('#recommended-intro'), 'Useful starting points for ' + roleLabels[role].toLowerCase() + 's. All guides remain available below.');
-    if (role === 'hr') text($('#recommended-intro'), 'Manage member access and review permissions. Admin Console access is separate.');
+    text($('#recommended-intro'), 'A few useful guides for your role. You can still browse the others below.');
+    if (role === 'hr') text($('#recommended-intro'), 'Help volunteers find the files they need. You can manage your Members group without Admin Console access if you have been made a group manager.');
     show($('#recommended-tasks'), container.childElementCount > 0);
   }
   const supportProblem = $('#support-problem');
