@@ -57,48 +57,233 @@
   if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe($('.top'));
   else window.addEventListener('resize', measureHeader);
 
-  // Section context: only public identifiers; never imply access was verified.
+  // Section and position context: preferences are public, browser-local guidance only.
   const select = $('#section-select');
+  const roleSelect = $('#onboarding-role');
   const sectionOptions = select ? Array.from(select.options) : [];
   const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), existing: o.dataset.existingDrive === 'true' }]));
+  const validRoles = ['', 'all', 'president', 'vice-president', 'treasurer', 'hr', 'local-representative', 'event-manager', 'communications-manager', 'buddy-system', 'webmaster', 'board', 'member'];
+  const roleLabels = {
+    '': 'Choose your position', all: 'All guides', president: 'President', 'vice-president': 'Vice-President',
+    treasurer: 'Treasurer', hr: 'HR Manager', 'local-representative': 'Local Representative',
+    'event-manager': 'Event Manager', 'communications-manager': 'Communications Manager',
+    'buddy-system': 'Buddy System Coordinator', webmaster: 'Webmaster',
+    board: 'Other board / support role', member: 'Volunteer / member'
+  };
+  const roleGroups = {
+    president: 'president', 'vice-president': 'board', treasurer: 'board', hr: 'hr',
+    'local-representative': 'board', 'event-manager': 'board', 'communications-manager': 'board',
+    'buddy-system': 'board', webmaster: 'webmaster', board: 'board', member: 'member', all: 'all', '': 'all'
+  };
   let section = read('section', '');
   if (!sections.has(section)) section = '';
+  let role = read('role', '');
+  if (!validRoles.includes(role)) role = '';
   if (select) select.value = section;
+  if (roleSelect) roleSelect.value = role;
+  const roleGroup = () => roleGroups[role] || 'all';
   const address = (kind, slug = section || 'bern') => {
     const domain = slug + '.esn.ch';
     return ({ domain, members: 'access-members@' + domain, board: 'access-board@' + domain, president: 'president@' + domain })[kind] || '';
   };
+  function selectedSectionName() {
+    const chosen = sections.get(section);
+    return chosen ? 'ESN ' + chosen.name : 'your section';
+  }
+  function accountGuidance() {
+    if (roleGroup() === 'member') return 'Your personal Google account';
+    if (roleGroup() === 'all') return 'Your ESN role account if you are on the board, or your personal Google account if you are a volunteer';
+    return 'The ESN Google account provisioned for your position';
+  }
+  function accessGuidance() {
+    const group = roleGroup();
+    if (group === 'member') return 'Ask a local Members group manager to add your personal Google account.';
+    if (group === 'president' || group === 'hr' || group === 'webmaster') return 'You can manage volunteer access only if you have the Manager role in the Members group. National IT manages Board group membership.';
+    if (group === 'board') return 'Your provisioned board account should receive Board group access. Ask a local manager to add volunteers to Members Access.';
+    return 'Board accounts use Board Access; volunteers use their personal Google accounts through Members Access.';
+  }
+  function driveGuidance() {
+    const chosen = sections.get(section);
+    if (!chosen) return 'Choose your section to see its Drive arrangement.';
+    return chosen.existing
+      ? 'Your section keeps its existing Shared Drive arrangement. Ask your local team which drive to use and whether the access groups are connected.'
+      : 'Your section has the standardized Shared Drive arrangement. Ask a local manager to confirm your membership and access.';
+  }
+  function updateHomeSummary() {
+    const ready = Boolean(section && role);
+    show($('#personalized-summary'), ready);
+    if (!ready) return;
+    text($('#personalized-title'), selectedSectionName() + (role === 'all' ? ' · overview' : ' · ' + roleLabels[role] + ' workspace'));
+    text($('#personalized-summary-copy'), 'Here is the account and access setup to keep in mind as you work through the guides.');
+    text($('#personalized-account'), accountGuidance() + (roleGroup() === 'member' ? '' : '. If the account for your position is missing, ask your president or National IT.'));
+    text($('#personalized-drive'), driveGuidance());
+    text($('#personalized-access'), accessGuidance());
+    text($('#personalized-email'), 'Keep using kos.li for sending and receiving email until National IT announces your section’s Gmail cutover.');
+    text($('#personalized-caveat'), 'Your section and position tailor these instructions only. This page cannot verify your account, group membership or permissions.');
+  }
+  function guidanceFor(page, group) {
+    const chosen = sections.get(section);
+    const driveNote = chosen
+      ? (chosen.existing ? 'Your section has an existing Drive arrangement; check locally whether the groups are connected.' : 'Your section uses the standardized Shared Drive arrangement; confirm your own access with a local manager.')
+      : 'Choose your section above to see its exact group addresses and Drive arrangement.';
+    let intro = '';
+    let points = [];
+    let note = 'Your selected position helps tailor this advice; it does not grant access or confirm permissions.';
+    if (page === '/sections/account/') {
+      intro = group === 'member'
+        ? 'Use your own Google account for section files. You do not need to create a shared ESN board login.'
+        : 'Use the ESN Google account created for your board position. If you have not received its invitation, ask your president or National IT rather than creating a duplicate.';
+      points = group === 'member'
+        ? ['Give your local group manager the Google account address you want to use.', 'Keep your Google password private; it is not your kos.li password.']
+        : ['Choose a unique password and keep it separate from your kos.li password.', 'Turn on 2-Step Verification. Google requires it for administrators.'];
+    } else if (page === '/sections/drive/') {
+      intro = group === 'member'
+        ? 'Open Drive with your personal Google account — the one your section added to Members Access.'
+        : 'Open Drive with the ESN account created for your board position, not a personal account.';
+      points = ['If the drive is missing, check the account shown in Google Drive before asking for access.', driveNote];
+    } else if (page === '/sections/groups/') {
+      if (group === 'president' || group === 'hr' || group === 'webmaster') {
+        intro = 'Your job may include helping volunteers get access, but Google Groups must show you as a Manager of the Members Access group first.';
+        points = ['Add or remove approved volunteers only in the Members group.', 'Do not change the Board group or make a group public; National IT manages Board membership.'];
+      } else {
+        intro = 'You do not need to manage Google Groups to get access to section files. Ask your local president, HR manager or webmaster to help.';
+        points = ['Volunteers should be added to Members Access using their personal Google account.', 'Board Access is reserved for approved ESN role accounts and is managed by National IT.'];
+      }
+    } else if (page === '/sections/admin/') {
+      if (group === 'president' || group === 'webmaster') {
+        intro = 'You may be assigned a Section Administrator role, but National IT must grant and confirm it. Two-step verification is required before administrator access works.';
+        points = ['Your delegated role is limited to your section and existing users.', 'It does not let you create or rename accounts, change Board group membership or manage global Workspace settings.'];
+        note = 'Being a president or webmaster does not automatically grant Admin Console rights. If you need them, contact National IT after setting up 2SV.';
+      } else if (group === 'hr') {
+        intro = 'For routine volunteer access, you need the Manager role in the Members Google Group — not Admin Console access.';
+        points = ['Google Groups management and Workspace administration are separate permissions.', 'Escalate account creation, renaming and administrator changes to National IT.'];
+        note = 'Your position does not automatically grant either permission; ask National IT or the group owner to confirm the access you need.';
+      } else {
+        intro = 'This is a technical reference for presidents and webmasters who have been assigned delegated administrator rights.';
+        points = ['You do not need Admin Console access to use your own Shared Drive.', 'Ask your local group manager for volunteer access or contact National IT if an account needs changing.'];
+      }
+    } else if (page === '/sections/email/') {
+      intro = 'Your new Google account does not mean your section email has moved to Gmail. Keep using kos.li until National IT sends a cutover announcement for your section.';
+      points = ['Your Google Workspace password does not change your kos.li password.', 'Do not change mail or DNS settings yourself, and keep access to the old mailbox until the migration is confirmed.'];
+    } else if (page === '/sections/best-practices/') {
+      const responsibility = group === 'president' ? 'Coordinate approved role holders and make sure access reviews happen at board transitions.'
+        : group === 'hr' ? 'Keep the volunteer lifecycle up to date: who joins, changes role and leaves.'
+        : group === 'webmaster' ? 'Keep website, hosting and integration ownership documented, and coordinate provider-level changes with National IT.'
+        : group === 'member' ? 'Use your own Google identity, keep shared files in the section drive and only access the personal information needed for your role.'
+        : 'Keep section work in shared storage, use your own authorized account and avoid shared passwords.';
+      intro = responsibility;
+      points = ['Use the Members and Board groups for their intended audiences.', 'Keep personal information in appropriately restricted storage and review access when roles change.'];
+    } else if (page === '/sections/handover/') {
+      const handover = group === 'president' ? 'Coordinate the approved incoming role list and request account, group or administrator changes from National IT.'
+        : group === 'hr' ? 'Review who is still an active volunteer and coordinate Members group changes with the designated manager.'
+        : group === 'webmaster' ? 'Document website, hosting, domain-related tasks and integrations; coordinate provider access with National IT.'
+        : group === 'member' ? 'Return access you no longer need and leave section files in shared storage rather than personal accounts.'
+        : 'Prepare the files, open tasks and service knowledge the next holder will need. Do not pass passwords or recovery codes in a handover document.';
+      intro = handover;
+      points = ['The ESN role account belongs to the position, not the person.', 'Change credentials and recovery methods securely; never share passwords or 2SV codes.'];
+    } else if (page === '/sections/training/') {
+      intro = group === 'president' || group === 'hr' || group === 'webmaster'
+        ? 'The planned onboarding workshop is intended for people coordinating accounts, access and section IT. A date has not been confirmed yet.'
+        : 'You can use the self-guided exercises even if you are not attending a local admin workshop.';
+      points = ['Use test accounts and non-sensitive files for practice.', 'Do not change real group, Drive or account permissions just to try an exercise.'];
+    } else if (page === '/sections/help/') {
+      intro = 'Use the support template to tell National IT which section and position are affected, what you tried and the redacted error message.';
+      points = ['Never include passwords, setup links, backup codes or verification codes.', 'For private account or access issues, contact webmaster@esn.ch rather than posting personal details publicly.'];
+    }
+    if (group === 'hr') note = 'Google Groups Manager rights are separate from Workspace administrator permissions. ' + note;
+    if (page === '/sections/drive/' && chosen) note = driveNote + ' ' + note;
+    return { intro, points, note };
+  }
+  function updateRoleGuidance() {
+    const panel = $('#role-guidance');
+    if (!panel) return;
+    const group = roleGroup();
+    if (!role || group === 'all') { show(panel, false); return; }
+    const page = document.body.dataset.pageUrl || '';
+    const advice = guidanceFor(page, group);
+    if (!advice.intro) { show(panel, false); return; }
+    text($('#role-guidance-title'), 'For ' + roleLabels[role] + (section ? ' at ' + selectedSectionName() : ''));
+    text($('#role-guidance-copy'), advice.intro);
+    const list = $('#role-guidance-points');
+    if (list) {
+      list.replaceChildren();
+      advice.points.forEach(item => list.append(make('li', '', item)));
+    }
+    text($('#role-guidance-note'), advice.note);
+    show(panel, true);
+  }
   function updateSection() {
     const chosen = sections.get(section);
-    $$('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
-    text($('#section-context-title'), chosen ? 'ESN ' + chosen.name + ' · section details' : 'Your section details');
-    text($('#section-context-intro'), chosen ? 'Here are the addresses you can use with our guides.' : 'Pick your section to find its domain and group addresses.');
+    show($('#section-details'), Boolean(chosen));
     show($('#section-addresses'), Boolean(chosen));
-    text($('#section-drive-note'), chosen ? (chosen.existing
-      ? 'Your section retains its existing Shared Drive arrangement. Confirm group-to-drive permissions with your local team.'
-      : 'A standardized Shared Drive was provisioned for your section. Ask your local manager to confirm your access; provisioning does not prove access is active.') : '');
-    text($('#section-selection-note'), storageAvailable ? 'Remembered on this device' : 'This visit only');
-    text($('#workspace-launcher-title'), chosen ? 'ESN ' + chosen.name : 'Your section toolkit');
+    $('.section-context [data-section-address], .article-content [data-section-address]').forEach(el => text(el, address(el.dataset.sectionAddress)));
+    text($('#section-context-title'), chosen ? selectedSectionName() + ' at a glance' : 'Your section details');
+    text($('#section-context-intro'), chosen ? 'Use these details when following the steps in this guide.' : 'Choose your section above to see its domain and access groups.');
+    text($('#section-drive-note'), chosen ? driveGuidance() : '');
+    text($('#workspace-launcher-title'), chosen ? selectedSectionName() : 'Your section toolkit');
     text($('#workspace-domain'), chosen ? address('domain') : 'Google Workspace for ESN');
+    text($('#workspace-role-hint'), roleGroup() === 'member'
+      ? 'Use your personal Google account for section files.'
+      : roleGroup() === 'all' ? 'Choose the account that matches your position.'
+      : 'Sign in with the ESN account created for your position.');
     text($('#workspace-section-link'), chosen ? 'Change section' : 'Choose your section');
     show($('#workspace-details-link'), Boolean(chosen));
-    text($('#section-change-status'), chosen ? 'Examples updated for ESN ' + chosen.name + '.' : 'Showing general examples.');
-    text($('#copy-address-status'), '');
+    text($('#section-change-status'), chosen ? 'Examples updated for ' + selectedSectionName() + '.' : 'Showing general examples.');
+    text($('#profile-title'), chosen && role && role !== 'all' ? 'Your guide for ' + selectedSectionName() : chosen ? 'Your ' + selectedSectionName() + ' guide' : 'Make this your ESN guide');
+    text($('#profile-description'), chosen && role && role !== 'all'
+      ? 'Showing guidance for ' + roleLabels[role] + '. Change either selection whenever your role or section changes.'
+      : chosen && role === 'all' ? 'Showing all guides for ' + selectedSectionName() + '. Choose your position whenever you want a more focused view.'
+      : chosen ? selectedSectionName() + ' selected. Choose your position to tailor the steps and account guidance.'
+      : role ? roleLabels[role] + ' selected. Choose your section for the right domain, groups and Drive details.'
+      : 'Choose your section and position. We will bring the most useful steps to the front.');
+    text($('#profile-save-note'), storageAvailable ? 'Saved in this browser only' : 'This visit only — browser storage is unavailable');
+    text($('#home-hero-title'), chosen ? 'Your ' + selectedSectionName() + ' guide' : 'Your section, connected.');
+    text($('#home-hero-lead'), chosen && role && role !== 'all'
+      ? 'A practical guide to the accounts, files and tools used by ' + selectedSectionName() + ', with the steps most relevant to your position.'
+      : chosen && role === 'all' ? 'Showing the full help centre for ' + selectedSectionName() + '. Choose your position above whenever you want a more focused set of steps.'
+      : chosen ? 'You are viewing the help centre for ' + selectedSectionName() + '. Choose your position above to make the next steps more relevant.'
+      : role ? 'Showing guidance for ' + roleLabels[role] + '. Choose your section above for accurate account, group and Drive details.'
+      : 'New to ESN’s digital tools, or just looking for a quick answer? Choose your section and position to make these guides yours.');
+    updateHomeSummary();
+    updateRoleGuidance();
   }
   if (select) select.addEventListener('change', function () {
     section = sections.has(select.value) ? select.value : '';
     write('section', section);
     updateSection(); refreshChecklists();
   });
+  if (roleSelect) roleSelect.addEventListener('change', function () {
+    role = validRoles.includes(roleSelect.value) ? roleSelect.value : '';
+    write('role', role);
+    updateSection(); refreshChecklists();
+  });
+  const applyProfile = $('#profile-apply');
+  if (applyProfile) applyProfile.addEventListener('click', function () {
+    if (!section) {
+      text($('#profile-description'), 'Choose your section first so we can show the right addresses and Drive arrangement.');
+      select?.focus();
+      return;
+    }
+    if (!role) {
+      text($('#profile-description'), 'Choose your position so we can tailor your next steps.');
+      roleSelect?.focus();
+      return;
+    }
+    const target = document.body.dataset.pageUrl === '/'
+      ? ($('#recommended-tasks:not([hidden])') || $('#choose-a-task'))
+      : ($('#role-guidance:not([hidden])') || $('#main'));
+    if (target) {
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (target.focus) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+    }
+  });
   $$('[data-copy-address]').forEach(button => button.addEventListener('click', () => copy(address(button.dataset.copyAddress), $('#copy-address-status'))));
-  $('a[href="#section-select"],a[href="#onboarding-role"]').forEach(a => a.addEventListener('click', () => { const target = $(a.getAttribute('href')); if (target) target.focus(); }));
+  $('a[href="#section-select"],a[href="#onboarding-role"],a[href="#profile-settings"],a[href="#section-details"]').forEach(a => a.addEventListener('click', () => {
+    const target = $(a.getAttribute('href'));
+    if (target) target.focus();
+  }));
 
   // Reusable checklist states, separate by public section and chosen audience.
-  const roleSelect = $('#onboarding-role');
-  const validRoles = ['all', 'board', 'member', 'president', 'webmaster', 'hr'];
-  let role = read('role', 'all');
-  if (!validRoles.includes(role)) role = 'all'; // A legacy combined leader role needs a new explicit choice.
-  if (roleSelect) roleSelect.value = role;
   const lists = $$('[data-checklist]');
   function listKey(list) {
     return 'checklist:' + (section || 'general') + ':' + list.dataset.checklist;
@@ -118,9 +303,10 @@
   }
   function entries(list) { return $$('input[type="checkbox"][data-task]', list); }
   function eligible(input, list) {
-    if (list.dataset.checklist !== 'onboarding' || role === 'all') return true;
+    const group = roleGroup();
+    if (list.dataset.checklist !== 'onboarding' || group === 'all') return true;
     const roles = (input.dataset.roles || '').split(/\s+/);
-    return roles.includes(role);
+    return roles.includes(group) || roles.includes(role);
   }
   function updateProgress(list) {
     const items = entries(list).filter(input => eligible(input, list));
@@ -158,7 +344,6 @@
     text($('[data-checklist-status]', list), '');
     updateProgress(list);
   }
-  const roleLabels = { all: 'All roles', board: 'Other board member', member: 'Volunteer', president: 'President', webmaster: 'Webmaster', hr: 'HR manager' };
   const roleGuides = {
     president: ['/sections/groups/', '/sections/admin/', '/sections/handover/'],
     webmaster: ['/sections/admin/', '/sections/best-practices/', '/sections/handover/'],
@@ -167,11 +352,12 @@
     member: ['/sections/drive/', '/sections/help/']
   };
   function updateRecommendations() {
-    text($('#checklist-role-summary'), 'Showing steps for: ' + roleLabels[role] + '.');
+    text($('#checklist-role-summary'), role && role !== 'all' ? 'Showing steps for: ' + roleLabels[role] + '.' : 'Showing all onboarding steps.');
     const container = $('#recommended-links');
     if (!container) return;
     container.replaceChildren();
-    const routes = roleGuides[role] || [];
+    const group = roleGroup();
+    const routes = roleGuides[group] || [];
     const navLinks = $('[data-guide-url]');
     routes.forEach(route => {
       const guide = navLinks.find(a => a.dataset.guideUrl === route);
@@ -182,9 +368,13 @@
       link.classList.add('recommended-link');
       container.append(link);
     });
-    text($('#recommended-intro'), 'A few useful guides for your role. You can still browse the others below.');
-    if (role === 'hr') text($('#recommended-intro'), 'Help volunteers find the files they need. You can manage your Members group without Admin Console access if you have been made a group manager.');
-    show($('#recommended-tasks'), container.childElementCount > 0);
+    const sectionText = section ? ' for ' + selectedSectionName() : '';
+    text($('#recommended-intro'), role === 'all'
+      ? 'Showing the full guide library' + sectionText + '. Choose a position if you would like a shorter, more focused list.'
+      : role ? 'A good place to start as ' + roleLabels[role] + sectionText + '. You can still browse every guide below.'
+      : 'Choose a position above to see a shorter list of guides that match what you do.');
+    if (group === 'hr') text($('#recommended-intro'), 'As HR Manager' + sectionText + ', help volunteers find the files they need. You can manage the Members group if you have been made a Google Groups Manager.');
+    show($('#recommended-tasks'), Boolean(role && group !== 'all' && container.childElementCount > 0));
   }
   const supportProblem = $('#support-problem');
   let supportDraft = '';
@@ -193,7 +383,7 @@
     const chosen = sections.get(section);
     const label = supportProblem.selectedOptions[0]?.textContent.trim() || 'Other or not sure';
     const sectionLabel = chosen ? 'ESN ' + chosen.name : '[Your section]';
-    const roleLabel = role === 'all' ? '[Your role]' : roleLabels[role];
+    const roleLabel = role === 'all' ? '[Position not selected]' : role ? roleLabels[role] : '[Choose your position]';
     const subject = 'ESN IT support: ' + label;
     const body = [
       'Hello National IT,', '', 'Section: ' + sectionLabel, 'Role: ' + roleLabel,
@@ -254,11 +444,6 @@
       save(list); text($('[data-checklist-status]', list), 'Checklist reset.');
     });
   });
-  if (roleSelect) roleSelect.addEventListener('change', () => {
-    role = validRoles.includes(roleSelect.value) ? roleSelect.value : 'all';
-    write('role', role); refreshChecklists();
-  });
-
   // Article table of contents, stable anchors and contextual link copying.
   const article = $('.article-content');
   const toc = $('[data-toc]');
