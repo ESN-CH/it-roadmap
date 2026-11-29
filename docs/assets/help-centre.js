@@ -229,16 +229,18 @@
     text($('#workspace-section-link'), chosen ? 'Change section' : 'Choose your section');
     show($('#workspace-details-link'), Boolean(chosen));
     text($('#section-change-status'), chosen ? 'Examples updated for ' + selectedSectionName() + '.' : 'Showing general examples.');
-    text($('#profile-title'), chosen && role ? 'Your guide for ' + selectedSectionName() : 'Make this your ESN guide');
-    text($('#profile-description'), chosen && role
+    text($('#profile-title'), chosen && role && role !== 'all' ? 'Your guide for ' + selectedSectionName() : chosen ? 'Your ' + selectedSectionName() + ' guide' : 'Make this your ESN guide');
+    text($('#profile-description'), chosen && role && role !== 'all'
       ? 'Showing guidance for ' + roleLabels[role] + '. Change either selection whenever your role or section changes.'
+      : chosen && role === 'all' ? 'Showing all guides for ' + selectedSectionName() + '. Choose your position whenever you want a more focused view.'
       : chosen ? selectedSectionName() + ' selected. Choose your position to tailor the steps and account guidance.'
       : role ? roleLabels[role] + ' selected. Choose your section for the right domain, groups and Drive details.'
       : 'Choose your section and position. We will bring the most useful steps to the front.');
     text($('#profile-save-note'), storageAvailable ? 'Saved in this browser only' : 'This visit only — browser storage is unavailable');
     text($('#home-hero-title'), chosen ? 'Your ' + selectedSectionName() + ' guide' : 'Your section, connected.');
-    text($('#home-hero-lead'), chosen && role
+    text($('#home-hero-lead'), chosen && role && role !== 'all'
       ? 'A practical guide to the accounts, files and tools used by ' + selectedSectionName() + ', with the steps most relevant to your position.'
+      : chosen && role === 'all' ? 'Showing the full help centre for ' + selectedSectionName() + '. Choose your position above whenever you want a more focused set of steps.'
       : chosen ? 'You are viewing the help centre for ' + selectedSectionName() + '. Choose your position above to make the next steps more relevant.'
       : role ? 'Showing guidance for ' + roleLabels[role] + '. Choose your section above for accurate account, group and Drive details.'
       : 'New to ESN’s digital tools, or just looking for a quick answer? Choose your section and position to make these guides yours.');
@@ -272,11 +274,11 @@
       : ($('#role-guidance:not([hidden])') || $('#main'));
     if (target) {
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      if (target.focus) target.focus({ preventScroll: true });
+      if (target.focus) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
     }
   });
   $$('[data-copy-address]').forEach(button => button.addEventListener('click', () => copy(address(button.dataset.copyAddress), $('#copy-address-status'))));
-  $$('a[href="#section-select"],a[href="#onboarding-role"],a[href="#profile-settings"]').forEach(a => a.addEventListener('click', () => {
+  $('a[href="#section-select"],a[href="#onboarding-role"],a[href="#profile-settings"],a[href="#section-details"]').forEach(a => a.addEventListener('click', () => {
     const target = $(a.getAttribute('href'));
     if (target) target.focus();
   }));
