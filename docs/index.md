@@ -1,17 +1,34 @@
 ---
 layout: section
-title: Your ESN IT help centre
+title: Your section, connected.
 nav_title: Start here
 order: 0
 permalink: /
-summary: Everything local boards and volunteers need to connect, collaborate and manage their section with Google Workspace.
+summary: Set up your ESN account, find your section's files and manage access. Practical Google Workspace guides for every local board and volunteer.
 ---
 
 <div class="notice"><strong>During onboarding:</strong> Activate your Google account and start using Drive. Keep sending and receiving mail through kos.li until National IT announces your section's Gmail cutover.</div>
 
+## Choose a task
+
+<div class="task-columns">
+  <section class="task-group" aria-labelledby="connected-heading">
+    <h3 id="connected-heading">Get connected</h3>
+    <a class="task-link category-blue" href="./sections/account/"><span class="task-icon">{% include guide-icon.html name="1" %}</span><span><strong>Activate your account</strong><small>Setup links, passwords and two-step verification.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/drive/"><span class="task-icon">{% include guide-icon.html name="2" %}</span><span><strong>Access your Shared Drive</strong><small>Find your files and understand folder access.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/help/"><span class="task-icon">{% include guide-icon.html name="6" %}</span><span><strong>Troubleshooting</strong><small>Resolve sign-in, access and mail problems.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  </section>
+  <section class="task-group manage-tasks" aria-labelledby="manage-heading">
+    <h3 id="manage-heading">Manage your section</h3>
+    <a class="task-link category-blue" href="./sections/groups/"><span class="task-icon">{% include guide-icon.html name="3" %}</span><span><strong>Add or remove members</strong><small>Grant individual volunteer access using Groups.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/admin/"><span class="task-icon">{% include guide-icon.html name="4" %}</span><span><strong>Local administration</strong><small>Manage existing accounts and request changes.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/email/"><span class="task-icon">{% include guide-icon.html name="5" %}</span><span><strong>Email migration and shared inboxes</strong><small>What stays on kos.li and when to use Gmail.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  </section>
+</div>
+
 ## Your onboarding checklist
 
-<p>New to ESN IT? Follow the steps that apply to your role. Returning users can <a href="#choose-a-task">jump to the guides</a>.</p>
+<p>Choose your role and work through the steps that apply to you. You can return to this checklist whenever you need it.</p>
 <div class="role-setting" data-enhance hidden><label for="onboarding-role">Show steps for</label><select id="onboarding-role"><option value="all">All roles</option><option value="board">Board member</option><option value="member">Regular volunteer</option><option value="leader">President, HR or webmaster</option></select></div>
 {% capture onboarding_items %}
 <div class="checklist-items">
@@ -26,29 +43,12 @@ summary: Everything local boards and volunteers need to connect, collaborate and
 {% endcapture %}
 {% include guide-checklist.html id="onboarding" label="Section onboarding checklist" items=onboarding_items %}
 
-## Choose a task
-
-<div class="task-columns">
-  <section class="task-group" aria-labelledby="connected-heading">
-    <h3 id="connected-heading">Get connected</h3>
-    <a class="task-link category-blue" href="./sections/account/"><span class="task-icon">{% include guide-icon.html name="1" %}</span><span><strong>Activate your account</strong><small>Setup links, passwords and two-step verification.</small></span>{% include guide-icon.html name="arrow" %}</a>
-    <a class="task-link category-blue" href="./sections/drive/"><span class="task-icon">{% include guide-icon.html name="2" %}</span><span><strong>Access your Shared Drive</strong><small>Find your files and understand folder access.</small></span>{% include guide-icon.html name="arrow" %}</a>
-    <a class="task-link category-blue" href="./sections/help/"><span class="task-icon">{% include guide-icon.html name="6" %}</span><span><strong>Troubleshooting</strong><small>Resolve sign-in, access and mail problems.</small></span>{% include guide-icon.html name="arrow" %}</a>
-  </section>
-  <section class="task-group" aria-labelledby="manage-heading">
-    <h3 id="manage-heading">Manage your section</h3>
-    <a class="task-link category-blue" href="./sections/groups/"><span class="task-icon">{% include guide-icon.html name="3" %}</span><span><strong>Add or remove members</strong><small>Grant individual volunteer access using Groups.</small></span>{% include guide-icon.html name="arrow" %}</a>
-    <a class="task-link category-blue" href="./sections/admin/"><span class="task-icon">{% include guide-icon.html name="4" %}</span><span><strong>Local administration</strong><small>Manage existing accounts and request changes.</small></span>{% include guide-icon.html name="arrow" %}</a>
-    <a class="task-link category-blue" href="./sections/email/"><span class="task-icon">{% include guide-icon.html name="5" %}</span><span><strong>Email migration and shared inboxes</strong><small>What stays on kos.li and when to use Gmail.</small></span>{% include guide-icon.html name="arrow" %}</a>
-  </section>
-</div>
-
-## Manage your section over time
+## Keep your section running
 
 <div class="long-term-guides">
   <a class="feature-guide category-green" href="./sections/best-practices/"><span class="task-icon">{% include guide-icon.html name="7" %}</span><span><strong>IT best practices</strong><small>Accounts, security, permissions and data protection.</small></span>{% include guide-icon.html name="arrow" %}</a>
   <a class="feature-guide category-orange" href="./sections/handover/"><span class="task-icon">{% include guide-icon.html name="8" %}</span><span><strong>Board transition and IT handover</strong><small>Transfer accounts, files and services securely.</small></span>{% include guide-icon.html name="arrow" %}</a>
-  <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Proposed agenda, exercises and preparation.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Prepare for onboarding workshops and practise key tasks.</small></span>{% include guide-icon.html name="arrow" %}</a>
 </div>
 
 {% include section-context.html %}

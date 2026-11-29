@@ -40,7 +40,7 @@
           {% endfor %}
         </select>
       </div>
-      <p id="section-selection-note">Optional · customize examples</p>
+      <p id="section-selection-note">Optional: customize examples</p>
       <span id="section-change-status" class="sr-only" role="status"></span>
     </div>
     <details class="nav-menu" id="guide-menu" open>
@@ -66,24 +66,21 @@
         <h1>{{ page.title | escape }}</h1>
         {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
         <div class="hero-actions">
-          <a class="primary-button" href="#your-onboarding-checklist">Start onboarding {% include guide-icon.html name="arrow" %}</a>
+          <a class="primary-button" href="#your-onboarding-checklist"><span id="onboarding-cta-label">Start onboarding</span> {% include guide-icon.html name="arrow" %}</a>
           <a class="secondary-button" href="#choose-a-task">Browse guides</a>
         </div>
-        <p class="hero-footnote">One help centre for all 13 local sections.</p>
+        <p class="hero-footnote" id="onboarding-resume-status">One help centre for all 13 local sections.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 250 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="30" y="30" width="190" height="150" rx="22" fill="#fff" stroke="#B9DCE8"/>
-          <path d="M30 68h190" stroke="#DCE9EE" stroke-width="1.5"/>
-          <circle cx="51" cy="49" r="4" fill="#00AEEF"/><circle cx="66" cy="49" r="4" fill="#EC008C"/><circle cx="81" cy="49" r="4" fill="#8DC63F"/>
-          <rect x="48" y="84" width="50" height="76" rx="9" fill="#E5F6FD"/>
-          <path d="M60 101h26M60 113h19M60 125h22M60 137h16" stroke="#006E9C" stroke-width="3" stroke-linecap="round"/>
-          <rect x="113" y="84" width="88" height="18" rx="6" fill="#EFF7E3"/><path d="m121 93 4 4 7-8" stroke="#36591B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="113" y="111" width="88" height="18" rx="6" fill="#FCE9F4"/><path d="M122 120h61" stroke="#981858" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-          <rect x="113" y="138" width="88" height="18" rx="6" fill="#FFF1DF"/><path d="M122 147h43" stroke="#82430B" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-          <path d="M12 90h18M220 127h18M125 180v18M125 12v18" stroke="#00AEEF" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
-          <circle cx="12" cy="90" r="5" fill="#EC008C"/><circle cx="238" cy="127" r="5" fill="#F7941D"/><circle cx="125" cy="198" r="5" fill="#8DC63F"/><circle cx="125" cy="12" r="5" fill="#00AEEF"/>
-        </svg>
+      <div class="workspace-launcher" aria-labelledby="workspace-launcher-title">
+        <div class="workspace-heading">
+          <span class="workspace-mark" aria-hidden="true">{% include guide-icon.html name="globe" %}</span>
+          <div><h2 id="workspace-launcher-title">Your section toolkit</h2><p id="workspace-domain">Google Workspace for ESN</p></div>
+        </div>
+        <a class="workspace-link" href="https://drive.google.com/"><span class="workspace-icon category-blue">{% include guide-icon.html name="2" %}</span><span><strong>Open Drive</strong><small>Find your section files</small></span>{% include guide-icon.html name="external" %}</a>
+        <a class="workspace-link" href="https://groups.google.com/"><span class="workspace-icon category-pink">{% include guide-icon.html name="3" %}</span><span><strong>Open Groups</strong><small>Manage access if authorized</small></span>{% include guide-icon.html name="external" %}</a>
+        <a class="workspace-link" href="{{ root }}sections/help/"><span class="workspace-icon category-orange">{% include guide-icon.html name="6" %}</span><span><strong>Get help</strong><small>Sign-in or access problems</small></span>{% include guide-icon.html name="arrow" %}</a>
+        <div class="workspace-footer" data-enhance hidden><a id="workspace-section-link" href="#section-select">Choose your section</a><a id="workspace-details-link" href="#section-details" hidden>Group addresses</a></div>
+        <p class="workspace-hint">Use the Google account appropriate for your role.</p>
       </div>
     </header>
     {% else %}
