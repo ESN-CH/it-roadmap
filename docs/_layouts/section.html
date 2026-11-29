@@ -22,7 +22,7 @@
       <span class="brand-text"><strong>IT Help Centre</strong><small>For local sections</small></span>
     </a>
     <div class="top-actions">
-      <button class="search-trigger" type="button" data-enhance hidden id="open-search" aria-haspopup="dialog">{% include guide-icon.html name="search" %}<span>Search guides</span><kbd>Ctrl K</kbd></button>
+      <button class="search-trigger" type="button" data-enhance hidden id="open-search" aria-label="Search guides" aria-haspopup="dialog">{% include guide-icon.html name="search" %}<span>Search guides</span><kbd>Ctrl K</kbd></button>
       <a class="support" href="mailto:webmaster@esn.ch">{% include guide-icon.html name="5" %} <span>Contact IT</span></a>
     </div>
   </div>
@@ -116,7 +116,7 @@
     </div>
     {% endunless %}
     <footer>
-      <div class="footer-top"><p>ESN Switzerland · National IT</p><p><a href="mailto:webmaster@esn.ch">Contact support</a> · <a href="https://github.com/ESN-CH/it-roadmap">Suggest an edit</a></p></div>
+      <div class="footer-top"><p>ESN Switzerland · National IT</p><p><a href="mailto:webmaster@esn.ch">Contact support</a> · <a href="https://github.com/ESN-CH/it-roadmap/edit/main/docs/{{ page.path | uri_escape }}">Suggest an edit</a></p></div>
       <p>First edition · November 2026</p>
     </footer>
   </main>
