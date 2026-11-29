@@ -10,6 +10,15 @@ summary: Know which mail service to use, what will change and how to request sha
 
 <div class="notice"><strong>Google account activation is not an email cutover.</strong> Keep sending and receiving mail through kos.li until National IT confirms your section's migration date. Setting your new Google password does not change your kos.li password or move old messages.</div>
 
+<figure class="guide-diagram migration-diagram" aria-labelledby="migration-diagram-caption">
+  <ol class="migration-stages">
+    <li class="category-blue"><strong>Before migration</strong><span>Use kos.li for mail. Activate Google accounts and use collaboration services.</span></li>
+    <li class="category-orange"><strong>National IT cutover</strong><span>Follow the section-specific announcement. National IT coordinates routing and imports.</span></li>
+    <li class="category-green"><strong>After confirmed cutover</strong><span>Use Gmail, test delivery and verify historical messages.</span></li>
+  </ol>
+  <figcaption id="migration-diagram-caption">The sequence is illustrative, not a live migration status for any section.</figcaption>
+</figure>
+
 ## Before migration
 
 1. Activate your managed Google account using the individual setup email.

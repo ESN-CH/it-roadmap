@@ -1,0 +1,17 @@
+# Navigation presentation is independent of the previous/next reading order.
+groups:
+  - { id: start, title: Start here }
+  - { id: workspace, title: Google Workspace }
+  - { id: governance, title: Security and governance }
+  - { id: support, title: Training and support }
+guides:
+  "/": { group: start, icon: "0", color: blue, label: Overview }
+  "/sections/account/": { group: workspace, icon: "1", color: blue, label: Accounts and security }
+  "/sections/drive/": { group: workspace, icon: "2", color: blue, label: Shared Drives, section_context: true }
+  "/sections/groups/": { group: workspace, icon: "3", color: pink, label: Groups and permissions, section_context: true }
+  "/sections/admin/": { group: workspace, icon: "4", color: pink, label: Local administration, section_context: true }
+  "/sections/email/": { group: workspace, icon: "5", color: blue, label: Email and migration }
+  "/sections/best-practices/": { group: governance, icon: "7", color: green, label: IT best practices }
+  "/sections/handover/": { group: governance, icon: "8", color: orange, label: Board handover }
+  "/sections/help/": { group: support, icon: "6", color: orange, label: Troubleshooting }
+  "/sections/training/": { group: support, icon: "9", color: pink, label: Training and workshops }

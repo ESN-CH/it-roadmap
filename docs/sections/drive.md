@@ -21,6 +21,27 @@ If an expected drive is absent, ask your local manager to confirm your group mem
 
 On the newly provisioned section drives:
 
+<figure class="guide-diagram permission-diagram" aria-labelledby="drive-diagram-caption">
+  <div class="permission-paths">
+    <div class="permission-path category-blue">
+      <div class="diagram-node"><span>{% include guide-icon.html name="3" %} Regular volunteers</span><small>Personal Google accounts</small></div>
+      <div class="diagram-connector" aria-hidden="true"></div>
+      <div class="diagram-node"><strong>Members group</strong><small>Contributor</small></div>
+      <div class="diagram-connector" aria-hidden="true"></div>
+      <div class="diagram-node"><strong>General resources</strong><small>No default Board folder access</small></div>
+    </div>
+    <div class="permission-path category-pink">
+      <div class="diagram-node"><span>{% include guide-icon.html name="1" %} Approved board accounts</span><small>Managed ESN role accounts</small></div>
+      <div class="diagram-connector" aria-hidden="true"></div>
+      <div class="diagram-node"><strong>Board group</strong><small>Content manager</small></div>
+      <div class="diagram-connector" aria-hidden="true"></div>
+      <div class="diagram-node"><strong>General resources + Board folder</strong><small>Limited-access folder available</small></div>
+    </div>
+  </div>
+  <div class="diagram-manager category-green"><strong>{% include guide-icon.html name="7" %} Designated Drive Managers</strong><span>Retain access to all folders and manage permissions.</span></div>
+  <figcaption id="drive-diagram-caption">Standardized Shared Drive permissions. Existing section arrangements may differ; confirm access before storing confidential files.</figcaption>
+</figure>
+
 | Role | General resources | Restricted Board folder |
 | --- | --- | --- |
 | Regular member (Contributor) | View, edit and create files in the web interface | No access by default |

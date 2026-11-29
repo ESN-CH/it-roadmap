@@ -1,6 +1,8 @@
 <!doctype html>
 {% assign root = "../../" %}{% if page.url == "/" %}{% assign root = "./" %}{% endif %}
-{% assign category = "blue" %}{% case page.order %}{% when 7 %}{% assign category = "green" %}{% when 8 %}{% assign category = "orange" %}{% when 9 %}{% assign category = "pink" %}{% endcase %}
+{% assign navigation = site.data.guide_navigation %}
+{% assign page_meta = navigation.guides[page.url] %}
+{% assign category = page_meta.color | default: 'blue' %}
 {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
 <html lang="en">
 <head>
@@ -41,17 +43,36 @@
         </select>
       </div>
       <p id="section-selection-note">Optional: customize examples</p>
+      <label class="role-label" for="onboarding-role">Your role</label>
+      <select id="onboarding-role">
+        <option value="all">All roles</option>
+        <option value="president">President</option>
+        <option value="webmaster">Webmaster</option>
+        <option value="hr">HR manager</option>
+        <option value="board">Other board member</option>
+        <option value="member">Volunteer</option>
+      </select>
+      <p>Guidance only, not access rights.</p>
       <span id="section-change-status" class="sr-only" role="status"></span>
     </div>
     <details class="nav-menu" id="guide-menu" open>
       <summary>Browse guides {% include guide-icon.html name="chevron" %}</summary>
       <nav class="nav-content" aria-label="Section IT guides">
+        {% for group in navigation.groups %}
+          <p class="nav-title">{{ group.title | escape }}</p>
+          {% for guide in guides %}
+            {% assign meta = navigation.guides[guide.url] %}
+            {% if meta.group == group.id %}
+              {% assign guide_label = meta.label | default: guide.nav_title | default: guide.title %}
+              <a data-guide-url="{{ guide.url | escape }}" data-guide-title="{{ guide.title | escape }}" data-guide-summary="{{ guide.summary | escape }}" class="category-{{ meta.color | default: 'blue' }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name=meta.icon %}<span>{{ guide_label | escape }}</span></a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
         {% for guide in guides %}
-          {% case guide.order %}{% when 0 %}<p class="nav-title">Get connected</p>{% when 3 %}<p class="nav-title">Manage access &amp; mail</p>{% when 6 %}<p class="nav-title">Get help</p>{% when 7 %}<p class="nav-title">Long-term IT</p>{% endcase %}
-          {% assign guide_category = "blue" %}{% case guide.order %}{% when 7 %}{% assign guide_category = "green" %}{% when 8 %}{% assign guide_category = "orange" %}{% when 9 %}{% assign guide_category = "pink" %}{% endcase %}
-          {% assign icon_name = guide.order | append: '' %}
-          {% assign guide_label = guide.nav_title | default: guide.title | split: '. ' | last %}
-          <a data-guide-url="{{ guide.url | escape }}" data-guide-title="{{ guide.title | escape }}" data-guide-summary="{{ guide.summary | escape }}" class="category-{{ guide_category }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name=icon_name %}<span>{{ guide_label | escape }}</span></a>
+          {% assign meta = navigation.guides[guide.url] %}
+          {% unless meta.group %}
+            <a data-guide-url="{{ guide.url | escape }}" data-guide-title="{{ guide.title | escape }}" data-guide-summary="{{ guide.summary | escape }}" href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% include guide-icon.html name="book" %}<span>{{ guide.nav_title | default: guide.title | escape }}</span></a>
+          {% endunless %}
         {% endfor %}
         <p class="nav-title">Resources</p>
         <a href="https://github.com/ESN-CH/it-roadmap">{% include guide-icon.html name="book" %}<span>National IT handbook &amp; roadmap</span></a>
@@ -70,21 +91,23 @@
           <a class="secondary-button" href="#choose-a-task">Browse guides</a>
         </div>
         <p class="hero-footnote" id="onboarding-resume-status">One help centre for all 13 local sections.</p>
+        <div class="resume-next" id="resume-next" hidden><span id="resume-task"></span><a id="resume-guide" href="#your-onboarding-checklist">Open next guide {% include guide-icon.html name="arrow" %}</a></div>
       </div>
       <div class="workspace-launcher" aria-labelledby="workspace-launcher-title">
         <div class="workspace-heading">
           <span class="workspace-mark" aria-hidden="true">{% include guide-icon.html name="globe" %}</span>
           <div><h2 id="workspace-launcher-title">Your section toolkit</h2><p id="workspace-domain">Google Workspace for ESN</p></div>
         </div>
-        <a class="workspace-link" href="https://drive.google.com/"><span class="workspace-icon category-blue">{% include guide-icon.html name="2" %}</span><span><strong>Open Drive</strong><small>Find your section files</small></span>{% include guide-icon.html name="external" %}</a>
+        <div class="workspace-links"><a class="workspace-link" href="https://drive.google.com/"><span class="workspace-icon category-blue">{% include guide-icon.html name="2" %}</span><span><strong>Open Drive</strong><small>Find your section files</small></span>{% include guide-icon.html name="external" %}</a>
         <a class="workspace-link" href="https://groups.google.com/"><span class="workspace-icon category-pink">{% include guide-icon.html name="3" %}</span><span><strong>Open Groups</strong><small>Manage access if authorized</small></span>{% include guide-icon.html name="external" %}</a>
         <a class="workspace-link" href="{{ root }}sections/help/"><span class="workspace-icon category-orange">{% include guide-icon.html name="6" %}</span><span><strong>Get help</strong><small>Sign-in or access problems</small></span>{% include guide-icon.html name="arrow" %}</a>
+        </div>
         <div class="workspace-footer" data-enhance hidden><a id="workspace-section-link" href="#section-select">Choose your section</a><a id="workspace-details-link" href="#section-details" hidden>Group addresses</a></div>
         <p class="workspace-hint">Use the Google account appropriate for your role.</p>
       </div>
     </header>
     {% else %}
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ root }}">IT Help Centre</a>{% include guide-icon.html name="breadcrumb" %}<span aria-current="page">{{ page.nav_title | default: page.title | split: '. ' | last | escape }}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ root }}">IT Help Centre</a>{% include guide-icon.html name="breadcrumb" %}<span aria-current="page">{{ page_meta.label | default: page.nav_title | default: page.title | escape }}</span></nav>
     <header class="page-head">
       <h1>{{ page.title | escape }}</h1>
       {% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
@@ -98,7 +121,7 @@
       </aside>
       {% endunless %}
       <article class="article-content">
-        {% if page.order == 2 or page.order == 3 or page.order == 4 %}{% include section-context.html %}{% endif %}
+        {% if page_meta.section_context %}{% include section-context.html %}{% endif %}
         {{ content }}
       </article>
     </div>
@@ -121,10 +144,10 @@
 <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title" hidden>
   <div class="search-head"><h2 id="search-title">Search guides</h2><button class="icon-button" type="button" id="close-search" aria-label="Close search">{% include guide-icon.html name="close" %}</button></div>
   <label class="sr-only" for="search-input">Search documentation</label>
-  <div class="search-field">{% include guide-icon.html name="search" %}<input id="search-input" type="search" placeholder="Try password reset, groups, handover…" autocomplete="off" spellcheck="false"></div>
+  <div class="search-field">{% include guide-icon.html name="search" %}<input id="search-input" type="search" placeholder="Search a task, e.g. reset password or 2FA" autocomplete="off" spellcheck="false"></div>
   <p id="search-status" role="status" class="search-status">Find a guide by topic or task.</p>
   <ul id="search-results" class="search-results" aria-label="Search results"></ul>
-  <p class="search-hint"><kbd>Esc</kbd> Close · <kbd>Tab</kbd> Move between results</p>
+  <p class="search-hint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate · <kbd>Enter</kbd> Open · <kbd>Esc</kbd> Close</p>
 </dialog>
 </body>
 </html>

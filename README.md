@@ -8,9 +8,11 @@ Local board members and volunteers can use the [section onboarding guides](docs/
 
 ### Help Centre features and maintenance
 
-The static site offers full-text guide search, section-specific public address examples, role-based onboarding, article contents and reusable checklists. Section selection and checklist progress are browser-local preferences only; they are not synchronized or sent to National IT. No runtime framework, third-party search service or account login is required. Core content remains readable without JavaScript.
+The static site offers guide and heading-level search, section-specific public address examples, personalized task recommendations, role-filtered onboarding, article contents and reusable checklists. Search loads a small public guide index, then resolves heading links against the rendered public pages when a search is entered. Guide links remain usable if the search index or individual pages cannot be fetched.
 
-Section names, domains and the existing-Drive exceptions live in `docs/_data/sections.yml`. Shared layout, CSS and checklist markup live in `docs/_layouts/` and `docs/_includes/`. Browser enhancements live in `docs/assets/help-centre.js`; Jekyll generates `search-index.json` from the public guide pages.
+Section and role preferences and checklist progress are browser-local only; they are not synchronized or sent to National IT and do not confer permissions. Onboarding progress is stored by section and task (legacy role-specific progress is migrated once). Changing roles filters tasks without clearing completed steps; resetting clears only the visible tasks. Support templates contain the selected public context and prompts, not stored personal details. The user reviews and sends any email themselves.
+
+Section names, domains and existing-Drive exceptions live in `docs/_data/sections.yml`. Guide categories, labels and icons are maintained in `docs/_data/guide_navigation.yml`; add an entry there when expanding navigation. Existing guide routes and previous/next order remain unchanged. Shared layout, styles and checklist markup live in `docs/_layouts/` and `docs/_includes/`. Browser enhancements live in `docs/assets/help-centre.js`; Jekyll generates `search-index.json` from public guide pages. No framework, third-party search service, account login or new browser-check workflow is required. Core guides remain usable without JavaScript.
 
 ### Publish with GitHub Pages
 
