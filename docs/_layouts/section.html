@@ -12,10 +12,11 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-inner"><a class="brand" href="{{ root }}"><span class="mark" aria-hidden="true">IT</span><span>ESN Switzerland<small>Section help centre</small></span></a><a class="support" href="mailto:webmaster@esn.ch">Contact IT</a></div></header>
 <div class="shell">
-  <nav aria-label="Onboarding guides">
+  <nav aria-label="Section IT guides">
     <p class="nav-title">GET STARTED</p>
     {% assign guides = site.pages | where: 'layout', 'section' | sort: 'order' %}
     {% for guide in guides %}
+      {% if guide.order == 7 %}<p class="nav-title">LONG-TERM IT MANAGEMENT</p>{% endif %}
       <a href="{{ guide.url | remove_first: '/' | prepend: root }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.nav_title | default: guide.title | escape }}</a>
     {% endfor %}
     <p class="nav-title">RESOURCES</p>
