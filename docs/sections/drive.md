@@ -61,6 +61,10 @@ Every section works a little differently, so you can organize your drive however
 - Never make a file public or loosen security settings just because someone can't open it.
 - Need another private folder? Ask your Drive Manager or National IT, and check who can open it before adding confidential files.
 
+## Classify your files
+
+Use the published File Sensitivity and Personal Data labels in Google Drive to identify files that need extra care. Check the sharing settings too: a label does not automatically restrict access. See [File sensitivity and privacy](../file-sensitivity/) for the options and how to apply them.
+
 ## Existing drives
 
 Basel and Zürich had existing Shared Drive arrangements, which we preserved. The Lausanne Drive arrangement still needs clarification: the current rollout record does not establish whether it serves EPF Lausanne, Uni Lausanne or both. If you're in one of these sections, ask your local team which drive to use and whether its access groups are connected.

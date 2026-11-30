@@ -52,6 +52,7 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
 
 <div class="long-term-guides">
   <a class="feature-guide category-green" href="./sections/best-practices/"><span class="task-icon">{% include guide-icon.html name="7" %}</span><span><strong>IT best practices</strong><small>Small habits that keep your section's digital life organized and safe.</small></span>{% include guide-icon.html name="arrow" %}</a>
+  <a class="feature-guide category-green" href="./sections/file-sensitivity/"><span class="task-icon">{% include guide-icon.html name="7" %}</span><span><strong>File sensitivity and privacy</strong><small>Label files and look after student and volunteer information.</small></span>{% include guide-icon.html name="arrow" %}</a>
   <a class="feature-guide category-orange" href="./sections/handover/"><span class="task-icon">{% include guide-icon.html name="8" %}</span><span><strong>Board transition and IT handover</strong><small>Give the next board a head start without losing access or files.</small></span>{% include guide-icon.html name="arrow" %}</a>
   <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Learn together and try the tools for yourself.</small></span>{% include guide-icon.html name="arrow" %}</a>
 </div>
