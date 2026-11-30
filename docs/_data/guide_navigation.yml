@@ -12,6 +12,7 @@ guides:
   "/sections/admin/": { group: workspace, icon: "4", color: pink, label: Local administration, section_context: true }
   "/sections/email/": { group: workspace, icon: "5", color: blue, label: Email and migration }
   "/sections/best-practices/": { group: governance, icon: "7", color: green, label: IT best practices }
+  "/sections/file-sensitivity/": { group: governance, icon: "7", color: green, label: File sensitivity and privacy }
   "/sections/handover/": { group: governance, icon: "8", color: orange, label: Board handover }
   "/sections/help/": { group: support, icon: "6", color: orange, label: Troubleshooting }
   "/sections/training/": { group: support, icon: "9", color: pink, label: Training and workshops }

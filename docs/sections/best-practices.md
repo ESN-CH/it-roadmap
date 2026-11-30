@@ -81,7 +81,7 @@ Moving files from another drive? Check who owns them, who can open them, whether
 
 Running an event or welcoming new volunteers? Only ask for information you actually need for a legitimate section activity, explain why you need it, and share it only with people who need to use it. Avoid keeping membership lists, event registrations, emergency information, financial details or complaints in general-access folders.
 
-Use restricted storage and appropriate retention periods. Review old exports, registration lists and obsolete copies. Agree retention and deletion needs with the responsible board member and National IT; legal obligations or an investigation may require preservation. If sensitivity labels are available, use the agreed labels, but remember that a label alone does not guarantee access restrictions.
+Use restricted storage and appropriate retention periods. Review old exports, registration lists and obsolete copies. Agree retention and deletion needs with the responsible board member and National IT; legal obligations or an investigation may require preservation. ESN Switzerland has published File Sensitivity and Personal Data labels in Workspace. Use both where available, but remember that a label alone does not guarantee access restrictions. See [File sensitivity and privacy](../file-sensitivity/) for the current options, examples and instructions.
 
 Do not publish personal information in GitHub issues, documentation examples, public links or screenshots. If unsure whether a disclosure or processing activity is appropriate, seek guidance before proceeding. This guide is not a substitute for ESN CH's formal privacy guidance or applicable Swiss data protection obligations.
 
