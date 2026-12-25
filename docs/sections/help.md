@@ -13,7 +13,7 @@ summary: Can't sign in, find your files or get your email working? Here are a fe
 Something not working quite as expected? Pick the problem that sounds familiar to see what you can try next.
 
 <div class="problem-list">
-<details class="problem-item" id="problem-missing-invitation"><summary>I haven't received my setup email {% include guide-icon.html name="chevron" %}</summary><p>Look in your existing kos.li inbox, including spam, and check any other address agreed with IT. Still nothing? Ask National IT for help.</p><a href="#contact-national-it" data-problem-link="missing-invitation">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-missing-invitation"><summary>I haven't received my setup email {% include guide-icon.html name="chevron" %}</summary><p>Look in the inbox agreed with National IT, including spam. Still nothing? Ask National IT for help.</p><a href="#contact-national-it" data-problem-link="missing-invitation">Still need help? Contact IT</a></details>
 <details class="problem-item" id="problem-expired-link"><summary>My setup link has expired {% include guide-icon.html name="chevron" %}</summary><p>Ask National IT privately for a new link. You don't need to create another account, and an expired link doesn't delete your old email.</p><a href="#contact-national-it" data-problem-link="expired-link">Still need help? Contact IT</a></details>
 <details class="problem-item" id="problem-sign-in-2sv"><summary>Google won't let me sign in because of two-step verification {% include guide-icon.html name="chevron" %}</summary><p>Get in touch with National IT. If you're a local administrator, IT may need to temporarily remove your admin rights so you can sign in and set up two-step verification before getting those rights back. Don't try to bypass the security check.</p><a href="#contact-national-it" data-problem-link="sign-in-2sv">Still need help? Contact IT</a></details>
 <details class="problem-item" id="problem-admin-console"><summary>I can't open the Admin Console {% include guide-icon.html name="chevron" %}</summary><p>Check that you're using your ESN account and have set up two-step verification. If you're a president or webmaster, ask National IT to check your admin permissions. Just managing members in Google Groups? You don't need Admin Console access for that.</p><a href="#contact-national-it" data-problem-link="admin-console">Still need help? Contact IT</a></details>
@@ -21,7 +21,7 @@ Something not working quite as expected? Pick the problem that sounds familiar t
 <details class="problem-item" id="problem-shared-drive"><summary>I can't see my section's Shared Drive {% include guide-icon.html name="chevron" %}</summary><p>Make sure you're using the same Google account that your local manager added to the group. Check whether you still need to accept an invitation. Ask your manager to check your membership and send the Drive link. Access changes can take a little while.</p><a href="#contact-national-it" data-problem-link="shared-drive">Still need help? Contact IT</a></details>
 <details class="problem-item" id="problem-board-folder"><summary>I can see the Board folder but can't open it {% include guide-icon.html name="chevron" %}</summary><p>If you're an ordinary volunteer, this is expected. If you're using an approved board account and should have access, ask National IT to check your Board group membership.</p><a href="#contact-national-it" data-problem-link="board-folder">Still need help? Contact IT</a></details>
 <details class="problem-item" id="problem-existing-drive"><summary>My section's Drive looks different from this guide {% include guide-icon.html name="chevron" %}</summary><p>Ask your local team which drive to use. Basel and Zürich kept their existing arrangements. The Lausanne Drive mapping still needs confirmation for EPF Lausanne and Uni Lausanne, so check locally which drive your section uses.</p><a href="#contact-national-it" data-problem-link="existing-drive">Still need help? Contact IT</a></details>
-<details class="problem-item" id="problem-email"><summary>My new emails still arrive at kos.li {% include guide-icon.html name="chevron" %}</summary><p>Being able to open Gmail doesn't mean your mail has moved. Check whether National IT has announced your section's switch. Until then, keep using kos.li and don't change the mail settings yourself.</p><a href="#contact-national-it" data-problem-link="email">Still need help? Contact IT</a></details>
+<details class="problem-item" id="problem-email" data-migration-only><summary>My new emails still arrive at kos.li {% include status-label.html kind="migration" %} {% include guide-icon.html name="chevron" %}</summary><p>Being able to open Gmail doesn't mean your mail has moved. Check whether National IT has announced your section's switch. Until then, keep using kos.li and don't change the mail settings yourself.</p><a href="#contact-national-it" data-problem-link="email">Still need help? Contact IT</a></details>
 </div>
 
 ## Board handover checklist
@@ -30,7 +30,7 @@ Something not working quite as expected? Pick the problem that sounds familiar t
 2. Contact National IT for a secure password and recovery-factor handover; coordinate changes to 2SV, administrator roles and active sessions.
 3. Review Members group membership and remove former volunteers when appropriate. Ask National IT to review Board group and delegated administrator assignments.
 4. Transfer section documents, operational knowledge and outstanding tasks through the shared drive. Keep confidential material appropriately restricted.
-5. Confirm that the incoming holder can sign in, use Drive and, after migration, receive mail. Verify that outgoing holders no longer have unauthorized access.
+5. Confirm that the incoming holder can sign in, use Drive and receive mail through the section’s current mail service. Verify that outgoing holders no longer have unauthorized access.
 
 Avoid distributing passwords, setup links, backup codes or one-time verification codes. Use an approved secure recovery process rather than handing over personal authentication factors.
 
@@ -54,7 +54,7 @@ Email [webmaster@esn.ch](mailto:webmaster@esn.ch). For suspected account comprom
     <option value="shared-drive">I can't see my section's Shared Drive</option>
     <option value="board-folder">I can see the Board folder but can't open it</option>
     <option value="existing-drive">My section's Drive looks different from this guide</option>
-    <option value="email">My new emails still arrive at kos.li</option>
+    <option value="email">Email delivery or migration problem</option>
   </select>
   <p class="support-context" id="support-context"></p>
   <div class="support-builder-actions">
