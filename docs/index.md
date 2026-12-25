@@ -7,7 +7,7 @@ permalink: /
 summary: New to ESN's digital tools, or just looking for a quick answer? Here's how to get your account, files and team working together.
 ---
 
-<div class="notice"><span class="migration-only" title="Temporary guidance for the email migration" style="display:inline-block;white-space:nowrap;font-size:.72em;font-weight:600;opacity:.85;border:1px solid currentColor;border-radius:.4em;padding:.05em .4em;vertical-align:middle"><span aria-hidden="true">◷</span> Migration only</span> <strong>A quick note about email:</strong> You can set up your Google account and start using Drive now. Keep using kos.li for email until National IT tells your section it's time to switch to Gmail.</div>
+<div class="notice" data-migration-only>{% include status-label.html kind="migration" %} <strong>A quick note about email:</strong> You can set up your Google account and start using Drive now. Keep using kos.li for email until National IT tells your section it's time to switch to Gmail.</div>
 
 <section class="recommended-tasks" id="recommended-tasks" hidden aria-labelledby="recommended-title">
   <div class="recommendation-heading"><div><h2 id="recommended-title">Your next steps</h2><p id="recommended-intro"></p></div><a class="text-action" href="#profile-settings">Change setup</a></div>
@@ -27,7 +27,7 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
     <h3 id="manage-heading">Manage your section</h3>
     <a class="task-link category-pink" href="./sections/groups/"><span class="task-icon">{% include guide-icon.html name="3" %}</span><span><strong>Add or remove members</strong><small>Help new volunteers get to the files they need.</small></span>{% include guide-icon.html name="arrow" %}</a>
     <a class="task-link category-pink" href="./sections/admin/"><span class="task-icon">{% include guide-icon.html name="4" %}</span><span><strong>Local administration</strong><small>For presidents and webmasters looking after accounts.</small></span>{% include guide-icon.html name="arrow" %}</a>
-    <a class="task-link category-blue" href="./sections/email/"><span class="task-icon">{% include guide-icon.html name="5" %}</span><span><strong>Moving to Gmail</strong> <span class="migration-only" title="Temporary guidance for the email migration" style="display:inline-block;white-space:nowrap;font-size:.72em;font-weight:600;opacity:.85;border:1px solid currentColor;border-radius:.4em;padding:.05em .4em;vertical-align:middle"><span aria-hidden="true">◷</span> Migration only</span><small>Find out what changes, and when.</small></span>{% include guide-icon.html name="arrow" %}</a>
+    <a class="task-link category-blue" href="./sections/email/"><span class="task-icon">{% include guide-icon.html name="5" %}</span><span><strong>Email and shared mailboxes</strong><small>Find out how section email works.</small></span>{% include guide-icon.html name="arrow" %}</a>
   </section>
 </div>
 
@@ -43,7 +43,7 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
   <div class="checklist-item"><label><input type="checkbox" data-task="manage-members" data-roles="president webmaster hr" disabled><span>If you manage your Members group, check who's in it and add approved volunteers.</span></label><a href="./sections/groups/">Groups guide</a></div>
   <div class="checklist-item"><label><input type="checkbox" data-task="access-drive" data-roles="board member president webmaster hr" disabled><span>Open Drive with the right account and check that you can find the files you need.</span></label><a href="./sections/drive/">Drive guide</a></div>
   <div class="checklist-item"><label><input type="checkbox" data-task="confirm-admin" data-roles="president webmaster" disabled><span>If you're a president or webmaster, set up two-step verification and ask National IT to confirm your admin access.</span></label><a href="./sections/admin/">Admin guide</a></div>
-  <div class="checklist-item"><label><input type="checkbox" data-task="mail-cutover" data-roles="board president webmaster hr" disabled><span>Check where your section should send and receive email. Stay on kos.li until the announced switch to Gmail. <span class="migration-only" title="Temporary guidance for the email migration" style="display:inline-block;white-space:nowrap;font-size:.72em;font-weight:600;opacity:.85;border:1px solid currentColor;border-radius:.4em;padding:.05em .4em;vertical-align:middle"><span aria-hidden="true">◷</span> Migration only</span></span></label><a href="./sections/email/">Email guide</a></div>
+  <div class="checklist-item" data-migration-only><label><input type="checkbox" data-task="mail-cutover" data-roles="board president webmaster hr" disabled><span>Check where your section should send and receive email. Stay on kos.li until the announced switch to Gmail. {% include status-label.html kind="migration" %}</span></label><a href="./sections/email/">Email guide</a></div>
 </div>
 {% endcapture %}
 {% include guide-checklist.html id="onboarding" label="Section onboarding checklist" items=onboarding_items %}
