@@ -638,3 +638,8 @@ footer p { margin: .3rem 0; }footer a { font-weight: 650; }
 @media print {
   .theme-toggle { display:none !important; }
 }
+
+/* Temporary guide labels: inherit theme foreground; keep text visible without color. */
+.guide-status { display:inline-flex; align-items:center; gap:.25em; font-size:.72em; font-weight:600; line-height:1.4; border:1px solid currentColor; border-radius:.4em; padding:.08em .4em; vertical-align:middle; white-space:nowrap; max-width:100%; }
+.guide-status .icon { width:1em; height:1em; flex:none; }
+[data-migration-only][hidden] { display:none !important; }
