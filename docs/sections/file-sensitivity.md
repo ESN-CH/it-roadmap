@@ -80,6 +80,12 @@ Can't see the labels? Check that you are signed in with the right account and ha
 
 If a file was shared with the wrong people, restrict the inappropriate access where possible and contact National IT promptly. Do not include the affected personal information in a public issue or screenshot.
 
+## Collect student information safely
+
+Use an approved ESN-managed form for registrations where appropriate. Keep the form and linked responses in authorized section storage where supported, and check their permissions separately: a form's respondents, editors and response spreadsheet viewers are different audiences. Do not publish response summaries containing personal information. Ask National IT before collecting high-risk information or enabling features that require a different storage arrangement.
+
+Managed accounts can be suspended and governed centrally; personal accounts cannot. Removing a volunteer from an access group revokes group-derived access, not independent shares or copies already made. Keep data access proportionate to the task, review it regularly and avoid unnecessary downloads. See [how our IT works](../architecture/) for the account model.
+
 ## What is already in place?
 
 Both labels are published in ESN Switzerland's Workspace. The labels help people classify files consistently; this guide does not assume automatic classification, sharing-blocking rules or automatic deletion are active. The required label fields help guide classification, but they do not guarantee that every file has been labeled.
