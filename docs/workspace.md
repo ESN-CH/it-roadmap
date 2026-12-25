@@ -18,7 +18,45 @@ Every section has two groups, using the actual naming convention:
 | access-board@<section>.esn.ch | Board resources | Approved managed role accounts; national IT controls membership |
 | access-members@<section>.esn.ch | General section resources | Individual volunteers' Google accounts; approved local managers maintain membership |
 
-National IT retains group ownership. Local president, HR and webmaster are managers of the members group where those positions exist. Group management is separate from Admin Console and Drive administration. Board group external membership is disabled; members group allows external accounts subject to tenant policy. Access groups are not general mailing lists; keep membership and group visibility restricted.
+National IT retains group ownership. Local president, HR and webmaster are managers of the members group where those positions exist. Group management is separate from Admin Console and Drive administration. Board group external membership is disabled; members group allows external accounts subject to tenant policy. Access groups primarily control resource permissions; keep membership and group visibility restricted. Luzern's existing Board contact alias is an exception during the mailing-list pilot.
+
+
+## Mailing lists and communication
+
+Mailing lists let you reach a team without knowing everyone's individual email address. Access groups determine who can open shared resources; mailing lists determine who receives messages. Keeping these purposes separate lets us manage communication without changing Drive permissions.
+
+### Which address should I use?
+
+The following naming scheme is being piloted in Luzern. It is not yet available in every section.
+
+| Address (Luzern example) | Intended audience |
+| --- | --- |
+| board@luzern.esn.ch | Local board; existing public contact alias for the board access group |
+| members@luzern.esn.ch | People in the members access group, plus local mailing-list administrators |
+| team@luzern.esn.ch | Board and members together |
+
+The Members and Team groups have been created and their nested memberships and basic moderation settings verified. Actual delivery, including to personal accounts, still needs testing. Members may include board accounts; the two audiences are not necessarily mutually exclusive.
+
+### Sending an announcement
+
+During the pilot, Members and Team accept messages from managed ESN Workspace accounts and hold messages for moderation, subject to Google's moderation exceptions. The local president and webmaster own these lists; HR is a manager. They can approve or reject messages. Replies are directed to the original sender.
+
+- Use Board for board-specific communication and Team for announcements relevant to everyone.
+- Keep personal data and confidential documents out of broad announcements. Share a restricted Drive link instead.
+- If a message is held, wait for a moderator rather than sending it repeatedly.
+- Personal-email volunteers are intended recipients, but posting from personal accounts is not yet enabled on the new lists. Contact your local board if you need to circulate an announcement.
+
+### Managing membership
+
+Local HR, president and webmaster should maintain the existing members access group as part of onboarding and offboarding. The new mailing lists reuse these memberships through nested groups, avoiding a second volunteer roster. National IT retains ownership of access groups but is not a direct member of the new Luzern mailing lists. Indirect delivery to National IT, duplicate suppression and delivery to external members still need verification.
+
+Do not change access-group posting settings, subscriptions or membership solely to fix a mailing-list problem without checking the effect on existing communication and resource access. Local mailing-list owners can change list settings; coordinate policy changes with National IT.
+
+### National mailing lists (planned)
+
+The proposed national addresses are boards@esn.ch (local boards), members@esn.ch (section members), and team@esn.ch (both audiences). Role-based lists such as presidents@esn.ch and webmasters@esn.ch are also planned. The existing board@esn.ch remains the National Board address. National audience membership and posting rules are not yet finalized.
+
+Availability depends on section mail routing and successful pilot tests. Follow [the rollout issue](https://github.com/ESN-CH/it-roadmap/issues/111) for progress; do not rely on planned addresses for important messages.
 
 ## Shared drives
 
