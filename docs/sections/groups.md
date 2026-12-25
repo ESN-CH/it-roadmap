@@ -17,7 +17,7 @@ Instead of sharing dozens of files with each new volunteer, we can give them acc
 | <code data-section-address="members">access-members@bern.esn.ch</code> | General section resources | Designated president, HR and webmaster |
 | <code data-section-address="board">access-board@bern.esn.ch</code> | Board resources | National IT |
 
-These groups are for access to files, not for sending newsletters. The Board group is reserved for approved ESN board accounts. Volunteers use their own Google accounts, so there's no need to share a board password. If you've been made a manager of the Members group, you don't need Google Admin Console access.
+These groups primarily control access to files. Do not use them for newsletters; ask your local board about approved communication addresses. The Board group is reserved for approved ESN board accounts. Volunteers use their own Google accounts, so there's no need to share a board password. If you've been made a manager of the Members group, you don't need Google Admin Console access.
 
 ## Add a volunteer
 
@@ -26,7 +26,7 @@ These groups are for access to files, not for sending newsletters. The Board gro
 3. Select **My groups**, then your section's **Members Access** group. Verify that its email matches your section’s Members access group (shown above).
 4. Select **People → Members**, then **Add members**.
 5. Enter the volunteer's Google account email address. Add multiple approved volunteers together if needed.
-6. Select **Member** as the role, and **No email** as the subscription option if offered.
+6. Select **Member** as the role. Ask National IT which subscription option to use if your section is testing mailing lists; otherwise **No email** is appropriate for access-only groups.
 7. Use **Directly add members** if available and confirm the addition. If Google requires an invitation, send it and ask the volunteer to accept it.
 8. Check that the right email address now appears in your member list as an active member.
 
