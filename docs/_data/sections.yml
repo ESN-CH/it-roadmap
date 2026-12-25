@@ -4,6 +4,8 @@
 # destinations; the legacy htwchur.esn.ch and olten.esn.ch names redirect.
 #
 # Mail status: gmail-live means cutover confirmed; absent means not verified here.
+# Track preparation, historical verification and final acceptance separately in the roadmap;
+# gmail-live must not be interpreted as final migration acceptance.
 # Drive status reflects the 28 November 2026 rollout baseline:
 # - configured: new Shared Drive provisioned; local acceptance still needs confirmation.
 # - preserved: pre-existing local arrangement retained.
