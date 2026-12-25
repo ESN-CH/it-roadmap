@@ -57,6 +57,10 @@ summary: New to ESN's digital tools, or just looking for a quick answer? Here's 
   <a class="feature-guide category-pink" href="./sections/training/"><span class="task-icon">{% include guide-icon.html name="9" %}</span><span><strong>Training and workshops</strong><small>Learn together and try the tools for yourself.</small></span>{% include guide-icon.html name="arrow" %}</a>
 </div>
 
+## Understand our IT setup
+
+Curious why we use role accounts, personal Google accounts and separate hosting? Read [How ESN Switzerland's IT works](./sections/architecture/).
+
 ## Which account should I use?
 
 | I am… | Use… |
