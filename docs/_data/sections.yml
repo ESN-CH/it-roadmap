@@ -3,6 +3,7 @@
 # https://accounts.esn.org/country/ch. The Chur and FHNW domains are current
 # destinations; the legacy htwchur.esn.ch and olten.esn.ch names redirect.
 #
+# Mail status: gmail-live means cutover confirmed; absent means not verified here.
 # Drive status reflects the 28 November 2026 rollout baseline:
 # - configured: new Shared Drive provisioned; local acceptance still needs confirmation.
 # - preserved: pre-existing local arrangement retained.
@@ -16,7 +17,7 @@
 - { name: Fribourg, slug: fribourg, domain: fribourg.esn.ch, drive_status: configured }
 - { name: Geneva, slug: geneva, domain: geneva.esn.ch, drive_status: configured }
 - { name: Lugano, slug: lugano, domain: lugano.esn.ch, drive_status: configured }
-- { name: Luzern, slug: luzern, domain: luzern.esn.ch, drive_status: configured }
+- { name: Luzern, slug: luzern, domain: luzern.esn.ch, drive_status: configured, mail_status: gmail-live }
 - { name: Neuchâtel, slug: neuchatel, domain: neuchatel.esn.ch, drive_status: configured }
 - { name: Uni Lausanne, slug: unil, domain: unil.esn.ch, drive_status: existing-unverified }
 - { name: Winterthur, slug: winterthur, domain: winterthur.esn.ch, drive_status: configured }
