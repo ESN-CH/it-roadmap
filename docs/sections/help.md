@@ -36,6 +36,10 @@ Avoid distributing passwords, setup links, backup codes or one-time verification
 
 Passing your role on to someone new? The [board handover guide](../handover/) has a full checklist, who can help with each step and what to check before you finish.
 
+## Who should I contact?
+
+For routine local membership, files or website content, start with the responsible local manager or webmaster. For managed account recovery, administrator permissions, domain or hosting changes, and security incidents, contact National IT. For international ESN platforms, use the official service support channel; ask National IT if you are unsure. Local webmasters can also ask their national IT contact how to join the ESN HIT community for general technical discussion. Never share credentials or private incident details in community chats.
+
 ## Contact National IT
 
 Email [webmaster@esn.ch](mailto:webmaster@esn.ch). For suspected account compromises or urgent security incidents, contact National IT directly rather than waiting for routine troubleshooting.

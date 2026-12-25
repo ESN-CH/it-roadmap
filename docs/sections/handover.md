@@ -31,6 +31,8 @@ If possible, start a week or two before the handover. Give yourselves time to ch
 5. Leave the next board a useful guide to ongoing tasks, how things work, contacts and anything that isn't working yet. Save it somewhere private within your section's storage. Never put passwords, backup codes or access tokens in it.
 6. Agree how each account will be recovered and protected after handover. Arrange a secure reset with National IT if needed, particularly for administrator accounts.
 
+If a role has two holders or changes between one and two holders, agree the account and mailbox arrangement with National IT before the transition. Review each person's access separately and remove only access that is no longer authorized. Do not solve co-positions by circulating a shared password.
+
 ## On the handover date
 
 ### A. Managed role accounts

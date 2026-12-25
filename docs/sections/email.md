@@ -42,6 +42,33 @@ Once National IT confirms your section's switch, here's what to try:
 4. Something missing or not arriving? Tell National IT privately which address is affected and roughly when it happened.
 5. Keep access to your old mailbox until National IT confirms the move is complete and explains what to do with old mail.
 
+## Which kind of email address is this?
+
+| Type | Login | Where messages go |
+| --- | --- | --- |
+| Managed role account | Yes | Its own Gmail mailbox once Gmail is live |
+| Alias | No | The mailbox or group it points to |
+| Mailing list | No separate account | Subscribed recipients, subject to group settings |
+| Delegated mailbox | Separate managed mailbox | Its own inbox, accessible to approved delegates |
+
+An address is not necessarily an account. Ask National IT before changing an address or requesting a new mailbox. Delegation is an optional arrangement, not the default for every board position.
+
+## Test email delivery
+
+Send a non-sensitive test message to an external address and ask for a reply. Confirm both arrive and that the sender address is correct. If not, report the affected address and approximate time privately to National IT.
+
+<div markdown="1" class="migration-reference">
+
+{% include status-label.html kind="migration" %}
+
+### How we track the move
+
+New mail delivery and copying historical messages are separate processes. Gmail can be live while old messages are still being copied or checked. An old mailbox that becomes an alias or mailing list needs an agreed destination for its historical messages; the new group does not automatically inherit that inbox.
+
+We distinguish preparation, Gmail cutover, historical mail verification and final acceptance. A section marked Gmail-live has confirmed cutover, not necessarily final acceptance. Unknown status means the guide has no confirmed record, not that migration has never started. Keep old mailbox access until National IT confirms it can be retired.
+
+</div>
+
 ## Mailing lists
 
 {% include status-label.html kind="pilot" %}
@@ -75,6 +102,6 @@ Interested? Tell National IT which mailbox you'd like, who needs access and whet
 
 </div>
 
-**I missed my setup link. Are my emails lost?** No. An expired invitation doesn't delete your mail. Ask National IT for a new link so you can get your account ready for the move.
+**I missed my setup link. Are my emails lost?** No. An expired invitation doesn't delete your mail. Ask National IT for a new link.
 
 [Need help?](../../sections/help/)

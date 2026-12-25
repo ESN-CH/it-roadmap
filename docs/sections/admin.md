@@ -21,6 +21,12 @@ If you're your section's president or webmaster, you may be given the Section Ad
 
 An important distinction: Google Groups management is separate from Admin Console access. HR, presidents and webmasters can manage the Members Access group if they have that group's Manager role, even without a Workspace administrator role.
 
+## If two-step verification or admin access fails
+
+Open [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification) with your ESN account and confirm it is **On**, not merely that a second sign-in method is listed. If you cannot sign in at all, contact National IT. If sign-in works but Admin Console does not, ask National IT to confirm your scoped assignment. Do not remove your own security methods to troubleshoot.
+
+The local role does not include a general right to reset other users' 2SV or recover administrator accounts. Escalate those cases to National IT. Organization-wide 2SV enforcement for ordinary users is not confirmed; enabling it remains recommended.
+
 ## What you can do
 
 | Task | Who handles it? |

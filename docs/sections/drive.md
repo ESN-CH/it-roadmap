@@ -52,6 +52,12 @@ Here's how access works in the new Shared Drives. Your account's permissions dec
 
 You might see a folder called Board but be unable to open it. For ordinary members, that's expected! Drive Managers can still open limited-access folders, so don't keep anything there that needs to stay private even from them.
 
+## Understand inherited and direct access
+
+A file can inherit access from its parent folder or Shared Drive, and may also have direct grants. Removing someone from a group does not remove unrelated direct access. Review the Share dialog and ask a Drive Manager to check additional access paths.
+
+Contributor is not an upload-only role: contributors can view and edit accessible files as well as create files in the web interface. Do not use it as a confidential submission mechanism. If you need people to submit information without seeing other submissions, ask National IT about an approved form or separate intake workflow. Test permissions with an ordinary account before collecting real data.
+
 ## Organize your documents
 
 Every section works a little differently, so you can organize your drive however you like. The only folder we initially set up in the new drives is a restricted Board folder. The important bit: save documents that belong to your section in its Shared Drive, not your personal My Drive.
