@@ -42,6 +42,20 @@ Once National IT confirms your section's switch, here's what to try:
 4. Something missing or not arriving? Tell National IT privately which address is affected and roughly when it happened.
 5. Keep access to your old mailbox until National IT confirms the move is complete and explains what to do with old mail.
 
+## Mailing lists
+
+{% include status-label.html kind="pilot" %}
+
+A mailing list distributes messages to a group of people; it is not a mailbox you sign into. Luzern is piloting separate Members and Team lists alongside its existing Board contact address.
+
+| Address (Luzern pilot) | Intended audience |
+| --- | --- |
+| board@luzern.esn.ch | Local board |
+| members@luzern.esn.ch | Members access group and local list administrators |
+| team@luzern.esn.ch | Board and members together |
+
+Members and Team are configured for moderated messages from managed ESN accounts. Local president, webmaster and HR can approve messages. Delivery, moderation exceptions and personal-account recipients still need testing. Do not rely on these pilot lists for important announcements yet. Other sections and national lists are not confirmed available.
+
 ## Shared mailboxes
 
 Imagine several board members need to answer emails sent to your section's contact address. Sharing the mailbox password isn't the answer! A shared inbox is different from the groups we use for Drive access. For sections using Gmail, we can arrange one of these options:
