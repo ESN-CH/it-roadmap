@@ -90,7 +90,7 @@
   const select = $('#section-select');
   const roleSelect = $('#onboarding-role');
   const sectionOptions = select ? Array.from(select.options) : [];
-  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), domain: o.dataset.domain, driveStatus: o.dataset.driveStatus }]));
+  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), domain: o.dataset.domain, driveStatus: o.dataset.driveStatus, mailStatus: o.dataset.mailStatus }]));
   const validRoles = ['', 'all', 'president', 'vice-president', 'treasurer', 'hr', 'local-representative', 'event-manager', 'communications-manager', 'buddy-system', 'webmaster', 'board', 'member'];
   const roleLabels = {
     '': 'Choose your position', all: 'All guides', president: 'President', 'vice-president': 'Vice-President',
@@ -138,6 +138,7 @@
     if (chosen.driveStatus === 'existing-unverified') return 'The existing Lausanne Drive arrangement has not been mapped conclusively to EPF Lausanne and Uni Lausanne. Ask your local team which drive serves your section and whether its access groups are connected.';
     return 'A new standardized Shared Drive has been provisioned for your section. Ask a local manager to confirm your membership and access.';
   }
+  const gmailLive = () => sections.get(section)?.mailStatus === 'gmail-live';
   function updateHomeSummary() {
     const ready = Boolean(section && role);
     show($('#personalized-summary'), ready);
@@ -147,7 +148,7 @@
     text($('#personalized-account'), accountGuidance() + (roleGroup() === 'member' ? '' : '. If the account for your position is missing, ask your president or National IT.'));
     text($('#personalized-drive'), driveGuidance());
     text($('#personalized-access'), accessGuidance());
-    text($('#personalized-email'), 'Keep using kos.li for sending and receiving email until National IT announces your section’s Gmail cutover.');
+    text($('#personalized-email'), gmailLive() ? 'Gmail is live for your section. Historical mail checks may still be ongoing.' : 'Confirm your section’s current mail service with National IT; keep using the existing service until told to switch.');
     text($('#personalized-caveat'), 'Your section and position tailor these instructions only. This page cannot verify your account, group membership or permissions.');
   }
   function guidanceFor(page, group) {
@@ -163,8 +164,8 @@
         ? 'Use your own Google account for section files. You do not need to create a shared ESN board login.'
         : 'Use the ESN Google account created for your board position. If you have not received its invitation, ask your president or National IT rather than creating a duplicate.';
       points = group === 'member'
-        ? ['Give your local group manager the Google account address you want to use.', 'Keep your Google password private; it is not your kos.li password.']
-        : ['Choose a unique password and keep it separate from your kos.li password.', 'Turn on 2-Step Verification. Google requires it for administrators.'];
+        ? ['Give your local group manager the Google account address you want to use.', 'Keep your Google password private.']
+        : ['Choose a strong, unique password.', 'Turn on 2-Step Verification. Google requires it for administrators.'];
     } else if (page === '/sections/drive/') {
       intro = group === 'member'
         ? 'Open Drive with your personal Google account — the one your section added to Members Access.'
@@ -192,8 +193,8 @@
         points = ['You do not need Admin Console access to use your own Shared Drive.', 'Ask your local group manager for volunteer access or contact National IT if an account needs changing.'];
       }
     } else if (page === '/sections/email/') {
-      intro = 'Your new Google account does not mean your section email has moved to Gmail. Keep using kos.li until National IT sends a cutover announcement for your section.';
-      points = ['Your Google Workspace password does not change your kos.li password.', 'Do not change mail or DNS settings yourself, and keep access to the old mailbox until the migration is confirmed.'];
+      intro = gmailLive() ? 'Your section uses Gmail. Sign in with your ESN role account if you have one.' : 'Confirm your section’s email service with National IT before switching to Gmail.';
+      points = gmailLive() ? ['Test incoming and outgoing email.', 'Keep old mailbox access until National IT confirms historical migration is complete.'] : ['Google account activation does not itself change mail delivery.', 'Coordinate mail and DNS changes with National IT.'];
     } else if (page === '/sections/best-practices/') {
       const responsibility = group === 'president' ? 'Coordinate approved role holders and make sure access reviews happen at board transitions.'
         : group === 'hr' ? 'Keep the volunteer lifecycle up to date: who joins, changes role and leaves.'
@@ -273,6 +274,7 @@
       : chosen ? 'You are viewing the help centre for ' + selectedSectionName() + '. Choose your position above to make the next steps more relevant.'
       : role ? 'Showing guidance for ' + roleLabels[role] + '. Choose your section above for accurate account, group and Drive details.'
       : 'New to ESN’s digital tools, or just looking for a quick answer? Choose your section and position to make these guides yours.');
+    $('[data-migration-only]:not(.checklist-item)').forEach(el => show(el, !gmailLive()));
     updateHomeSummary();
     updateRoleGuidance();
   }
@@ -332,6 +334,7 @@
   }
   function entries(list) { return $$('input[type="checkbox"][data-task]', list); }
   function eligible(input, list) {
+    if (gmailLive() && input.closest('[data-migration-only]')) return false;
     const group = roleGroup();
     if (list.dataset.checklist !== 'onboarding' || group === 'all') return true;
     const roles = (input.dataset.roles || '').split(/\s+/);
@@ -684,7 +687,7 @@
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
   }
   // Reveal enhancements only after their initial state has been populated successfully.
+  $('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
   updateSection();
   refreshChecklists();
-  $$('[data-enhance]').forEach(el => { if (el !== trigger) show(el, true); });
 })();

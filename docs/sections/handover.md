@@ -26,7 +26,7 @@ If possible, start a week or two before the handover. Give yourselves time to ch
 
 1. Make a list of who is taking over each position. Note which roles are new, changing names or ending, including board support roles.
 2. Contact National IT about changes to managed accounts, aliases, Board group membership or administrator privileges. Allow time for coordination.
-3. Go through the tools your section actually uses: ESN and old kos.li mailboxes, Shared Drives, Members and Board groups, calendars, websites, social media, event tools and connected services. Note upcoming deadlines and renewals.
+3. Go through the tools your section actually uses: current and any retained legacy mailboxes, Shared Drives, Members and Board groups, calendars, websites, social media, event tools and connected services. Note upcoming deadlines and renewals.
 4. Move section-owned documents out of personal storage where appropriate. Keep material with a valid retention purpose; do not copy unrelated personal files.
 5. Leave the next board a useful guide to ongoing tasks, how things work, contacts and anything that isn't working yet. Save it somewhere private within your section's storage. Never put passwords, backup codes or access tokens in it.
 6. Agree how each account will be recovered and protected after handover. Arrange a secure reset with National IT if needed, particularly for administrator accounts.
@@ -40,7 +40,13 @@ If possible, start a week or two before the handover. Give yourselves time to ch
 3. Taking over the role? Sign in with its ESN address and choose a new, unique password.
 4. Set up the new holder's two-step verification (2SV) and review the old holder's sign-in and recovery options with National IT: passkeys, recovery email addresses, phone numbers and backup codes. Make sure the new holder has a working recovery method before removing the last usable one. National IT must coordinate administrator recovery.
 5. Ask the responsible IT person to end old sign-in sessions and remove old app passwords, access tokens and unnecessary connected apps where applicable. Changing the password alone doesn't prove all old access is gone.
-6. If the account uses Gmail, check who else can open its inbox, and review forwarding and filters. If you're still using kos.li, check that access separately; the Google password doesn't control your kos.li mailbox.
+6. If the account uses Gmail, check who else can open its inbox, and review forwarding and filters.
+
+<div data-migration-only markdown="1">
+
+{% include status-label.html kind="migration" %} If you're still using kos.li, check that access separately; the Google password doesn't control your kos.li mailbox.
+
+</div>
 
 ### B. Groups, Drive and delegated administration
 

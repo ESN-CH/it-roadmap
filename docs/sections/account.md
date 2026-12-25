@@ -10,7 +10,7 @@ summary: Got your ESN account invitation? Here's how to get signed in and keep y
 
 ## Before you start
 
-National IT has already created a Google account for your board position. All you need to get started is access to the inbox where Google sent your invitation, usually your existing kos.li mailbox (or another address agreed with IT). No need to create a new Google account!
+National IT has already created a Google account for your board position. All you need to get started is access to the inbox where Google sent your invitation, at an address agreed with National IT. No need to create a new Google account!
 
 <div class="notice"><strong>A quick heads-up:</strong> your setup link only works for 48 hours after it is sent. If it has expired, ask National IT for a new one. Your old emails are still safe from link expiry, but getting your account ready early helps us with the move to Gmail.</div>
 
@@ -18,7 +18,7 @@ National IT has already created a Google account for your board position. All yo
 
 1. Look for the email from Google inviting you to set up your account. Not in your inbox? Check spam.
 2. Check that the invitation is for your ESN address and that the password page is really on Google's website (`accounts.google.com`). Unsure? Ask IT before following the link.
-3. Open the link and choose a strong, unique password. Do not reuse the kos.li password.
+3. Open the link and choose a strong, unique password. Do not reuse passwords from other services.
 4. Complete Google's first sign-in steps and accept the terms if prompted.
 5. Open [Google Drive](https://drive.google.com/) and confirm that the profile icon shows your managed ESN address.
 
@@ -37,6 +37,12 @@ Getting a message about your organization's two-step verification settings? Don'
 
 ## What happens next?
 
-Once you're signed in and have the right access, you can start working together in Drive, Docs and Sheets. One important thing: your new Google account doesn't automatically move your email. Keep using kos.li until National IT announces your section's move to Gmail.
+Once you're signed in and have the right access, you can start working together in Drive, Docs and Sheets.
+
+<div data-migration-only markdown="1">
+
+{% include status-label.html kind="migration" %} Your new Google account doesn't automatically move your email. Keep using your existing mail service until National IT confirms your section's move to Gmail.
+
+</div>
 
 [Next: find your Shared Drive](../../sections/drive/).

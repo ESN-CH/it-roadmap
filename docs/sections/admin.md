@@ -44,7 +44,7 @@ Before you reset a password, verify the person's identity and that they are auth
 5. Use Google's secure setup-email option if available, delivering it to a verified address the holder can already access. Otherwise ask National IT for an approved secure recovery method.
 6. Ask the holder to confirm successful sign-in. Never ask for their password or verification codes.
 
-During the email transition, verify that any invitation recipient can actually receive mail through kos.li or another approved inbox. A password reset may invalidate existing credentials and setup links; do not use it as the first response to every access issue.
+Verify that any invitation recipient can actually receive mail at the approved inbox. A password reset may invalidate existing credentials and setup links; do not use it as the first response to every access issue.
 
 ## Request a new or renamed role account
 
@@ -56,4 +56,4 @@ For new board support positions, confirm whether a managed account is needed or 
 
 Official help: [Reset a user's password](https://support.google.com/a/answer/33319) and [Administrator 2SV enforcement](https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins).
 
-[Next: understand the email migration](../../sections/email/).
+[Next: understand section email](../../sections/email/).

@@ -31,7 +31,7 @@ If you're a president, webmaster, HR manager or someone who helps with your sect
 | 15 min | Add and remove volunteers in Google Groups; understand group roles | [Group management](../groups/) |
 | 10 min | Shared Drives, Board folder, permission checks and document organization | [Shared Drives](../drive/) |
 | 10 min | Secure board handover, password management and access review | [Handover](../handover/), [Best practices](../best-practices/) |
-| 10 min | Email migration status, section-specific questions and next steps | [Email migration](../email/) |
+| 10 min | Current email service, section-specific questions and next steps | [Email guide](../email/) |
 
 The agenda and duration are proposals, not a confirmed invitation.
 
@@ -64,7 +64,7 @@ Use the [handover checklist](../handover/) to simulate a board transition on pap
   <div class="checklist-item"><label><input type="checkbox" data-task="training-3" disabled><span>Designated group managers can manage volunteer access.</span></label></div>
   <div class="checklist-item"><label><input type="checkbox" data-task="training-4" disabled><span>Board and ordinary member Drive access have been tested.</span></label></div>
   <div class="checklist-item"><label><input type="checkbox" data-task="training-5" disabled><span>Local administrators understand the 2SV prerequisite and delegated scope.</span></label></div>
-  <div class="checklist-item"><label><input type="checkbox" data-task="training-6" disabled><span>The board knows which mail service to use until cutover.</span></label></div>
+  <div class="checklist-item" data-migration-only><label><input type="checkbox" data-task="training-6" disabled><span>The board knows which mail service to use until cutover. {% include status-label.html kind="migration" %}</span></label></div>
   <div class="checklist-item"><label><input type="checkbox" data-task="training-7" disabled><span>A person is responsible for coordinating the next IT handover.</span></label></div>
 </div>
 {% endcapture %}

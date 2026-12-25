@@ -10,7 +10,7 @@ guides:
   "/sections/drive/": { group: workspace, icon: "2", color: blue, label: Shared Drives, section_context: true }
   "/sections/groups/": { group: workspace, icon: "3", color: pink, label: Groups and permissions, section_context: true }
   "/sections/admin/": { group: workspace, icon: "4", color: pink, label: Local administration, section_context: true }
-  "/sections/email/": { group: workspace, icon: "5", color: blue, label: Email and migration }
+  "/sections/email/": { group: workspace, icon: "5", color: blue, label: Email and shared mailboxes }
   "/sections/best-practices/": { group: governance, icon: "7", color: green, label: IT best practices }
   "/sections/file-sensitivity/": { group: governance, icon: "7", color: green, label: File sensitivity and privacy }
   "/sections/handover/": { group: governance, icon: "8", color: orange, label: Board handover }
