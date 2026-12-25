@@ -12,7 +12,7 @@ summary: A few good habits now can save your section a lot of time and headaches
 
 Think of this as a collection of tips for keeping your section's digital life organized and safe. Your section can still decide how to work internally, within existing national requirements, service restrictions and applicable law. These tips are not a new national IT or data protection policy.
 
-- **How things work today:** the ESN CH setup described in these guides. Check your actual access and email migration status with the team.
+- **How things work today:** the ESN CH setup described in these guides. Check your actual access and current email service with the team.
 - **Things you must do:** existing rules, such as Google's requirement for administrators to use two-step verification.
 - **Good habits:** suggestions to make things easier and safer for your team. A future national policy may make some of these formal requirements.
 
@@ -99,7 +99,7 @@ Received a suspicious email, lost a password, noticed someone accessing an accou
 
 Keep a private list of the digital tools your section uses: who looks after each one, who owns the accounts, who to contact for recovery, renewal dates, what depends on each tool and what needs to be handed over. Include website hosting, domain-related requests, event tools, calendars, shared mailboxes and external integrations where used. Record where secrets are securely stored, not the secrets themselves.
 
-Review the inventory with the next board. For hosting and domains, coordinate changes with National IT; never change mail or DNS settings independently during migration.
+Review the inventory with the next board. For hosting and domains, coordinate changes with National IT; never change mail or DNS settings independently.
 
 ## Recommended recurring checklist
 
