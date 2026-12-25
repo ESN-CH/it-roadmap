@@ -1,7 +1,7 @@
 ---
 layout: section
 title: Email and shared mailboxes
-nav_title: 5. Email and migration
+nav_title: 5. Email and shared mailboxes
 order: 5
 permalink: /sections/email/
 audience: Local boards
@@ -34,7 +34,7 @@ National IT will handle copying old messages, bringing over any messages that ar
 
 ## When your section is switched to Gmail {% include status-label.html kind="migration" %}
 
-Wait for the announcement specifically for your section. Once you're told to switch, here's what to try:
+Once National IT confirms your section's switch, here's what to try:
 
 1. Sign in to [Gmail](https://mail.google.com/) using your ESN role account.
 2. Send a test email to someone outside your section and ask them to reply.
