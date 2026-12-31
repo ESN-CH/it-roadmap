@@ -6,6 +6,7 @@ groups:
   - { id: support, title: Training and support }
 guides:
   "/": { group: start, icon: "0", color: blue, label: Overview }
+  "/sections/architecture/": { group: start, icon: "globe", color: blue, label: How our IT works }
   "/sections/account/": { group: workspace, icon: "1", color: blue, label: Accounts and security }
   "/sections/drive/": { group: workspace, icon: "2", color: blue, label: Shared Drives, section_context: true }
   "/sections/groups/": { group: workspace, icon: "3", color: pink, label: Groups and permissions, section_context: true }

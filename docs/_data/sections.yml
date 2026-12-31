@@ -5,6 +5,8 @@
 #
 # Mail status: gmail-live = national IT reported operational cutover, preparing = migration work underway;
 # absent = no confirmed cutover in the evidence available here. Do not infer MX from activation.
+# Track preparation, historical verification and final acceptance separately in the roadmap;
+# gmail-live must not be interpreted as final migration acceptance.
 # Leadership onboarding snapshot: GAM audit dated 31 December 2026.
 # both-active / one-active / neither-active describe whether the president and webmaster
 # role accounts have EVER signed in, not ongoing activity or all board accounts.
