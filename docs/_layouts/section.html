@@ -94,7 +94,7 @@
             <select id="section-select">
               <option value="">Choose your section</option>
               {% for section in site.data.sections %}
-              <option value="{{ section.slug | escape }}" data-domain="{{ section.domain | escape }}" data-drive-status="{{ section.drive_status | escape }}" data-mail-status="{{ section.mail_status | default: 'unknown' | escape }}">{{ section.name | escape }}</option>
+              <option value="{{ section.slug | escape }}" data-domain="{{ section.domain | escape }}" data-drive-status="{{ section.drive_status | escape }}" data-mail-status="{{ section.mail_status | default: 'unknown' | escape }}" data-onboarding-status="{{ section.onboarding_status | default: 'unknown' | escape }}">{{ section.name | escape }}</option>
               {% endfor %}
             </select>
           </div>
