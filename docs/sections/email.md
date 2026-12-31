@@ -46,7 +46,7 @@ Once National IT confirms your section's switch, here's what to try:
 
 {% include status-label.html kind="pilot" %}
 
-A mailing list distributes messages to a group of people; it is not a mailbox you sign into. Luzern is piloting separate Members and Team lists alongside its existing Board contact address.
+A mailing list distributes messages to a group of people; it is not a mailbox you sign into. Separate Members and Team distribution lists have been provisioned across the sections, using Luzern as the first documented pilot alongside its Board contact address.
 
 | Address (Luzern pilot) | Intended audience |
 | --- | --- |
@@ -54,7 +54,7 @@ A mailing list distributes messages to a group of people; it is not a mailbox yo
 | members@luzern.esn.ch | Members access group and local list administrators |
 | team@luzern.esn.ch | Board and members together |
 
-Members and Team are configured for moderated messages from managed ESN accounts. Local president, webmaster and HR can approve messages. Delivery, moderation exceptions and personal-account recipients still need testing. Do not rely on these pilot lists for important announcements yet. Other sections and national lists are not confirmed available.
+Members and Team are configured for moderated messages from managed ESN accounts. Local president, webmaster and HR can approve messages. Delivery, moderation exceptions and personal-account recipients still need testing. Do not rely on these pilot lists for important announcements yet. Equivalent local lists and national aggregation/role lists have been created, but end-to-end delivery and posting permissions are not yet validated. Do not rely on them for critical announcements until your section has tested them.
 
 ## Shared mailboxes
 

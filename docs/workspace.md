@@ -27,7 +27,7 @@ Mailing lists let you reach a team without knowing everyone's individual email a
 
 ### Which address should I use?
 
-The following naming scheme is being piloted in Luzern. It is not yet available in every section.
+The following naming scheme has been provisioned across all 13 sections; Luzern was the documented pilot. Delivery remains to be validated before relying on the lists.
 
 | Address (Luzern example) | Intended audience |
 | --- | --- |
@@ -52,11 +52,11 @@ Local HR, president and webmaster should maintain the existing members access gr
 
 Do not change access-group posting settings, subscriptions or membership solely to fix a mailing-list problem without checking the effect on existing communication and resource access. Local mailing-list owners can change list settings; coordinate policy changes with National IT.
 
-### National mailing lists (planned)
+### National mailing lists (provisioned; delivery unverified)
 
-The proposed national addresses are boards@esn.ch (local boards), members@esn.ch (section members), and team@esn.ch (both audiences). Role-based lists such as presidents@esn.ch and webmasters@esn.ch are also planned. The existing board@esn.ch remains the National Board address. National audience membership and posting rules are not yet finalized.
+National aggregation lists boards@esn.ch (local board access groups), members@esn.ch (local members lists), and team@esn.ch (local team lists plus national participation) have been created. National role lists such as presidents@esn.ch, webmasters@esn.ch and treasurers@esn.ch have also been populated based on known local addresses. The existing board@esn.ch is the National Board address and is separate from boards@esn.ch. Some role mappings and national counterpart subscriptions still need reconciliation.
 
-Availability depends on section mail routing and successful pilot tests. Follow [the rollout issue](https://github.com/ESN-CH/it-roadmap/issues/111) for progress; do not rely on planned addresses for important messages.
+These are provisioned Google Groups, **not confirmed working end-to-end mailing lists**. Delivery depends on section mail routing, child-group subscriptions and moderation rules; sender and recipient tests are pending. Follow [the rollout issue](https://github.com/ESN-CH/it-roadmap/issues/111) for progress; do not rely on the lists for important announcements until tested.
 
 ## Shared drives
 
