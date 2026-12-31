@@ -3,24 +3,28 @@
 # https://accounts.esn.org/country/ch. The Chur and FHNW domains are current
 # destinations; the legacy htwchur.esn.ch and olten.esn.ch names redirect.
 #
-# Mail status: gmail-live means cutover confirmed; absent means not verified here.
+# Mail status: gmail-live = national IT reported operational cutover, preparing = migration work underway;
+# absent = no confirmed cutover in the evidence available here. Do not infer MX from activation.
 # Track preparation, historical verification and final acceptance separately in the roadmap;
 # gmail-live must not be interpreted as final migration acceptance.
+# Leadership onboarding snapshot: GAM audit dated 31 December 2026.
+# both-active / one-active / neither-active describe whether the president and webmaster
+# role accounts have EVER signed in, not ongoing activity or all board accounts.
 # Drive status reflects the 28 November 2026 rollout baseline:
 # - configured: new Shared Drive provisioned; local acceptance still needs confirmation.
 # - preserved: pre-existing local arrangement retained.
 # - existing-unverified: Lausanne arrangement exists, but its coverage of the
 #   EPF Lausanne and Uni Lausanne sections is not conclusively mapped.
-- { name: Basel, slug: basel, domain: basel.esn.ch, drive_status: preserved }
-- { name: Bern, slug: bern, domain: bern.esn.ch, drive_status: configured }
-- { name: Chur, slug: chur, domain: chur.esn.ch, drive_status: configured }
-- { name: EPF Lausanne, slug: epfl, domain: epfl.esn.ch, drive_status: existing-unverified }
-- { name: FHNW, slug: fhnw, domain: fhnw.esn.ch, drive_status: configured }
-- { name: Fribourg, slug: fribourg, domain: fribourg.esn.ch, drive_status: configured }
-- { name: Geneva, slug: geneva, domain: geneva.esn.ch, drive_status: configured }
-- { name: Lugano, slug: lugano, domain: lugano.esn.ch, drive_status: configured }
-- { name: Luzern, slug: luzern, domain: luzern.esn.ch, drive_status: configured, mail_status: gmail-live }
-- { name: Neuchâtel, slug: neuchatel, domain: neuchatel.esn.ch, drive_status: configured }
-- { name: Uni Lausanne, slug: unil, domain: unil.esn.ch, drive_status: existing-unverified }
-- { name: Winterthur, slug: winterthur, domain: winterthur.esn.ch, drive_status: configured }
-- { name: Zürich, slug: zurich, domain: zurich.esn.ch, drive_status: preserved }
+- { name: Basel, slug: basel, domain: basel.esn.ch, drive_status: preserved, onboarding_status: both-active }
+- { name: Bern, slug: bern, domain: bern.esn.ch, drive_status: configured, onboarding_status: neither-active }
+- { name: Chur, slug: chur, domain: chur.esn.ch, drive_status: configured, onboarding_status: neither-active }
+- { name: EPF Lausanne, slug: epfl, domain: epfl.esn.ch, drive_status: existing-unverified, onboarding_status: one-active }
+- { name: FHNW, slug: fhnw, domain: fhnw.esn.ch, drive_status: configured, onboarding_status: one-active }
+- { name: Fribourg, slug: fribourg, domain: fribourg.esn.ch, drive_status: configured, onboarding_status: one-active }
+- { name: Geneva, slug: geneva, domain: geneva.esn.ch, drive_status: configured, onboarding_status: one-active }
+- { name: Lugano, slug: lugano, domain: lugano.esn.ch, drive_status: configured, onboarding_status: neither-active }
+- { name: Luzern, slug: luzern, domain: luzern.esn.ch, drive_status: configured, mail_status: gmail-live, onboarding_status: one-active }
+- { name: Neuchâtel, slug: neuchatel, domain: neuchatel.esn.ch, drive_status: configured, onboarding_status: one-active }
+- { name: Uni Lausanne, slug: unil, domain: unil.esn.ch, drive_status: existing-unverified, mail_status: preparing, onboarding_status: both-active }
+- { name: Winterthur, slug: winterthur, domain: winterthur.esn.ch, drive_status: configured, onboarding_status: neither-active }
+- { name: Zürich, slug: zurich, domain: zurich.esn.ch, drive_status: preserved, onboarding_status: both-active }

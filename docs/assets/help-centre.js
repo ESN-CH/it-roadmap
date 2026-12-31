@@ -90,7 +90,7 @@
   const select = $('#section-select');
   const roleSelect = $('#onboarding-role');
   const sectionOptions = select ? Array.from(select.options) : [];
-  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), domain: o.dataset.domain, driveStatus: o.dataset.driveStatus, mailStatus: o.dataset.mailStatus }]));
+  const sections = new Map(sectionOptions.filter(o => o.value).map(o => [o.value, { name: o.textContent.trim(), domain: o.dataset.domain, driveStatus: o.dataset.driveStatus, mailStatus: o.dataset.mailStatus, onboardingStatus: o.dataset.onboardingStatus }]));
   const validRoles = ['', 'all', 'president', 'vice-president', 'treasurer', 'hr', 'local-representative', 'event-manager', 'communications-manager', 'buddy-system', 'webmaster', 'board', 'member'];
   const roleLabels = {
     '': 'Choose your position', all: 'All guides', president: 'President', 'vice-president': 'Vice-President',
@@ -138,6 +138,19 @@
     if (chosen.driveStatus === 'existing-unverified') return 'The existing Lausanne Drive arrangement has not been mapped conclusively to EPF Lausanne and Uni Lausanne. Ask your local team which drive serves your section and whether its access groups are connected.';
     return 'A new standardized Shared Drive has been provisioned for your section. Ask a local manager to confirm your membership and access.';
   }
+  function onboardingGuidance() {
+    const status = sections.get(section)?.onboardingStatus;
+    if (status === 'both-active') return 'Account onboarding (31 Dec 2026): both the president and webmaster role accounts have signed in. Other accounts may still need activation.';
+    if (status === 'one-active') return 'Account onboarding (31 Dec 2026): one of the president or webmaster role accounts has signed in. The other still needs activation.';
+    if (status === 'neither-active') return 'Account onboarding (31 Dec 2026): neither the president nor webmaster role account has signed in yet. Ask National IT for help getting started.';
+    return 'Account onboarding status has not been verified.';
+  }
+  function mailGuidance() {
+    const status = sections.get(section)?.mailStatus;
+    if (status === 'gmail-live') return 'Gmail: national IT reported the cutover completed for this section on 25 Dec 2026. Historical mail reconciliation and final checks may still be pending.';
+    if (status === 'preparing') return 'Email migration: preparation is in progress. Mail was still routed to KoS at the last check (31 Dec 2026). Keep using the old service until the switch is announced.';
+    return 'Email: no Google cutover has been confirmed for this section here. Keep using your current service until National IT announces a change.';
+  }
   const gmailLive = () => sections.get(section)?.mailStatus === 'gmail-live';
   function updateHomeSummary() {
     const ready = Boolean(section && role);
@@ -148,7 +161,7 @@
     text($('#personalized-account'), accountGuidance() + (roleGroup() === 'member' ? '' : '. If the account for your position is missing, ask your president or National IT.'));
     text($('#personalized-drive'), driveGuidance());
     text($('#personalized-access'), accessGuidance());
-    text($('#personalized-email'), gmailLive() ? 'Gmail is live for your section. Historical mail checks may still be ongoing.' : 'Confirm your section’s current mail service with National IT; keep using the existing service until told to switch.');
+    text($('#personalized-email'), mailGuidance());
     text($('#personalized-caveat'), 'Your section and position tailor these instructions only. This page cannot verify your account, group membership or permissions.');
   }
   function guidanceFor(page, group) {
@@ -250,6 +263,8 @@
     text($('#section-context-title'), chosen ? selectedSectionName() + ' at a glance' : 'Your section details');
     text($('#section-context-intro'), chosen ? 'Use these details when following the steps in this guide.' : 'Choose your section above to see its domain and access groups.');
     text($('#section-drive-note'), chosen ? driveGuidance() : '');
+    text($('#section-onboarding-note'), chosen ? onboardingGuidance() : '');
+    text($('#section-email-note'), chosen ? mailGuidance() : '');
     text($('#workspace-launcher-title'), chosen ? selectedSectionName() : 'Your section toolkit');
     text($('#workspace-domain'), chosen ? address('domain') : 'Google Workspace for ESN');
     text($('#workspace-role-hint'), roleGroup() === 'member'

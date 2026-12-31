@@ -21,7 +21,7 @@ These groups primarily control access to files. Do not use them for newsletters;
 
 ## Access versus communication
 
-Access group membership grants the permissions assigned to that group. Mailing lists distribute messages, and their posting and subscription rules are separate from Drive permissions. In Luzern, nested mailing lists are being piloted; delivery to personal accounts and the effect of subscriptions still need verification. Do not change group subscriptions or posting rules simply to fix a mailing issue without coordinating with National IT. See [Email and shared mailboxes](../email/).
+Access group membership grants the permissions assigned to that group. Mailing lists distribute messages, and their posting and subscription rules are separate from Drive permissions. Nested Members and Team mailing lists have been provisioned across the 13 sections; delivery to personal accounts, moderation and subscription behaviour still need verification. Do not change group subscriptions or posting rules simply to fix a mailing issue without coordinating with National IT. See [Email and shared mailboxes](../email/).
 
 ## Add a volunteer
 
